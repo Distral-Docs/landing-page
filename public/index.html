@@ -375,6 +375,10 @@ nav .gh:hover{color:var(--ink)}nav .gh svg{width:18px;height:18px}
 .yes::before,.no::before,.part::before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
 .yes::before{background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 14%,transparent)}.part::before{background:var(--amber);box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 14%,transparent)}.no::before{box-shadow:inset 0 0 0 1.5px var(--faint)}
 .no{color:var(--mute)}
+.lg{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:9px;background:#fff;border:1px solid rgba(14,15,19,.1);color:#191919;font-weight:600;font-size:14px;white-space:nowrap}
+.lg img{display:block;height:18px;width:auto}.lg img[width="20"]{height:20px}
+.lg.us{background:none;border:0;padding:0;color:var(--ink)}
+#compare .note{margin:18px 4px 0;font-size:13px;color:var(--mute);max-width:72ch}
 @media(max-width:600px){.cmp{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:14px 10px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0!important;padding:4px 0;padding-inline-start:9.5em;text-align:start;width:auto!important}.stack td:first-child{padding-inline-start:0;font-size:15px;margin-bottom:4px}.stack td:first-child::before{display:none}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;color:var(--mute)}.stack td.us{background:none}}
 
 /* install slab */
@@ -647,21 +651,23 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
   <div class="wrap">
     <div class="head">
       <div class="kick">Where it fits</div>
-      <h2>Not another wiki. Not another chat memory.</h2>
-      <p class="lede">Wikis wait for people to write. Assistant memory stays locked inside one vendor. Distral sits between them.</p>
+      <h2>Good tools, built for other jobs.</h2>
+      <p class="lede">Mintlify publishes product docs. Notion and Confluence run team workspaces. All three now connect to assistants over MCP. Distral is built to be the memory your assistants and coding agents share, on your own server, in plain Git.</p>
     </div>
     <div class="card tbl">
     <table class="cmp stack">
-      <thead><tr><th></th><th class="us">Distral Docs</th><th>Team wikis</th><th>Built-in AI memory</th><th>Hosted API docs</th></tr></thead>
+      <thead><tr><th></th><th class="us"><span class="lg us"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/mark-dark-64.webp"><img src="/assets/mark-64.webp" alt="" width="20" height="20" loading="lazy"></picture>Distral Docs</span></th><th><span class="lg"><img src="/assets/logos/mintlify.svg" alt="Mintlify" width="82" height="18" loading="lazy"></span></th><th><span class="lg"><img src="/assets/logos/notion.png" alt="" width="20" height="20" loading="lazy">Notion</span></th><th><span class="lg"><img src="/assets/logos/confluence.svg" alt="Confluence by Atlassian" width="83" height="18" loading="lazy"></span></th></tr></thead>
       <tbody>
-        <tr><td>Shared by every assistant and agent</td><td class="us"><span class="yes">Any MCP client</span></td><td><span class="part">Add-on connectors</span></td><td><span class="no">One vendor</span></td><td><span class="part">Read-only</span></td></tr>
-        <tr><td>Agents write without overwriting people</td><td class="us"><span class="yes">Revisions, locks, proposals</span></td><td><span class="no">Human-authored</span></td><td><span class="no">Opaque</span></td><td><span class="part">Code-driven drafts</span></td></tr>
-        <tr><td>Plain files you can take anywhere</td><td class="us"><span class="yes">Git + Markdown</span></td><td><span class="part">Export only</span></td><td><span class="no">No</span></td><td><span class="part">Varies</span></td></tr>
-        <tr><td>Self-host with no seat fees</td><td class="us"><span class="yes">Apache-2.0</span></td><td><span class="part">Some, often gated</span></td><td><span class="no">No</span></td><td><span class="no">Enterprise only</span></td></tr>
-        <tr><td>Built for internal decisions and specs</td><td class="us"><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="part">Preferences</span></td><td><span class="no">Public docs</span></td></tr>
+        <tr><td>Made for</td><td class="us" data-l="Distral Docs">Shared memory for assistants and agents</td><td data-l="Mintlify">Product and API docs</td><td data-l="Notion">All-in-one team workspace</td><td data-l="Confluence">Team wiki in the Atlassian suite</td></tr>
+        <tr><td>Assistants read and write over MCP</td><td class="us" data-l="Distral Docs"><span class="yes">Any MCP client</span></td><td data-l="Mintlify"><span class="yes">Hosted MCP server</span></td><td data-l="Notion"><span class="yes">Hosted MCP server</span></td><td data-l="Confluence"><span class="yes">Rovo MCP server, billed in Rovo credits</span></td></tr>
+        <tr><td>Agents can't overwrite people's work</td><td class="us" data-l="Distral Docs"><span class="yes">Revision checks and human locks</span></td><td data-l="Mintlify"><span class="yes">Edits wait as drafts or pull requests</span></td><td data-l="Notion"><span class="part">Edits apply directly, with page history</span></td><td data-l="Confluence"><span class="part">Edits apply directly, with version history</span></td></tr>
+        <tr><td>Plain files in a Git repo you own</td><td class="us" data-l="Distral Docs"><span class="yes">Markdown in Git</span></td><td data-l="Mintlify"><span class="yes">MDX in your Git repo</span></td><td data-l="Notion"><span class="part">Markdown and CSV export</span></td><td data-l="Confluence"><span class="part">PDF, HTML, CSV or XML export</span></td></tr>
+        <tr><td>Run it on your own servers</td><td class="us" data-l="Distral Docs"><span class="yes">Free, one container</span></td><td data-l="Mintlify"><span class="part">Enterprise plan only</span></td><td data-l="Notion"><span class="no">Cloud only</span></td><td data-l="Confluence"><span class="part">Data Center, ends March 2029</span></td></tr>
+        <tr><td>Price</td><td class="us" data-l="Distral Docs">Free and open source (Apache-2.0)</td><td data-l="Mintlify">Free tier, Pro $450 a month billed yearly</td><td data-l="Notion">Free tier, paid plans per seat</td><td data-l="Confluence">Free up to 10 users, then per user</td></tr>
       </tbody>
     </table>
     </div>
+    <p class="note">Checked against each company's own site and docs on December 16, 2026. Mintlify, Notion, Confluence and Atlassian names and logos are trademarks of their owners, shown only to compare products. Distral Docs is not affiliated with or endorsed by them.</p>
   </div>
 </section>
 
@@ -774,7 +780,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <div><h4>Open source</h4><a href="https://github.com/Distral-Docs/distral-app">GitHub</a><a href="https://github.com/Distral-Docs/distral-app/tree/main/docs">Docs</a><a href="https://github.com/Distral-Docs/distral-app/blob/main/LICENSE">Apache-2.0 license</a><a href="https://github.com/Distral-Docs/distral-app/blob/main/SECURITY.md">Security policy</a></div>
       <div><h4>Contact</h4><span class="t">support@distral.app</span><span class="t">security@distral.app</span></div>
     </div>
-    <div class="fine">© 2026 Distral Docs. Product names are trademarks of their owners. Workspace content shown is sample data.</div>
+    <div class="fine">© 2026 Distral Docs. Other product names and logos are trademarks of their respective owners; Distral Docs is not affiliated with them. Workspace content shown is sample data.</div>
   </div>
 </footer>
 
