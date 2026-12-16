@@ -2,37 +2,37 @@
 
 The marketing site for [Distral Docs](https://github.com/Distral-Docs/distral-app): one memory for every assistant you think with.
 
-It is a plain static site. There is no build step and no dependencies.
+It is a plain static site with no build step. It deploys to Cloudflare as a static-assets Worker.
 
 ```
-index.html          the landing page
-404.html            not-found page
-assets/             logo images and the page script
-og.png              social preview (1200×630)
-favicon.ico, *.png  icons
-site.webmanifest    web app manifest
-robots.txt, sitemap.xml
-_headers            security and cache headers (Cloudflare Pages)
+public/                 everything that gets served
+  index.html, 404.html
+  assets/               logo images and the page script
+  og.png                social preview (1200×630)
+  favicon.ico, *.png    icons
+  site.webmanifest, robots.txt, sitemap.xml
+  _headers              security and cache headers
+wrangler.jsonc          Worker config: assets folder, 404 handling, custom domains
+.github/workflows/      deploy on push to main
 ```
 
 ## Preview locally
 
-Paths are absolute (`/assets/...`), so open the site through a server rather than as a file:
-
 ```sh
-python3 -m http.server 8080
-# then open http://localhost:8080
+npx wrangler dev        # serves public/ with the same 404 and header rules
+# or: cd public && python3 -m http.server 8080
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy
 
-1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**, and pick `Distral-Docs/landing-page`.
-2. Build settings: framework preset **None**, build command **empty**, build output directory **`/`**. Production branch **`main`**.
-3. Save and deploy. Every push to `main` redeploys; other branches get preview URLs.
-4. In the project, open **Custom domains** and add `distral.app`, then `www.distral.app`. Because the domain's DNS is on Cloudflare, the records are created for you.
-5. Redirect `www` to the apex: **Rules → Redirect Rules** on the `distral.app` zone, from `www.distral.app/*` to `https://distral.app/${1}` (301).
+Every push to `main` runs `.github/workflows/deploy.yml`, which runs `wrangler deploy`. Wrangler uploads `public/`, and attaches `distral.app` and `www.distral.app` as Custom Domains (creating their DNS records). You can also run the workflow by hand from the Actions tab.
 
-Cloudflare Pages reads `_headers` and serves `404.html` automatically.
+The workflow needs two repository secrets:
+
+- `CLOUDFLARE_API_TOKEN`: a token with **Workers Scripts: Edit** on the account and **Workers Routes: Edit** plus **DNS: Edit** on the `distral.app` zone.
+- `CLOUDFLARE_ACCOUNT_ID`: the account that owns the zone.
+
+To deploy from your machine instead: `npx wrangler login`, then `npx wrangler deploy`.
 
 ## Logo
 
