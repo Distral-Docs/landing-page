@@ -384,6 +384,10 @@ nav .gh:hover{color:var(--ink)}nav .gh svg{width:18px;height:18px}
 .lg.us{background:none;border:0;padding:0;color:var(--ink)}
 #compare .note{margin:18px 4px 0;font-size:13px;color:var(--mute);max-width:72ch}
 @media(max-width:600px){.cmp{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:14px 10px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0!important;padding:4px 0;padding-inline-start:9.5em;text-align:start;width:auto!important}.stack td:first-child{padding-inline-start:0;font-size:15px;margin-bottom:4px}.stack td:first-child::before{display:none}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;color:var(--mute)}.stack td.us{background:none}}
+@media(max-width:600px){.stack td[data-l=Mintlify]::before,.stack td[data-l=Notion]::before,.stack td[data-l=Confluence]::before{box-sizing:border-box;width:auto;height:26px;line-height:24px;margin-block:-3px 2px;padding:0 8px;border:1px solid rgba(14,15,19,.1);border-radius:7px;background:#fff no-repeat 8px 50%;color:#191919;font-weight:600;font-size:13px}
+.stack td[data-l=Mintlify]::before{content:"";content:""/"Mintlify";width:80px;background-image:url(/assets/logos/mintlify.svg);background-size:auto 14px}
+.stack td[data-l=Confluence]::before{content:"";content:""/"Confluence";width:94px;background-image:url(/assets/logos/confluence.svg);background-size:auto 17px}
+.stack td[data-l=Notion]::before{padding-left:29px;background-image:url(/assets/logos/notion.png);background-size:16px}}
 
 /* install slab */
 .slab{border-radius:28px;background:linear-gradient(180deg,#14151B,#0A0B0E);color:#E6E6EB;padding:clamp(28px,6vw,68px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 100px -30px rgba(14,15,19,.45);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
