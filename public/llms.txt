@@ -1,0 +1,20 @@
+# Distral Docs
+
+> Distral Docs is an open-source (Apache-2.0), self-hosted knowledge base that AI assistants and coding agents share over MCP. Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code read and write one versioned wiki of Markdown files in a Git repository you own, through a single OAuth-protected Streamable HTTP `/mcp` endpoint.
+
+Distral does not run its own AI model: the assistant you already use does the thinking, and Distral stores, versions and serves the result. Writes are revision-checked, sections marked with a human lock stay word for word, and only people can mark a page as verified. Pages carry typed properties and relations checked on every write.
+
+The Community edition is free and complete for self-hosting with Docker or Node.js 22. A managed Cloud edition is in development. Enterprise adds SAML, SCIM, audit streaming and support.
+
+## Product
+
+- [Home](https://distral.app/): what Distral does, how it compares with wikis and built-in chat memory, plans and FAQ
+- [Source code](https://github.com/Distral-Docs/distral-app): server, web app, install script and Docker image
+- [Documentation](https://github.com/Distral-Docs/distral-app/tree/main/docs): deployment, OIDC sign-in, ontology, freshness, export, security
+- [Client setup](https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md): connecting Claude, ChatGPT, Cursor, VS Code and Claude Code
+- [Claude Code plugin](https://github.com/Distral-Docs/distral-app/tree/main/plugins/distral-docs)
+
+## Contact
+
+- Support: support@distral.app
+- Security reports: security@distral.app

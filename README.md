@@ -10,7 +10,7 @@ public/                 everything that gets served
   assets/               logo images and the page script
   og.png                social preview (1200×630)
   favicon.ico, *.png    icons
-  site.webmanifest, robots.txt, sitemap.xml
+  site.webmanifest, robots.txt, sitemap.xml, llms.txt
   _headers              security and cache headers
 wrangler.jsonc          Worker config: assets folder, 404 handling, custom domain
 redirect/               www.distral.app → distral.app redirect Worker
@@ -37,7 +37,7 @@ To deploy from your machine instead: `npx wrangler login`, then `npx wrangler de
 
 ## Logo
 
-The mark is the original raster artwork from `brand/source/mark.png` in the product repo, exported as a 960px WebP for sharp rendering on retina screens. Regenerate from that source rather than redrawing it.
+The mark is the original raster artwork from `brand/source/mark.png` in the product repo, exported as a 960px WebP (`mark.webp`) for sharp rendering on retina screens, with smaller copies (`mark-600.webp`, `mark-320.webp`, `mark-64.webp`, and `mark-dark-*.webp` for dark mode) so each slot downloads only the size it shows. The page uses `<picture>` so a visitor downloads the light or the dark logo, not both. Regenerate all of them from that source rather than redrawing it.
 
 ## Contact
 
