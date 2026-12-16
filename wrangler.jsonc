@@ -8,9 +8,9 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // www.distral.app is served by redirect/ (301 to the apex).
   "routes": [
-    { "pattern": "distral.app", "custom_domain": true },
-    { "pattern": "www.distral.app", "custom_domain": true }
+    { "pattern": "distral.app", "custom_domain": true }
   ],
   "workers_dev": false,
   "preview_urls": false

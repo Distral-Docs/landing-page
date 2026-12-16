@@ -12,7 +12,8 @@ public/                 everything that gets served
   favicon.ico, *.png    icons
   site.webmanifest, robots.txt, sitemap.xml
   _headers              security and cache headers
-wrangler.jsonc          Worker config: assets folder, 404 handling, custom domains
+wrangler.jsonc          Worker config: assets folder, 404 handling, custom domain
+redirect/               www.distral.app → distral.app redirect Worker
 .github/workflows/      deploy on push to main
 ```
 
@@ -25,7 +26,7 @@ npx wrangler dev        # serves public/ with the same 404 and header rules
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which runs `wrangler deploy`. Wrangler uploads `public/`, and attaches `distral.app` and `www.distral.app` as Custom Domains (creating their DNS records). You can also run the workflow by hand from the Actions tab.
+Every push to `main` runs `.github/workflows/deploy.yml`, which runs `wrangler deploy`. Wrangler uploads `public/`, and attaches `distral.app` as a Custom Domain. A second tiny Worker in `redirect/` owns `www.distral.app` and sends it to `https://distral.app` with a 301. You can also run the workflow by hand from the Actions tab.
 
 The workflow needs two repository secrets:
 
