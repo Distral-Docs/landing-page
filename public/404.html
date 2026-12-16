@@ -43,6 +43,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sh:0 1px 1px rgba(0,0,0,.4),0 20px 50px -16px rgba(0,0,0,.6);--sh-lg:0 30px 80px -20px rgba(0,0,0,.7),0 80px 160px -40px rgba(106,63,224,.28)}}
 :root[data-theme=dark]{--sh:0 1px 1px rgba(0,0,0,.4),0 20px 50px -16px rgba(0,0,0,.6);--sh-lg:0 30px 80px -20px rgba(0,0,0,.7),0 80px 160px -40px rgba(106,63,224,.28)}
 *{box-sizing:border-box;min-width:0}
+picture{display:contents}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--body);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3{color:var(--ink);margin:0;font-weight:500;letter-spacing:-.035em}
@@ -328,7 +329,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 <body>
 <nav>
   <div class="bar glass">
-    <a class="brand" href="/#top"><img class="mk-l" src="/assets/mark-128.png" alt=""><img class="mk-d" src="/assets/mark-dark.webp" alt="">Distral Docs</a>
+    <a class="brand" href="/#top"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/mark-dark-64.webp"><img src="/assets/mark-64.webp" alt="" width="28" height="28"></picture>Distral Docs</a>
     <div class="links">
       <a href="/#product">Product</a>
       <a href="/#features">Features</a>
@@ -342,7 +343,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 </nav>
 <main style="min-height:70vh;display:grid;place-items:center;text-align:center;padding:140px 24px 80px">
   <div>
-    <img src="/assets/mark-128.png" alt="" width="96" height="96" style="margin:0 auto 24px;display:block">
+    <img src="/assets/mark-320.webp" alt="" width="96" height="96" style="margin:0 auto 24px;display:block">
     <p style="font-family:'Geist Mono',monospace;font-size:13px;color:#6b6b73;margin:0 0 8px">404</p>
     <h1 style="font-size:40px;letter-spacing:-0.03em;margin:0 0 12px">This page isn&rsquo;t in memory.</h1>
     <p style="color:#6b6b73;margin:0 0 28px">The link may be old, or the page moved.</p>
@@ -351,7 +352,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 </main>
 <footer>
   <div class="wrap">
-    <div><a class="brand" href="/#top"><img class="mk-l" src="/assets/mark-128.png" alt=""><img class="mk-d" src="/assets/mark-dark.webp" alt="">Distral Docs</a><p class="tl">The open-source knowledge layer for AI-assisted work.</p></div>
+    <div><a class="brand" href="/#top"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/mark-dark-64.webp"><img src="/assets/mark-64.webp" alt="" width="28" height="28"></picture>Distral Docs</a><p class="tl">The open-source knowledge layer for AI-assisted work.</p></div>
     <div class="cols">
       <div><h4>Product</h4><a href="/#product">Overview</a><a href="/#features">Features</a><a href="/#plans">Plans</a><a href="/#faq">FAQ</a></div>
       <div><h4>Open source</h4><a href="https://github.com/Distral-Docs/distral-app">GitHub</a><a href="https://github.com/Distral-Docs/distral-app/tree/main/docs">Docs</a><a href="https://github.com/Distral-Docs/distral-app/blob/main/LICENSE">Apache-2.0 license</a><a href="https://github.com/Distral-Docs/distral-app/blob/main/SECURITY.md">Security policy</a></div>
