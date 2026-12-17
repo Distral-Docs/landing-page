@@ -2,9 +2,13 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "distral-landing",
   "compatibility_date": "2026-12-16",
-  // Static assets only: no Worker script.
+  // Static assets, plus a small script for the paths in run_worker_first
+  // (the /install self-host installer, see src/worker.js).
+  "main": "src/worker.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/install", "/install.sh"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
