@@ -5,6 +5,7 @@ The marketing site for [Distral Docs](https://github.com/Distral-Docs/distral-ap
 It is a plain static site with no build step. It deploys to Cloudflare as a static-assets Worker.
 
 ```
+src/worker.js           serves /install (the self-host installer, proxied from the product repo)
 public/                 everything that gets served
   index.html, 404.html
   assets/               logo images and the page script
@@ -16,6 +17,10 @@ wrangler.jsonc          Worker config: assets folder, 404 handling, custom domai
 redirect/               www.distral.app → distral.app redirect Worker
 .github/workflows/      deploy on push to main
 ```
+
+## /install
+
+`curl -fsSL https://distral.app/install | bash` installs a self-hosted server. `src/worker.js` answers `/install` and `/install.sh` by fetching `install.sh` from `main` of the product repo (cached for 5 minutes) and serving it as plain text. Only those two paths run the script (`run_worker_first` in `wrangler.jsonc`); every other path is served straight from `public/`.
 
 ## Preview locally
 

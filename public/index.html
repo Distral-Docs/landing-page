@@ -682,14 +682,12 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
     <div class="slab">
       <div>
         <div class="kick">Self-host</div>
-        <h2>Running in two minutes.</h2>
+        <h2>Running in a minute.</h2>
         <p class="lede">One container. No Postgres, no Redis, no external auth server. Your pages live in a Git repo on your own volume.</p>
         <div class="code">
-          <div class="ch"><span>Docker</span><button type="button" data-copy="git clone https://github.com/Distral-Docs/distral-app&#10;cd distral-app&#10;./install.sh">Copy</button></div>
-          <pre><span class="c"># clone, generate secrets, start</span>
-<span class="pr">$</span> git clone https://github.com/Distral-Docs/distral-app
-<span class="pr">$</span> cd distral-app
-<span class="pr">$</span> ./install.sh</pre>
+          <div class="ch"><span>Docker</span><button type="button" data-copy="curl -fsSL https://distral.app/install | bash">Copy</button></div>
+          <pre><span class="c"># pull the image, generate secrets, start</span>
+<span class="pr">$</span> curl -fsSL https://distral.app/install | bash</pre>
         </div>
         <div class="code">
           <div class="ch"><span>Claude Code</span><button type="button" data-copy="/plugin marketplace add Distral-Docs/distral-app&#10;/plugin install distral-docs@distral">Copy</button></div>
