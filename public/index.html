@@ -90,7 +90,7 @@
      "name": "Is the free version really complete?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SAML, SCIM and audit streaming."
+      "text": "Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SCIM, enforced SSO and audit log export."
      }
     },
     {
@@ -98,7 +98,7 @@
      "name": "Which assistants can connect?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Anything that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code. Each client's sign-in flow is tested separately, and the status of each is listed in the repo."
+      "text": "Anything that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code. Claude and ChatGPT can use one address, https://mcp.distral.app/mcp, for a Distral Cloud workspace or your own server. Each client's sign-in flow is tested separately, and the status of each is listed in the repo."
      }
     },
     {
@@ -114,7 +114,7 @@
      "name": "Where does my data live?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo."
+      "text": "In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo. On Distral Cloud, each workspace runs in its own private container with nightly backups."
      }
     },
     {
@@ -695,12 +695,12 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
           <pre><span class="pr">&gt;</span> /plugin marketplace add Distral-Docs/distral-app
 <span class="pr">&gt;</span> /plugin install distral-docs@distral</pre>
         </div>
-        <p class="small">Any MCP client connects to <span class="mono">https://your-host/mcp</span>. Compatibility is tested and listed per client in the repo.</p>
+        <p class="small">Any MCP client connects to <span class="mono">https://your-host/mcp</span>. Claude and ChatGPT can also use <span class="mono">https://mcp.distral.app/mcp</span> if your admin allows Distral Connect. Compatibility is tested and listed per client in the repo.</p>
       </div>
       <div>
         <div class="nums">
           <div><b>1</b><span>container to run it all</span></div>
-          <div><b>15</b><span>focused MCP tools</span></div>
+          <div><b>19</b><span>focused MCP tools</span></div>
           <div><b>42/42</b><span>merge cases pass in CI</span></div>
           <div><b>30/32</b><span>routing cases pass in CI</span></div>
         </div>
@@ -730,18 +730,18 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <div class="glass plan">
         <div class="tag">Managed by us</div>
         <h3>Cloud</h3>
-        <div class="price">Soon</div>
+        <div class="price">Beta</div>
         <p class="who">For founders and teams who want zero ops.</p>
-        <ul><li>Hosted workspace with backups and upgrades</li><li>One-click connectors for Claude, ChatGPT and Gemini</li><li>Custom domains and Git sync</li><li>Team review queue</li></ul>
-        <p class="soon">In development</p>
+        <ul><li>Hosted workspace with nightly backups and upgrades</li><li>One sign-in at cloud.distral.app</li><li>Claude and ChatGPT connect through mcp.distral.app</li><li>Team review queue</li></ul>
+        <p class="soon">Invite-only beta · support@distral.app</p>
       </div>
       <div class="glass plan">
         <div class="tag">Your infrastructure</div>
         <h3>Enterprise</h3>
         <div class="price">Custom</div>
         <p class="who">For regulated and larger engineering orgs.</p>
-        <ul><li>SAML and SCIM provisioning</li><li>Audit export and SIEM streaming</li><li>Per-space permissions and HA deployment</li><li>Long-term support releases and SLAs</li></ul>
-        <p class="soon">support@distral.app</p>
+        <ul><li>SCIM provisioning and enforced SSO</li><li>Audit log export</li><li>Advanced permissions and external sync</li><li>Priority support</li></ul>
+        <p class="soon">In development · support@distral.app</p>
       </div>
     </div>
   </div>
@@ -754,10 +754,10 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <h2>Questions, answered.</h2>
     </div>
     <div>
-      <details open><summary>Is the free version really complete?</summary><p>Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SAML, SCIM and audit streaming.</p></details>
-      <details><summary>Which assistants can connect?</summary><p>Anything that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code. Each client's sign-in flow is tested separately, and the status of each is listed in the repo.</p></details>
+      <details open><summary>Is the free version really complete?</summary><p>Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SCIM, enforced SSO and audit log export.</p></details>
+      <details><summary>Which assistants can connect?</summary><p>Anything that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code. Claude and ChatGPT can use one address, https://mcp.distral.app/mcp, for a Distral Cloud workspace or your own server. Each client's sign-in flow is tested separately, and the status of each is listed in the repo.</p></details>
       <details><summary>Does Distral run its own AI model?</summary><p>No. The assistant you already use does the thinking. Distral stores, versions and serves the result. An optional assist provider can draft proposals with your own model, and it's off by default.</p></details>
-      <details><summary>Where does my data live?</summary><p>In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo.</p></details>
+      <details><summary>Where does my data live?</summary><p>In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo. On Distral Cloud, each workspace runs in its own private container with nightly backups.</p></details>
       <details><summary>Will agents overwrite what my team wrote?</summary><p>No. Writes must name the revision they expect, locked sections stay word for word, and conflicting edits surface for review instead of replacing anyone's work.</p></details>
     </div>
   </div>
