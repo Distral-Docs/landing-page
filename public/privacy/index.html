@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Distral Docs</title>
+<link rel="canonical" href="https://distral.app/privacy">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<style>
+:root{color-scheme:light dark;--ink:#16161a;--muted:#5f5f6b;--line:#e3e3e8;--bg:#f7f7f8;--card:#fff;--accent:#5b33d1;--mark:#fff3bf}
+@media (prefers-color-scheme:dark){:root{--ink:#ececf1;--muted:#a0a0ab;--line:#2a2b31;--bg:#0a0b0e;--card:#111217;--accent:#a68dff;--mark:#4a3f00}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;gap:10px;padding-top:28px;padding-bottom:8px}
+header a{color:inherit;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:10px}
+main{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 36px;margin-top:16px;margin-bottom:32px}
+h1{font-size:30px;line-height:1.2;margin:0 0 16px}h2{font-size:20px;margin:32px 0 8px}
+a{color:var(--accent)}blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--line);color:var(--muted)}
+blockquote p{margin:0}code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace}mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:4px}
+ol li,ul li{margin:6px 0}footer{color:var(--muted);font-size:14px;padding-bottom:40px}footer a{color:inherit}
+@media (max-width:600px){main{padding:24px 20px;border-radius:12px}}
+</style>
+</head>
+<body>
+<header><a href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/mark-dark-64.webp"><img src="/assets/mark-64.webp" alt="" width="28" height="28"></picture>Distral Docs</a></header>
+<main>
+<h1>Privacy Policy — Distral Cloud (hosted service)</h1>
+<blockquote>
+<p><strong>Scope: Distral's hosted service only (Distral Cloud and its directory-listed connectors).</strong> This is not a policy for self-hosted Distral Docs. If you run your own instance under the Apache-2.0 license, you are its operator and these pages don't apply to it; publish your own.</p>
+</blockquote>
+<p><strong>Effective date:</strong> <mark>[DATE]</mark><br />
+<strong>Operator:</strong> Distral Docs ("we")<br />
+<strong>Contact:</strong> <a href="mailto:support@distral.app">support@distral.app</a></p>
+<p>This policy covers the Distral Docs hosted service ("Distral Cloud") and the official connectors that let AI clients such as Claude and ChatGPT reach it, including Distral Connect, the connection service at mcp.distral.app. If you connect a client directly to a Distral Docs server that someone else runs (a self-hosted instance), that operator's policy applies instead, and we receive none of your data. If you reach a self-hosted server through Distral Connect, the section below describes the little we handle; the server's content stays with its operator.</p>
+<h2>What we collect</h2>
+<ul>
+<li><strong>Account data:</strong> your name and email address from the sign-in provider you use, and your role in each workspace.</li>
+<li><strong>Workspace content:</strong> the pages, revisions, links, comments and proposals that you or AI clients acting for you create. Content is stored as a Git repository per tenant.</li>
+<li><strong>Connector authorization data:</strong> the OAuth client registration of each AI client you connect, and hashed access and refresh tokens. We never store your sign-in provider's password.</li>
+<li><strong>Audit and operational logs:</strong> which account or token read or changed what, when, and from which IP address; request IDs and error logs used to keep the service running.</li>
+</ul>
+<p>We do not collect the rest of your conversation with an AI client. A client sends us only the tool calls it makes, such as a search query or the text of a page it writes.</p>
+<h2>Distral Connect (mcp.distral.app)</h2>
+<p>Distral Connect lets AI clients use one address for any Distral workspace, in Distral Cloud or on a self-hosted server whose admin allows it. It passes your client's requests to your Distral server and the answers back.</p>
+<ul>
+<li><strong>What it keeps:</strong> the AI client's registration; a link between that client and your Distral server (the server's address and when the link was made and last used); the tokens your Distral server issued to Distral Connect, encrypted; and hashes of the tokens it issues to your client.</li>
+<li><strong>What it never keeps:</strong> the content of requests and answers, such as search queries, page text, tool names or arguments. They pass through in memory and are not stored or logged.</li>
+<li><strong>Logs:</strong> for each request, a request ID, the link, your server's host name, the HTTP method and status, how long it took and the request size, used to keep the service running and to stop abuse.</li>
+<li><strong>Ending it:</strong> disconnecting the app in your AI client, or a server admin turning Distral Connect off, ends the link and stops Distral Connect from using the server's tokens.</li>
+</ul>
+<h2>How we use it</h2>
+<p>To provide the service: authenticate you, store and serve your workspace, show history and audit trails, and keep the service secure and reliable. We do not sell your data, use it for advertising, or use your workspace content to train AI models.</p>
+<h2>Sharing</h2>
+<ul>
+<li><strong>Sub-processors</strong> that host and operate the service: Google Cloud (servers and storage, United States), Cloudflare (network, DNS and email routing) and Neon (the database behind Distral Connect, United States). <mark>[ADD AN EMAIL OR PAYMENTS PROVIDER IF ONE IS ADDED]</mark></li>
+<li><strong>Optional AI assistance:</strong> off by default. If a workspace admin turns it on, the text being routed or reconciled is sent to the model provider the admin chooses.</li>
+<li><strong>Legal requirements:</strong> when required by law, and then only what is required.</li>
+</ul>
+<p>The AI client you connect (for example Claude or ChatGPT) receives the tool results it asks for. Its own privacy policy covers what it does with them.</p>
+<h2>Retention and deletion</h2>
+<p>Workspace content and its history are kept until you close the workspace. Deleting a page moves it to the workspace trash, and its earlier versions stay in the workspace's history. Closing a workspace deletes its repository and databases within <mark>[N]</mark> days, and backups within <mark>[N]</mark> days. To have a specific page removed from history, write to <a href="mailto:support@distral.app">support@distral.app</a>. Revoking a connector or token stops access immediately.</p>
+<h2>Your rights</h2>
+<p>You can export your workspace at any time, and ask us to access, correct or delete your personal data by writing to <a href="mailto:support@distral.app">support@distral.app</a>. <mark>[ADD JURISDICTION-SPECIFIC RIGHTS (GDPR/UK GDPR/CCPA) AS ADVISED BY COUNSEL.]</mark></p>
+<h2>Security</h2>
+<p>Data is encrypted in transit (TLS). Access tokens are short-lived, refresh tokens rotate, and tokens are stored hashed. Each tenant runs in its own container with its own storage.</p>
+<h2>Changes</h2>
+<p>We'll post changes here and update the effective date. For material changes we'll notify workspace owners by email.</p>
+</main>
+<footer><a href="/">distral.app</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/support">Support</a> · © 2026 Distral Docs</footer>
+</body>
+</html>
