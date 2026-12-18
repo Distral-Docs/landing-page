@@ -4,7 +4,7 @@
 
 Distral does not run its own AI model: the assistant you already use does the thinking, and Distral stores, versions and serves the result. Writes are revision-checked, sections marked with a human lock stay word for word, and only people can mark a page as verified. Pages carry typed properties and relations checked on every write.
 
-The Community edition is free and complete for self-hosting with Docker or Node.js 22. A managed Cloud edition is in development. Enterprise adds SAML, SCIM, audit streaming and support.
+The Community edition is free and complete for self-hosting with Docker or Node.js 22. Distral Cloud, a hosted edition at https://cloud.distral.app, is in invite-only beta. Each Cloud workspace has its own MCP address, https://cloud.distral.app/w/<workspace>/mcp. Claude and ChatGPT can reach a self-hosted server whose admin allows it through one address: https://mcp.distral.app/mcp (Distral Connect). Enterprise features (SCIM, enforced SSO, audit log export, priority support) are in development.
 
 ## Product
 
