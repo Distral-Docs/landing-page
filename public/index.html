@@ -98,7 +98,7 @@
      "name": "Which assistants can connect?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Anything that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code. Claude and ChatGPT can use one address, https://mcp.distral.app/mcp, for a Distral Cloud workspace or your own server. Each client's sign-in flow is tested separately, and the status of each is listed in the repo."
+      "text": "Anything that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code. Claude and ChatGPT can reach your own server through one address, https://mcp.distral.app/mcp, if your admin allows Distral Connect. Each Distral Cloud workspace has its own address at cloud.distral.app. Each client's sign-in flow is tested separately, and the status of each is listed in the repo."
      }
     },
     {
@@ -732,7 +732,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <h3>Cloud</h3>
         <div class="price">Beta</div>
         <p class="who">For founders and teams who want zero ops.</p>
-        <ul><li>Hosted workspace with nightly backups and upgrades</li><li>One sign-in at cloud.distral.app</li><li>Claude and ChatGPT connect through mcp.distral.app</li><li>Team review queue</li></ul>
+        <ul><li>Hosted workspace with nightly backups and upgrades</li><li>One sign-in at cloud.distral.app</li><li>Your workspace's own MCP address for any client</li><li>Team review queue</li></ul>
         <p class="soon">Invite-only beta · support@distral.app</p>
       </div>
       <div class="glass plan">
@@ -755,7 +755,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
     </div>
     <div>
       <details open><summary>Is the free version really complete?</summary><p>Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SCIM, enforced SSO and audit log export.</p></details>
-      <details><summary>Which assistants can connect?</summary><p>Anything that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code. Claude and ChatGPT can use one address, https://mcp.distral.app/mcp, for a Distral Cloud workspace or your own server. Each client's sign-in flow is tested separately, and the status of each is listed in the repo.</p></details>
+      <details><summary>Which assistants can connect?</summary><p>Anything that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code. Claude and ChatGPT can reach your own server through one address, https://mcp.distral.app/mcp, if your admin allows Distral Connect. Each Distral Cloud workspace has its own address at cloud.distral.app. Each client's sign-in flow is tested separately, and the status of each is listed in the repo.</p></details>
       <details><summary>Does Distral run its own AI model?</summary><p>No. The assistant you already use does the thinking. Distral stores, versions and serves the result. An optional assist provider can draft proposals with your own model, and it's off by default.</p></details>
       <details><summary>Where does my data live?</summary><p>In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo. On Distral Cloud, each workspace runs in its own private container with nightly backups.</p></details>
       <details><summary>Will agents overwrite what my team wrote?</summary><p>No. Writes must name the revision they expect, locked sections stay word for word, and conflicting edits surface for review instead of replacing anyone's work.</p></details>
