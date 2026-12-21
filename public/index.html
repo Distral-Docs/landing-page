@@ -318,15 +318,16 @@ nav .theme-btn,nav .btn{flex:none}
 /* logos strip */
 .works{padding:56px 0 0;text-align:center}
 .works p{font-size:14px;color:var(--faint)}
-.works .row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;margin-top:20px;font-size:clamp(17px,1.8vw,21px);font-weight:600;letter-spacing:-.03em;color:var(--mute)}
-.works .row span{display:inline-flex;align-items:center;gap:10px}
-.ic{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid rgba(14,15,19,.1)}
-.ic img{display:block;width:18px;height:18px}
-.works-more{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-width:920px;margin:20px auto 0}
-.works-more a{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--body);text-decoration:none;background:var(--bg2);border:1px solid var(--line);transition:color .15s,border-color .15s,background .15s}
-.works-more a:hover{color:var(--ink);border-color:var(--line2);background:var(--bg3)}
-.works-more .all{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
-.works-more .all:hover{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent)}
+.works .row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;margin-top:20px;font-size:clamp(15px,1.45vw,18px);font-weight:600;letter-spacing:-.025em;color:var(--mute)}
+.works .row span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ic{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid rgba(14,15,19,.1)}
+.ic img{display:block;width:16px;height:16px}
+.works-more{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;max-width:1040px;margin:16px auto 0;font-size:13px;color:var(--faint)}
+.works-more a{color:var(--mute);text-decoration:none;transition:color .15s}
+.works-more a:hover{color:var(--ink)}
+.works-more .sep{color:var(--line2);user-select:none}
+.works-more .all{color:var(--accent);font-weight:500;margin-left:4px}
+.works-more .all:hover{color:var(--ink)}
 
 /* principle */
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:56px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
@@ -452,16 +453,21 @@ nav .theme-btn,nav .btn{flex:none}
 @media(max-width:760px){.cmp-wrap::before,.cmp::after{display:none}.cmp{font-size:11.5px;line-height:1.4;table-layout:auto}.stack,.stack thead,.stack tbody,.stack tfoot{display:block}.stack tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:4px;padding:14px 8px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack th,.stack td{border:0!important;padding:6px 5px;width:auto!important;text-align:start;box-shadow:none!important}.stack thead{position:sticky;top:70px;z-index:2;background:var(--bg2);border-radius:16px 16px 0 0;box-shadow:0 -12px 0 0 var(--bg),0 1px 0 var(--line)}.stack thead tr{padding:10px 8px 0;border:0}.stack th:first-child{display:none}.stack thead th{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px}.stack thead th .sub,.cmp-badge{display:none}.stack thead th.us{background:linear-gradient(color-mix(in srgb,var(--accent) 7.5%,var(--bg2)),color-mix(in srgb,var(--accent) 7.5%,var(--bg2))) padding-box,var(--glow) border-box!important;border:1.5px solid transparent!important;border-radius:10px!important}.stack thead .lg{justify-content:center;width:34px;height:34px;padding:0;gap:0;font-size:0;border-radius:9px}.stack thead .lg img{width:20px;height:20px;object-fit:cover;object-position:left center}.stack thead .lg.us{background:none;border:0}.stack thead .lg.us img{width:26px;height:26px}.nm{display:block;font-size:10.5px;font-weight:500;color:var(--mute);white-space:nowrap}.us .nm{color:var(--ink);font-weight:600}.stack td:first-child{grid-column:1/-1;padding:0 2px 8px;font-size:14.5px;font-weight:600;color:var(--ink)}.stack td.us{background:color-mix(in srgb,var(--accent) 7.5%,transparent)!important;border-radius:8px}.stack tfoot tr{grid-template-columns:minmax(0,1fr);padding:14px 12px}.stack tfoot td:not(.us){display:none}.stack tfoot td.us{border-radius:12px;padding:12px;background:color-mix(in srgb,var(--accent) 7%,var(--bg2))!important}.stack tfoot .cmp-cta{justify-content:center}.stack td .yes,.stack td .part,.stack td .no{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.stack td .yes::before,.stack td .part::before,.stack td .no::before{width:16px;height:16px;background-size:10px 10px;margin:0}.cmp-legend{display:none}.key{display:flex;gap:16px;justify-content:center;margin:0;padding:12px 8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}}
 
 /* install slab */
-.slab{border-radius:28px;background:linear-gradient(180deg,#14151B,#0A0B0E);color:#E6E6EB;padding:clamp(28px,6vw,68px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 100px -30px rgba(14,15,19,.45);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.slab{border-radius:28px;background:linear-gradient(180deg,#14151B,#0A0B0E);color:#E6E6EB;padding:clamp(28px,6vw,68px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 100px -30px rgba(14,15,19,.45);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
 .slab::before{content:"";position:absolute;right:-140px;bottom:-180px;width:560px;height:560px;border-radius:50%;background:conic-gradient(from 200deg,#E8432F,#C73A6E,#6A3FE0,#E8432F);filter:blur(120px);opacity:.3}
 .slab>*{position:relative}
 .slab h2{color:#fff}.slab .lede{color:#9EA1AF}.slab .kick{color:#C4B5FF}
 .code{margin-top:18px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
-.code .ch{display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 16px;height:46px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;color:#9EA1AF}
-.code button{font:500 12.5px var(--sans);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;min-height:38px;padding:0 14px;cursor:pointer}
-.code button:hover{background:rgba(255,255,255,.14)}
-.code pre{margin:0;padding:16px 18px;font:13px/1.75 var(--mono);color:#E6E6EB}
-@media(max-width:560px){.code pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+.code .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 8px 0 14px;height:46px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;color:#9EA1AF}
+.code pre{margin:0;padding:16px 18px;font:13px/1.7 var(--mono);color:#E6E6EB;white-space:pre-wrap;overflow-wrap:anywhere}
+.code .ch-tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.code .ch-tabs::-webkit-scrollbar{display:none}
+.code .ch-tabs button{font:500 12.5px var(--sans);color:#8E91A0;background:transparent;border:0;border-radius:8px;min-height:30px;padding:0 10px;cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
+.code .ch-tabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.code .ch-tabs button[aria-selected=true]{color:#fff;background:rgba(255,255,255,.11)}
+.code .copy-btn{font:500 12.5px var(--sans);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;min-height:34px;padding:0 14px;cursor:pointer;flex:none}
+.code .copy-btn:hover{background:rgba(255,255,255,.14)}
+.code .tab-panel[hidden]{display:none}
 .code pre .c{color:#6E7180}.code pre .pr{color:#A68DFF}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .nums div{padding:22px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
@@ -617,18 +623,19 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
     <p>Works with any MCP client, including</p>
     <div class="row"><span><i class="ic"><img src="/assets/logos/claude.svg" alt="" width="18" height="18" loading="lazy"></i>Claude</span><span><i class="ic"><img src="/assets/logos/chatgpt.svg" alt="" width="18" height="18" loading="lazy"></i>ChatGPT</span><span><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="18" height="18" loading="lazy"></i>Gemini</span><span><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="18" height="18" loading="lazy"></i>Gemini CLI</span><span><i class="ic"><img src="/assets/logos/claude-code.png" alt="" width="18" height="18" loading="lazy"></i>Claude Code</span><span><i class="ic"><img src="/assets/logos/cursor.svg" alt="" width="18" height="18" loading="lazy"></i>Cursor</span><span><i class="ic"><img src="/assets/logos/vscode.svg" alt="" width="18" height="18" loading="lazy"></i>VS Code</span></div>
     <div class="works-more" aria-label="More supported AI assistants and coding agents">
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/codex">Codex</a>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/antigravity">Antigravity</a>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/opencode">OpenCode</a>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/jetbrains">JetBrains</a>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/windsurf">Windsurf</a>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/warp">Warp</a>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/microsoft-copilot">Microsoft Copilot</a>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/perplexity">Perplexity</a>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/grok">Grok</a>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/deepseek">DeepSeek</a>
+      <span>+</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/codex">Codex</a><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/antigravity">Antigravity</a><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/opencode">OpenCode</a><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/jetbrains">JetBrains</a><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/windsurf">Windsurf</a><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/warp">Warp</a><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/microsoft-copilot">Copilot</a><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/perplexity">Perplexity</a><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/grok">Grok</a><span class="sep" aria-hidden="true">·</span>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/deepseek">DeepSeek</a><span class="sep" aria-hidden="true">·</span>
       <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/meta-ai">Meta AI</a>
-      <a class="all" href="https://github.com/Distral-Docs/distral-plugin">All plugins →</a>
+      <a class="all" href="https://github.com/Distral-Docs/distral-plugin">All 18 →</a>
     </div>
   </div>
 </div>
@@ -784,23 +791,26 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <h2>Self-host it with one command.</h2>
         <p class="lede">One container, with no Postgres, Redis or separate auth server. Setup takes about a minute with Docker, and your pages live in a Git repo on your own volume.</p>
         <div class="code">
-          <div class="ch"><span>Docker</span><button type="button" data-copy="curl -fsSL https://distral.app/install | bash">Copy</button></div>
+          <div class="ch"><span>Docker</span><button type="button" class="copy-btn" data-copy="curl -fsSL https://distral.app/install | bash">Copy</button></div>
           <pre><span class="c"># pull the image, generate secrets, start</span>
 <span class="pr">$</span> curl -fsSL https://distral.app/install | bash</pre>
         </div>
-        <div class="code">
-          <div class="ch"><span>Claude Code</span><button type="button" data-copy="/plugin install distral-docs --marketplace Distral-Docs/distral-plugin">Copy</button></div>
-          <pre><span class="pr">&gt;</span> /plugin install distral-docs --marketplace Distral-Docs/distral-plugin</pre>
+        <div class="code" data-client-tabs>
+          <div class="ch">
+            <div class="ch-tabs" role="tablist" aria-label="Connect a client">
+              <button type="button" role="tab" aria-selected="true" data-tab="claude-code">Claude Code</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="gemini-cli">Gemini CLI</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="codex">Codex</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="opencode">OpenCode</button>
+            </div>
+            <button type="button" class="copy-btn" data-copy-active data-copy="/plugin install distral-docs --marketplace Distral-Docs/distral-plugin">Copy</button>
+          </div>
+          <pre class="tab-panel" role="tabpanel" data-panel="claude-code" data-cmd="/plugin install distral-docs --marketplace Distral-Docs/distral-plugin"><span class="pr">&gt;</span> /plugin install distral-docs --marketplace Distral-Docs/distral-plugin</pre>
+          <pre class="tab-panel" role="tabpanel" data-panel="gemini-cli" data-cmd="gemini extensions install https://github.com/Distral-Docs/distral-plugin" hidden><span class="pr">$</span> gemini extensions install https://github.com/Distral-Docs/distral-plugin</pre>
+          <pre class="tab-panel" role="tabpanel" data-panel="codex" data-cmd="codex mcp add distral --url 'https://mcp.distral.app/mcp'" hidden><span class="pr">$</span> codex mcp add distral --url 'https://mcp.distral.app/mcp'</pre>
+          <pre class="tab-panel" role="tabpanel" data-panel="opencode" data-cmd="opencode mcp add distral --url https://mcp.distral.app/mcp" hidden><span class="pr">$</span> opencode mcp add distral --url https://mcp.distral.app/mcp</pre>
         </div>
-        <div class="code">
-          <div class="ch"><span>Gemini CLI</span><button type="button" data-copy="gemini extensions install https://github.com/Distral-Docs/distral-plugin">Copy</button></div>
-          <pre><span class="pr">$</span> gemini extensions install https://github.com/Distral-Docs/distral-plugin</pre>
-        </div>
-        <div class="code">
-          <div class="ch"><span>OpenAI Codex</span><button type="button" data-copy="codex mcp add distral --url 'https://mcp.distral.app/mcp'">Copy</button></div>
-          <pre><span class="pr">$</span> codex mcp add distral --url <span class="c">'https://mcp.distral.app/mcp'</span></pre>
-        </div>
-        <p class="small">Configs for Cursor, Antigravity, OpenCode, JetBrains, Windsurf, Warp, Microsoft Copilot, Perplexity, Grok, DeepSeek and Meta AI live in <a href="https://github.com/Distral-Docs/distral-plugin" style="color:#C4B5FF">Distral-Docs/distral-plugin</a>. To look around first, open the read-only demo at <a href="https://demo.distral.app" style="color:#C4B5FF">demo.distral.app</a> (MCP: <span class="mono">https://demo.distral.app/mcp</span>).</p>
+        <p class="small">Browse all <a href="https://github.com/Distral-Docs/distral-plugin" style="color:#C4B5FF">18 plugins &amp; connectors →</a> or try the read-only demo at <a href="https://demo.distral.app" style="color:#C4B5FF">demo.distral.app</a>.</p>
       </div>
       <div>
         <div class="nums">
@@ -896,6 +906,6 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
   </div>
 </footer>
 
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>
