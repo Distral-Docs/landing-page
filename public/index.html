@@ -229,9 +229,9 @@ nav .theme-btn svg{width:17px;height:17px}
 nav .theme-btn,nav .btn{flex:none}
 @media(max-width:380px){nav .bar{margin:0 10px;gap:6px;padding:0 6px 0 12px}nav .btn{padding:0 13px;font-size:14px}nav .theme-btn{width:34px}}
 
-.mk-d{display:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mk-l{display:none}:root:not([data-theme=light]) .mk-d{display:block}}
-:root[data-theme=dark] .mk-l{display:none}:root[data-theme=dark] .mk-d{display:block}
+.mk-d,.lg img.mk-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mk-l,:root:not([data-theme=light]) .lg img.mk-l{display:none}:root:not([data-theme=light]) .mk-d,:root:not([data-theme=light]) .lg img.mk-d{display:block}}
+:root[data-theme=dark] .mk-l,:root[data-theme=dark] .lg img.mk-l{display:none}:root[data-theme=dark] .mk-d,:root[data-theme=dark] .lg img.mk-d{display:block}
 /* hero */
 .hero{padding:clamp(92px,8.5vw,112px) 0 0;text-align:center;overflow:hidden;background:radial-gradient(110% 60% at 50% 0%,var(--bg2) 25%,var(--bg) 72%)}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(60% 45% at 50% 22%,#000,transparent);-webkit-mask-image:radial-gradient(60% 45% at 50% 22%,#000,transparent);pointer-events:none;opacity:.7}
@@ -403,25 +403,48 @@ nav .theme-btn,nav .btn{flex:none}
 @media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.b.wide{grid-column:auto}}
 
 /* compare */
-.tbl{margin-top:56px;padding:6px;border-radius:22px}
-.cmp{width:100%;border-collapse:collapse;font-size:15px}
-.cmp th,.cmp td{padding:16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp-wrap{position:relative;margin-top:40px}
+.cmp-wrap::before{content:"";position:absolute;left:24%;top:-24px;width:30%;height:calc(100% + 48px);background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent 72%);filter:blur(48px);pointer-events:none;z-index:0}
+.tbl{position:relative;z-index:1;padding:0;border-radius:24px;overflow:visible}
+.cmp{position:relative;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:14px}
+.cmp::after{content:"";position:absolute;left:27%;width:18.25%;top:0;bottom:0;border-radius:18px;padding:1.5px;background:var(--glow);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:2}
+.cmp th,.cmp td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.cmp thead th:first-child{width:27%}
+.cmp thead th:not(:first-child){width:18.25%}
 .cmp tbody tr:last-child td{border-bottom:0}
-.cmp thead th{font-weight:500;color:var(--mute);font-size:14px}
-.cmp thead th.us{color:var(--ink);font-weight:600}
-.cmp td:first-child{color:var(--ink);font-weight:500;width:31%}
-.cmp td.us{background:color-mix(in srgb,var(--accent) 5%,transparent)}
-.cmp tbody tr:first-child td.us{border-radius:12px 12px 0 0}
-.yes,.no,.part{display:inline-flex;align-items:center;gap:9px}
-.yes::before,.no::before,.part::before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
-.yes::before{background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 14%,transparent)}.part::before{background:var(--amber);box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 14%,transparent)}.no::before{box-shadow:inset 0 0 0 1.5px var(--faint)}
-.no{color:var(--mute)}
+.cmp thead th{padding:20px 18px 16px;font-weight:500;color:var(--mute);font-size:13.5px;vertical-align:bottom}
+.cmp thead th .sub{display:block;margin-top:4px;font-size:12px;font-weight:400;color:var(--faint);line-height:1.35}
+.cmp thead th.us{position:relative;color:var(--ink);font-weight:600;padding-top:16px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 11%,var(--bg2)),color-mix(in srgb,var(--accent) 5%,var(--bg2)));box-shadow:0 -14px 36px -18px color-mix(in srgb,var(--accent) 32%,transparent)}
+.cmp thead th.us .sub{color:var(--accent);font-weight:500}
+.cmp-badge{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px;padding:3px 9px;border-radius:999px;font:500 11px/1.2 var(--sans);letter-spacing:.01em;color:#fff;background:var(--glow);box-shadow:0 4px 14px -4px rgba(106,63,224,.55)}
+.cmp td:first-child{color:var(--ink);font-weight:500;width:27%;padding-left:24px}
+.cmp td:not(:first-child):not(.us){color:var(--mute);font-size:13.5px}
+.cmp td.us{background:color-mix(in srgb,var(--accent) 4.5%,var(--bg2));color:var(--ink);font-weight:500;border-bottom-color:color-mix(in srgb,var(--accent) 14%,var(--line))}
+.cmp tbody tr{transition:background .15s}
+.cmp tbody tr:hover td:not(.us){background:color-mix(in srgb,var(--line) 45%,transparent)}
+.cmp tbody tr:hover td.us{background:color-mix(in srgb,var(--accent) 7.5%,var(--bg2))}
+.cmp tfoot td{padding:14px 18px;border-top:1px solid var(--line);border-bottom:0}
+.cmp tfoot td.us{border-radius:0 0 18px 18px;background:color-mix(in srgb,var(--accent) 6.5%,var(--bg2));border-top-color:color-mix(in srgb,var(--accent) 16%,var(--line));box-shadow:0 18px 40px -22px color-mix(in srgb,var(--accent) 34%,transparent)}
+.cmp-cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cmp-cta .btn{min-height:36px;padding:0 14px;font-size:13px}
+.cmp-tag{display:inline-flex;align-items:center;margin-top:4px;padding:2px 8px;border-radius:999px;font:500 11.5px var(--mono);color:var(--green);background:color-mix(in srgb,var(--green) 11%,transparent);border:1px solid color-mix(in srgb,var(--green) 22%,transparent)}
+.yes,.no,.part{display:inline-flex;align-items:flex-start;gap:10px;line-height:1.4}
+.yes::before,.no::before,.part::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;margin-top:1px;background-repeat:no-repeat;background-position:center;background-size:11px 11px}
+.yes::before{background-color:color-mix(in srgb,var(--green) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 28%,transparent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23047857' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3l2.2 2.2 4.8-5'/%3E%3C/svg%3E")}
+.part::before{background-color:color-mix(in srgb,var(--amber) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 28%,transparent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239A5B00' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M3 6h6'/%3E%3C/svg%3E")}
+.no::before{background-color:color-mix(in srgb,var(--faint) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--faint) 28%,transparent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238F92A1' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M3.5 3.5l5 5M8.5 3.5l-5 5'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yes::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2334D399' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3l2.2 2.2 4.8-5'/%3E%3C/svg%3E")}:root:not([data-theme=light]) .part::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23FBBF24' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M3 6h6'/%3E%3C/svg%3E")}}
+:root[data-theme=dark] .yes::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2334D399' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.3l2.2 2.2 4.8-5'/%3E%3C/svg%3E")}
+:root[data-theme=dark] .part::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23FBBF24' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M3 6h6'/%3E%3C/svg%3E")}
+.no{color:var(--faint)}
 .lg{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:9px;background:#fff;border:1px solid rgba(14,15,19,.1);color:#191919;font-weight:600;font-size:14px;white-space:nowrap}
 .lg img{display:block;height:18px;width:auto}.lg img[width="20"]{height:20px}
-.lg.us{background:none;border:0;padding:0;color:var(--ink)}
-#compare .note{margin:18px 4px 0;font-size:13px;color:var(--mute);max-width:72ch}
+.lg.us{background:none;border:0;padding:0;color:var(--ink);font-size:15.5px}
+.cmp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:18px 4px 0}
+.cmp-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mute)}
+#compare .note{margin:0;font-size:12.5px;color:var(--faint);max-width:66ch}
 .nm,.key{display:none}
-@media(max-width:600px){.cmp{font-size:11.5px;line-height:1.4}.stack,.stack thead,.stack tbody{display:block}.stack tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:4px;padding:14px 8px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack th,.stack td{border:0!important;padding:6px 5px;width:auto!important;text-align:start;color:var(--body)}.stack thead{position:sticky;top:76px;z-index:2;background:var(--bg2);border-radius:16px 16px 0 0;box-shadow:0 1px 0 var(--line)}.stack thead tr{padding:8px 8px 0;border:0}.stack th:first-child{display:none}.stack thead th{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px}.stack thead .lg{justify-content:center;width:34px;height:34px;padding:0;gap:0;font-size:0;border-radius:9px}.stack thead .lg img{width:20px;height:20px;object-fit:cover;object-position:left center}.stack thead .lg.us{background:none;border:0}.stack thead .lg.us img{width:26px;height:26px}.nm{display:block;font-size:10.5px;font-weight:500;color:var(--mute);white-space:nowrap}.us .nm{color:var(--ink);font-weight:600}.stack td:first-child{grid-column:1/-1;padding:0 2px 6px;font-size:14.5px;font-weight:600;color:var(--ink)}.stack th.us,.stack td.us{background:color-mix(in srgb,var(--accent) 7%,transparent)!important;border-radius:8px}.stack thead .us{border-radius:8px 8px 0 0}.stack td .yes,.stack td .part,.stack td .no{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.stack td .yes::before,.stack td .part::before,.stack td .no::before{margin:4px 0 0 4px}.key{display:flex;gap:18px;justify-content:center;margin:0;padding:12px 8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}}
+@media(max-width:760px){.cmp-wrap::before,.cmp::after{display:none}.cmp{font-size:11.5px;line-height:1.4;table-layout:auto}.stack,.stack thead,.stack tbody,.stack tfoot{display:block}.stack tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:4px;padding:14px 8px;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border-bottom:0}.stack th,.stack td{border:0!important;padding:6px 5px;width:auto!important;text-align:start;box-shadow:none!important}.stack thead{position:sticky;top:70px;z-index:2;background:var(--bg2);border-radius:16px 16px 0 0;box-shadow:0 -12px 0 0 var(--bg),0 1px 0 var(--line)}.stack thead tr{padding:10px 8px 0;border:0}.stack th:first-child{display:none}.stack thead th{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px}.stack thead th .sub,.cmp-badge{display:none}.stack thead th.us{background:linear-gradient(color-mix(in srgb,var(--accent) 7.5%,var(--bg2)),color-mix(in srgb,var(--accent) 7.5%,var(--bg2))) padding-box,var(--glow) border-box!important;border:1.5px solid transparent!important;border-radius:10px!important}.stack thead .lg{justify-content:center;width:34px;height:34px;padding:0;gap:0;font-size:0;border-radius:9px}.stack thead .lg img{width:20px;height:20px;object-fit:cover;object-position:left center}.stack thead .lg.us{background:none;border:0}.stack thead .lg.us img{width:26px;height:26px}.nm{display:block;font-size:10.5px;font-weight:500;color:var(--mute);white-space:nowrap}.us .nm{color:var(--ink);font-weight:600}.stack td:first-child{grid-column:1/-1;padding:0 2px 8px;font-size:14.5px;font-weight:600;color:var(--ink)}.stack td.us{background:color-mix(in srgb,var(--accent) 7.5%,transparent)!important;border-radius:8px}.stack tfoot tr{grid-template-columns:minmax(0,1fr);padding:14px 12px}.stack tfoot td:not(.us){display:none}.stack tfoot td.us{border-radius:12px;padding:12px;background:color-mix(in srgb,var(--accent) 7%,var(--bg2))!important}.stack tfoot .cmp-cta{justify-content:center}.stack td .yes,.stack td .part,.stack td .no{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.stack td .yes::before,.stack td .part::before,.stack td .no::before{width:16px;height:16px;background-size:10px 10px;margin:0}.cmp-legend{display:none}.key{display:flex;gap:16px;justify-content:center;margin:0;padding:12px 8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}}
 
 /* install slab */
 .slab{border-radius:28px;background:linear-gradient(180deg,#14151B,#0A0B0E);color:#E6E6EB;padding:clamp(28px,6vw,68px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 100px -30px rgba(14,15,19,.45);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -708,21 +731,29 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <h2>Distral Docs vs. Mintlify, Notion and Confluence</h2>
       <p class="lede">Mintlify publishes product docs. Notion and Confluence run team workspaces. All three now offer MCP. Distral is built as the memory your assistants and coding agents share, on your own server, in plain Git.</p>
     </div>
+    <div class="cmp-wrap">
     <div class="card tbl">
     <table class="cmp stack">
-      <thead><tr><th></th><th class="us"><span class="lg us"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="20" height="20" loading="lazy"><img class="mk-d" src="/assets/mark-dark-64.webp" alt="" width="20" height="20" loading="lazy">Distral Docs</span><span class="nm">Distral</span></th><th><span class="lg"><img src="/assets/logos/mintlify.svg" alt="Mintlify" width="82" height="18" loading="lazy"></span><span class="nm">Mintlify</span></th><th><span class="lg"><img src="/assets/logos/notion.png" alt="" width="20" height="20" loading="lazy">Notion</span><span class="nm">Notion</span></th><th><span class="lg"><img src="/assets/logos/confluence.svg" alt="Confluence by Atlassian" width="83" height="18" loading="lazy"></span><span class="nm">Confluence</span></th></tr></thead>
+      <thead><tr><th></th><th class="us"><span class="cmp-badge">Built for AI memory</span><span class="lg us"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="20" height="20" loading="lazy"><img class="mk-d" src="/assets/mark-dark-64.webp" alt="" width="20" height="20" loading="lazy">Distral Docs</span><span class="nm">Distral</span><span class="sub">Shared memory in Git</span></th><th><span class="lg"><img src="/assets/logos/mintlify.svg" alt="Mintlify" width="82" height="18" loading="lazy"></span><span class="nm">Mintlify</span><span class="sub">Public product docs</span></th><th><span class="lg"><img src="/assets/logos/notion.png" alt="" width="20" height="20" loading="lazy">Notion</span><span class="nm">Notion</span><span class="sub">Team workspace</span></th><th><span class="lg"><img src="/assets/logos/confluence.svg" alt="Confluence by Atlassian" width="83" height="18" loading="lazy"></span><span class="nm">Confluence</span><span class="sub">Atlassian wiki</span></th></tr></thead>
       <tbody>
         <tr><td>Made for</td><td class="us"><span>Shared memory for assistants and agents</span></td><td><span>Product and API docs</span></td><td><span>All-in-one team workspace</span></td><td><span>Team wiki in the Atlassian suite</span></td></tr>
         <tr><td>Assistants read and write over MCP</td><td class="us"><span class="yes">Any MCP client</span></td><td><span class="yes">Hosted MCP server</span></td><td><span class="yes">Hosted MCP server</span></td><td><span class="yes">Rovo MCP server, billed in Rovo credits</span></td></tr>
         <tr><td>Agents can't overwrite people's work</td><td class="us"><span class="yes">Revision checks and human locks</span></td><td><span class="yes">Edits wait as drafts or pull requests</span></td><td><span class="part">Edits apply directly, with page history</span></td><td><span class="part">Edits apply directly, with version history</span></td></tr>
         <tr><td>Plain files in a Git repo you own</td><td class="us"><span class="yes">Markdown in Git</span></td><td><span class="yes">MDX in your Git repo</span></td><td><span class="part">Markdown and CSV export</span></td><td><span class="part">PDF, HTML, CSV or XML export</span></td></tr>
         <tr><td>Run it on your own servers</td><td class="us"><span class="yes">Free, one container</span></td><td><span class="part">Enterprise plan only</span></td><td><span class="no">Cloud only</span></td><td><span class="part">Data Center, ends March 2029</span></td></tr>
-        <tr><td>Price</td><td class="us"><span>Free and open source (Apache-2.0)</span></td><td><span>Free tier, Pro $450 a month billed yearly</span></td><td><span>Free tier, paid plans per seat</span></td><td><span>Free up to 10 users, then per user</span></td></tr>
+        <tr><td>Price</td><td class="us"><span>Free and open source<br><span class="cmp-tag">Apache-2.0</span></span></td><td><span>Free tier, Pro $450 a month billed yearly</span></td><td><span>Free tier, paid plans per seat</span></td><td><span>Free up to 10 users, then per user</span></td></tr>
       </tbody>
+      <tfoot>
+        <tr><td></td><td class="us"><div class="cmp-cta"><a class="btn pri" href="#self-host">Self-host free</a><a class="btn sec" href="https://demo.distral.app">Live demo</a></div></td><td></td><td></td><td></td></tr>
+      </tfoot>
     </table>
     <p class="key"><span class="yes">Yes</span><span class="part">Partly</span><span class="no">No</span></p>
     </div>
-    <p class="note">Checked against each company's own site and docs on December 16, 2026. Mintlify, Notion, Confluence and Atlassian names and logos are trademarks of their owners, shown only to compare products. Distral Docs is not affiliated with or endorsed by them.</p>
+    </div>
+    <div class="cmp-foot">
+      <p class="note">Checked against each company's own site and docs on December 16, 2026. Mintlify, Notion, Confluence and Atlassian names and logos are trademarks of their owners, shown only to compare products. Distral Docs is not affiliated with or endorsed by them.</p>
+      <div class="cmp-legend"><span class="yes">Yes</span><span class="part">Partly</span><span class="no">No</span></div>
+    </div>
   </div>
 </section>
 
@@ -842,6 +873,6 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
   </div>
 </footer>
 
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
 </body>
 </html>
