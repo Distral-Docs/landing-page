@@ -22,6 +22,22 @@
     let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
     c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
   }
+  for (const box of document.querySelectorAll('[data-client-tabs]')) {
+    const tabs = box.querySelectorAll('[data-tab]');
+    const panels = box.querySelectorAll('[data-panel]');
+    const copyBtn = box.querySelector('[data-copy-active]');
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        for (const t of tabs) t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+        for (const p of panels) {
+          const active = p.dataset.panel === target;
+          p.hidden = !active;
+          if (active && copyBtn) copyBtn.dataset.copy = p.dataset.cmd || '';
+        }
+      });
+    }
+  }
   for (const b of document.querySelectorAll('[data-copy]')) {
     b.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
