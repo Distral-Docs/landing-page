@@ -114,7 +114,7 @@
      "name": "Which assistants can connect?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Any client that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Gemini CLI, Claude Code, Cursor and VS Code. Official Claude Code and Gemini CLI plugins are in Distral-Docs/distral-plugin on GitHub. Claude and ChatGPT can reach your own server through https://mcp.distral.app/mcp if your admin allows Distral Connect. Which clients have been tested live is listed per client in the repo."
+      "text": "Any client that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Gemini CLI, Microsoft Copilot, Perplexity, Grok, DeepSeek, Meta AI, Claude Code, OpenAI Codex, Antigravity, Cursor, OpenCode, JetBrains, Windsurf, Warp and VS Code. Official plugin and connector packages live in Distral-Docs/distral-plugin on GitHub. Claude and ChatGPT can reach your own server through https://mcp.distral.app/mcp if your admin allows Distral Connect. Which clients have been tested live is listed per client in the repo."
      }
     },
     {
@@ -322,6 +322,11 @@ nav .theme-btn,nav .btn{flex:none}
 .works .row span{display:inline-flex;align-items:center;gap:10px}
 .ic{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid rgba(14,15,19,.1)}
 .ic img{display:block;width:18px;height:18px}
+.works-more{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;max-width:920px;margin:20px auto 0}
+.works-more a{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--body);text-decoration:none;background:var(--bg2);border:1px solid var(--line);transition:color .15s,border-color .15s,background .15s}
+.works-more a:hover{color:var(--ink);border-color:var(--line2);background:var(--bg3)}
+.works-more .all{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.works-more .all:hover{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent)}
 
 /* principle */
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:56px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
@@ -533,7 +538,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 
 <header class="hero" id="top">
   <div class="wrap">
-    <a class="ann" href="https://github.com/Distral-Docs/distral-plugin"><b>New</b>Official Claude Code &amp; Gemini CLI plugins <span class="arr">→</span></a>
+    <a class="ann" href="https://github.com/Distral-Docs/distral-plugin"><b>New</b>Plugins &amp; connectors for 18 AI clients <span class="arr">→</span></a>
     <div class="object" aria-label="The Distral ribbon knot with the assistants it connects">
       <div class="halo"></div>
       <div class="floor"></div>
@@ -611,6 +616,20 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
   <div class="wrap">
     <p>Works with any MCP client, including</p>
     <div class="row"><span><i class="ic"><img src="/assets/logos/claude.svg" alt="" width="18" height="18" loading="lazy"></i>Claude</span><span><i class="ic"><img src="/assets/logos/chatgpt.svg" alt="" width="18" height="18" loading="lazy"></i>ChatGPT</span><span><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="18" height="18" loading="lazy"></i>Gemini</span><span><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="18" height="18" loading="lazy"></i>Gemini CLI</span><span><i class="ic"><img src="/assets/logos/claude-code.png" alt="" width="18" height="18" loading="lazy"></i>Claude Code</span><span><i class="ic"><img src="/assets/logos/cursor.svg" alt="" width="18" height="18" loading="lazy"></i>Cursor</span><span><i class="ic"><img src="/assets/logos/vscode.svg" alt="" width="18" height="18" loading="lazy"></i>VS Code</span></div>
+    <div class="works-more" aria-label="More supported AI assistants and coding agents">
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/codex">Codex</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/antigravity">Antigravity</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/opencode">OpenCode</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/jetbrains">JetBrains</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/windsurf">Windsurf</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/warp">Warp</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/microsoft-copilot">Microsoft Copilot</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/perplexity">Perplexity</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/grok">Grok</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/deepseek">DeepSeek</a>
+      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/meta-ai">Meta AI</a>
+      <a class="all" href="https://github.com/Distral-Docs/distral-plugin">All plugins →</a>
+    </div>
   </div>
 </div>
 
@@ -777,7 +796,11 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
           <div class="ch"><span>Gemini CLI</span><button type="button" data-copy="gemini extensions install https://github.com/Distral-Docs/distral-plugin">Copy</button></div>
           <pre><span class="pr">$</span> gemini extensions install https://github.com/Distral-Docs/distral-plugin</pre>
         </div>
-        <p class="small">To look around first, open the read-only demo at <a href="https://demo.distral.app" style="color:#C4B5FF">demo.distral.app</a> (MCP: <span class="mono">https://demo.distral.app/mcp</span>). MCP clients connect to <span class="mono">https://your-host/mcp</span>. Claude and ChatGPT can also use <span class="mono">https://mcp.distral.app/mcp</span> if your admin allows Distral Connect.</p>
+        <div class="code">
+          <div class="ch"><span>OpenAI Codex</span><button type="button" data-copy="codex mcp add distral --url 'https://mcp.distral.app/mcp'">Copy</button></div>
+          <pre><span class="pr">$</span> codex mcp add distral --url <span class="c">'https://mcp.distral.app/mcp'</span></pre>
+        </div>
+        <p class="small">Configs for Cursor, Antigravity, OpenCode, JetBrains, Windsurf, Warp, Microsoft Copilot, Perplexity, Grok, DeepSeek and Meta AI live in <a href="https://github.com/Distral-Docs/distral-plugin" style="color:#C4B5FF">Distral-Docs/distral-plugin</a>. To look around first, open the read-only demo at <a href="https://demo.distral.app" style="color:#C4B5FF">demo.distral.app</a> (MCP: <span class="mono">https://demo.distral.app/mcp</span>).</p>
       </div>
       <div>
         <div class="nums">
@@ -806,7 +829,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <h3>Community</h3>
         <div class="price">$0 <small>forever</small></div>
         <p class="who">For developers, self-hosters and small teams.</p>
-        <ul><li>All 19 MCP tools, with OAuth 2.1 and scoped tokens</li><li>OIDC sign-in, with owner, editor and viewer roles</li><li>Simple mode for teammates, Developer mode for engineers</li><li>Pages in Git + Markdown, with full-text and vector search</li><li>Optional draft help from your own model, including local ones</li><li>Claude Code &amp; Gemini CLI plugins</li></ul>
+        <ul><li>All 19 MCP tools, with OAuth 2.1 and scoped tokens</li><li>OIDC sign-in, with owner, editor and viewer roles</li><li>Simple mode for teammates, Developer mode for engineers</li><li>Pages in Git + Markdown, with full-text and vector search</li><li>Optional draft help from your own model, including local ones</li><li>Plugins &amp; connectors for 18 AI clients and coding agents</li></ul>
         <a class="btn pri" href="https://github.com/Distral-Docs/distral-app">Get it on GitHub</a>
       </div>
       <div class="glass plan">
@@ -838,7 +861,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
     <div>
       <details open><summary><span>What is Distral Docs?</span></summary><p>Distral Docs is an open-source, self-hosted wiki that AI assistants and coding agents share over MCP. Claude, ChatGPT, Cursor, Claude Code and other MCP clients read and write the same Markdown pages, stored in a Git repository you own. It is licensed under Apache-2.0.</p></details>
       <details><summary><span>Is the free version really complete?</span></summary><p>Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SCIM, enforced SSO and audit log export.</p></details>
-      <details><summary><span>Which assistants can connect?</span></summary><p>Any client that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Gemini CLI, Claude Code, Cursor and VS Code. Official Claude Code and Gemini CLI plugins are in <a href="https://github.com/Distral-Docs/distral-plugin">Distral-Docs/distral-plugin</a> on GitHub. Claude and ChatGPT can reach your own server through https://mcp.distral.app/mcp if your admin allows Distral Connect. Which clients have been tested live is listed per client <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">in the repo</a>.</p></details>
+      <details><summary><span>Which assistants can connect?</span></summary><p>Any client that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Gemini CLI, Microsoft Copilot, Perplexity, Grok, DeepSeek, Meta AI, Claude Code, OpenAI Codex, Antigravity, Cursor, OpenCode, JetBrains, Windsurf, Warp and VS Code. Official plugin and connector packages live in <a href="https://github.com/Distral-Docs/distral-plugin">Distral-Docs/distral-plugin</a> on GitHub. Claude and ChatGPT can reach your own server through https://mcp.distral.app/mcp if your admin allows Distral Connect. Which clients have been tested live is listed per client <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">in the repo</a>.</p></details>
       <details><summary><span>Does Distral run its own AI model?</span></summary><p>No. The assistant you already use does the thinking. Distral stores, versions and serves the result. An optional assist provider can draft proposals with your own model, and it's off by default.</p></details>
       <details><summary><span>Where does my data live?</span></summary><p>In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo. On Distral Cloud, each workspace runs in its own private container with nightly backups.</p></details>
       <details><summary><span>Is there a hosted version?</span></summary><p>Yes. Distral Cloud runs your workspace for you at cloud.distral.app, and each workspace gets its own MCP address. It is in invite-only beta. Ask at support@distral.app.</p></details>
