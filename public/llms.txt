@@ -1,18 +1,19 @@
 # Distral Docs
 
-> Distral Docs is an open-source (Apache-2.0), self-hosted knowledge base that AI assistants and coding agents share over MCP. Claude, ChatGPT, Gemini, Claude Code, Cursor and VS Code read and write one versioned wiki of Markdown files in a Git repository you own, through a single OAuth-protected Streamable HTTP `/mcp` endpoint.
+> Distral Docs is an open-source (Apache-2.0), self-hosted knowledge base that AI assistants and coding agents share over MCP. Claude, ChatGPT, Gemini, Gemini CLI, Claude Code, Cursor and VS Code read and write one versioned wiki of Markdown files in a Git repository you own, through a single OAuth-protected Streamable HTTP `/mcp` endpoint.
 
-Distral does not run its own AI model: the assistant you already use does the thinking, and Distral stores, versions and serves the result. Writes are revision-checked, sections marked with a human lock stay word for word, and only people can mark a page as verified. Pages carry typed properties and relations checked on every write.
+Distral does not run its own AI model: the assistant you already use does the thinking, and Distral stores, versions and serves the result. Writes are revision-checked, sections marked with a human lock stay word for word, and only people can mark a page as verified. Pages carry typed properties and relations checked on every write. A per-user **Simple vs. Developer mode** toggle lets non-technical teammates read a calm, jargon-free wiki while engineers keep commit SHAs, Git paths, raw Markdown, and MCP details one switch away.
 
-The Community edition is free and complete for self-hosting with Docker or Node.js 22. Distral Cloud, a hosted edition at https://cloud.distral.app, is in invite-only beta. Each Cloud workspace has its own MCP address, https://cloud.distral.app/w/<workspace>/mcp. Claude and ChatGPT can reach a self-hosted server whose admin allows it through one address: https://mcp.distral.app/mcp (Distral Connect). Enterprise features (SCIM, enforced SSO, audit log export, priority support) are in development.
+The Community edition is free and complete for self-hosting with Docker or Node.js 22. A read-only live preview is available with no sign-in at https://demo.distral.app (read-only MCP endpoint at https://demo.distral.app/mcp). Distral Cloud, a hosted edition at https://cloud.distral.app, is in invite-only beta. Each Cloud workspace has its own MCP address, https://cloud.distral.app/w/<workspace>/mcp. Claude and ChatGPT can reach a self-hosted server whose admin allows it through one address: https://mcp.distral.app/mcp (Distral Connect). Enterprise features (SCIM, enforced SSO, audit log export, priority support) are in development.
 
 ## Product
 
 - [Home](https://distral.app/): what Distral does, how it compares with Mintlify, Notion and Confluence, plans and FAQ
+- [Live demo](https://demo.distral.app/): read-only pre-seeded preview (no sign-in needed; read-only MCP at `https://demo.distral.app/mcp`)
 - [Source code](https://github.com/Distral-Docs/distral-app): server, web app, install script and Docker image
+- [Official plugins & extensions](https://github.com/Distral-Docs/distral-plugin): Claude Code plugin, Gemini CLI extension, Antigravity and ChatGPT packages
 - [Documentation](https://github.com/Distral-Docs/distral-app/tree/main/docs): deployment, OIDC sign-in, ontology, freshness, export, security
-- [Client setup](https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md): connecting Claude, ChatGPT, Cursor, VS Code and Claude Code
-- [Claude Code plugin](https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/distral-docs)
+- [Client setup](https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md): connecting Claude, ChatGPT, Gemini, Gemini CLI, Cursor, VS Code and Claude Code
 
 ## Contact
 
