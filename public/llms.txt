@@ -8,7 +8,7 @@ The Community edition is free and complete for self-hosting with Docker or Node.
 
 ## Product
 
-- [Home](https://distral.app/): what Distral does, how it compares with Mintlify, Notion and Confluence, plans and FAQ
+- [Home](https://distral.app/): what Distral does, how it works with coding agents, how it compares with Mintlify, Notion and Confluence, pricing and FAQ
 - [Live demo](https://demo.distral.app/): read-only pre-seeded preview (no sign-in needed; read-only MCP at `https://demo.distral.app/mcp`)
 - [Source code](https://github.com/Distral-Docs/distral-app): server, web app, install script and Docker image
 - [Official plugins & extensions](https://github.com/Distral-Docs/distral-plugin): Claude Code plugin, Gemini CLI extension, Antigravity and ChatGPT packages
