@@ -315,19 +315,20 @@ nav .theme-btn,nav .btn{flex:none}
 @media(max-width:1020px){.app .body{grid-template-columns:minmax(0,1fr) 280px}.side{display:none}}
 @media(max-width:720px){.app{transform:none}.app .body{grid-template-columns:minmax(0,1fr);height:auto}.inbox{display:none}.doc h4{font-size:24px}}
 
-/* logos strip */
-.works{padding:56px 0 0;text-align:center}
+/* logos strip (infinite marquee) */
+.works{padding:52px 0 0;text-align:center}
 .works p{font-size:14px;color:var(--faint)}
-.works .row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;margin-top:20px;font-size:clamp(15px,1.45vw,18px);font-weight:600;letter-spacing:-.025em;color:var(--mute)}
-.works .row span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.ic{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid rgba(14,15,19,.1)}
+.ic{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid rgba(14,15,19,.1);color:#14151B}
 .ic img{display:block;width:16px;height:16px}
-.works-more{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;max-width:1040px;margin:16px auto 0;font-size:13px;color:var(--faint)}
-.works-more a{color:var(--mute);text-decoration:none;transition:color .15s}
-.works-more a:hover{color:var(--ink)}
-.works-more .sep{color:var(--line2);user-select:none}
-.works-more .all{color:var(--accent);font-weight:500;margin-left:4px}
-.works-more .all:hover{color:var(--ink)}
+.ic svg{display:block;width:16px;height:16px}
+.marquee{position:relative;max-width:1200px;margin:22px auto 0;overflow:hidden;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;align-items:center;width:max-content;gap:36px;padding-right:36px;animation:marquee 44s linear infinite;will-change:transform}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;gap:36px}
+.marquee-item{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:600;letter-spacing:-.025em;color:var(--mute);text-decoration:none;white-space:nowrap;transition:color .15s}
+.marquee-item:hover{color:var(--ink)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee{-webkit-mask-image:none;mask-image:none}.marquee-track{animation:none;width:auto;justify-content:center;padding-right:0}.marquee-group{flex-wrap:wrap;justify-content:center;gap:14px 28px}.marquee-group[aria-hidden="true"]{display:none}}
 
 /* principle */
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:56px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
@@ -620,22 +621,50 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 
 <div class="works">
   <div class="wrap">
-    <p>Works with any MCP client, including</p>
-    <div class="row"><span><i class="ic"><img src="/assets/logos/claude.svg" alt="" width="18" height="18" loading="lazy"></i>Claude</span><span><i class="ic"><img src="/assets/logos/chatgpt.svg" alt="" width="18" height="18" loading="lazy"></i>ChatGPT</span><span><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="18" height="18" loading="lazy"></i>Gemini</span><span><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="18" height="18" loading="lazy"></i>Gemini CLI</span><span><i class="ic"><img src="/assets/logos/claude-code.png" alt="" width="18" height="18" loading="lazy"></i>Claude Code</span><span><i class="ic"><img src="/assets/logos/cursor.svg" alt="" width="18" height="18" loading="lazy"></i>Cursor</span><span><i class="ic"><img src="/assets/logos/vscode.svg" alt="" width="18" height="18" loading="lazy"></i>VS Code</span></div>
-    <div class="works-more" aria-label="More supported AI assistants and coding agents">
-      <span>+</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/codex">Codex</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/antigravity">Antigravity</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/opencode">OpenCode</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/jetbrains">JetBrains</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/windsurf">Windsurf</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/warp">Warp</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/microsoft-copilot">Copilot</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/perplexity">Perplexity</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/grok">Grok</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/deepseek">DeepSeek</a><span class="sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/meta-ai">Meta AI</a>
-      <a class="all" href="https://github.com/Distral-Docs/distral-plugin">All 18 →</a>
+    <p>Works with any MCP client — <a href="https://github.com/Distral-Docs/distral-plugin" style="color:var(--accent);text-decoration:none;font-weight:500">18 plugins &amp; connectors →</a></p>
+  </div>
+  <div class="marquee" aria-label="Supported AI assistants and coding agents">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin"><i class="ic"><img src="/assets/logos/claude.svg" alt="" width="16" height="16" loading="lazy"></i>Claude</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/chatgpt"><i class="ic"><img src="/assets/logos/chatgpt.svg" alt="" width="16" height="16" loading="lazy"></i>ChatGPT</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin"><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="16" height="16" loading="lazy"></i>Gemini</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/distral-docs"><i class="ic"><img src="/assets/logos/claude-code.png" alt="" width="16" height="16" loading="lazy"></i>Claude Code</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/codex"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></i>Codex</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/cursor"><i class="ic"><img src="/assets/logos/cursor.svg" alt="" width="16" height="16" loading="lazy"></i>Cursor</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin"><i class="ic"><img src="/assets/logos/vscode.svg" alt="" width="16" height="16" loading="lazy"></i>VS Code</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin"><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="16" height="16" loading="lazy"></i>Gemini CLI</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/antigravity"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6A3FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 20l8-5 8 5-8-17Z"/></svg></i>Antigravity</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/opencode"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14151B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 4 12l4 6M16 6l4 6-4 6"/></svg></i>OpenCode</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/jetbrains"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#14151B"/><text x="12" y="15.5" text-anchor="middle" fill="#fff" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="700">JB</text></svg></i>JetBrains</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/windsurf"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#09B6A2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c3-4 6 4 9 0s6-8 9-8"/><path d="M3 12c3-4 6 4 9 0s6-6 9-6" opacity=".45"/></svg></i>Windsurf</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/warp"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14151B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 9-11h-6l0-7Z"/></svg></i>Warp</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/microsoft-copilot"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16c0-5 2-9 5-9s5 4 5 9"/><path d="M5 13c2-2 4-3 7-3s5 1 7 3" opacity=".55"/></svg></i>Microsoft Copilot</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/perplexity"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F9D97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7 4 7-4M5 16l7-4 7 4M6 4l6 4 6-4"/></svg></i>Perplexity</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/grok"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14151B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M6 19 18 5"/></svg></i>Grok</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/deepseek"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2-5 6-7 11-5 2 .8 4 3 5 5-3 2-6 4-10 4-3 0-5-1.5-6-4Z"/><circle cx="14" cy="11" r="1" fill="#3B82F6"/></svg></i>DeepSeek</a>
+        <a class="marquee-item" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/meta-ai"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0668E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-3-4-5-6-5a3.5 3.5 0 0 0 0 7c2 0 4-2 6-5Zm0 0c2 3 4 5 6 5a3.5 3.5 0 0 0 0-7c-2 0-4 2-6 5Z"/></svg></i>Meta AI</a>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin"><i class="ic"><img src="/assets/logos/claude.svg" alt="" width="16" height="16" loading="lazy"></i>Claude</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/chatgpt"><i class="ic"><img src="/assets/logos/chatgpt.svg" alt="" width="16" height="16" loading="lazy"></i>ChatGPT</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin"><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="16" height="16" loading="lazy"></i>Gemini</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/distral-docs"><i class="ic"><img src="/assets/logos/claude-code.png" alt="" width="16" height="16" loading="lazy"></i>Claude Code</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/codex"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></i>Codex</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/cursor"><i class="ic"><img src="/assets/logos/cursor.svg" alt="" width="16" height="16" loading="lazy"></i>Cursor</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin"><i class="ic"><img src="/assets/logos/vscode.svg" alt="" width="16" height="16" loading="lazy"></i>VS Code</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin"><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="16" height="16" loading="lazy"></i>Gemini CLI</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/antigravity"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6A3FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 20l8-5 8 5-8-17Z"/></svg></i>Antigravity</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/opencode"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14151B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 4 12l4 6M16 6l4 6-4 6"/></svg></i>OpenCode</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/jetbrains"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#14151B"/><text x="12" y="15.5" text-anchor="middle" fill="#fff" font-family="ui-sans-serif,system-ui,sans-serif" font-size="9.5" font-weight="700">JB</text></svg></i>JetBrains</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/windsurf"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#09B6A2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c3-4 6 4 9 0s6-8 9-8"/><path d="M3 12c3-4 6 4 9 0s6-6 9-6" opacity=".45"/></svg></i>Windsurf</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/warp"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14151B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 9-11h-6l0-7Z"/></svg></i>Warp</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/microsoft-copilot"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16c0-5 2-9 5-9s5 4 5 9"/><path d="M5 13c2-2 4-3 7-3s5 1 7 3" opacity=".55"/></svg></i>Microsoft Copilot</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/perplexity"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F9D97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7 4 7-4M5 16l7-4 7 4M6 4l6 4 6-4"/></svg></i>Perplexity</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/grok"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14151B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M6 19 18 5"/></svg></i>Grok</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/deepseek"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2-5 6-7 11-5 2 .8 4 3 5 5-3 2-6 4-10 4-3 0-5-1.5-6-4Z"/><circle cx="14" cy="11" r="1" fill="#3B82F6"/></svg></i>DeepSeek</a>
+        <a class="marquee-item" tabindex="-1" href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/meta-ai"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0668E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-3-4-5-6-5a3.5 3.5 0 0 0 0 7c2 0 4-2 6-5Zm0 0c2 3 4 5 6 5a3.5 3.5 0 0 0 0-7c-2 0-4 2-6 5Z"/></svg></i>Meta AI</a>
+      </div>
     </div>
   </div>
 </div>
