@@ -383,80 +383,39 @@ nav .theme-btn,nav .btn{flex:none}
 .rec-link:hover{text-decoration:underline;text-underline-offset:3px}
 .rec-ico{position:relative;z-index:1;flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:#fff;border:1px solid rgba(14,15,19,.11)}
 .rec-ico img,.rec-ico svg{width:13px;height:13px;display:block}
-.rec-stat{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:11.5px var(--mono);color:var(--faint);white-space:nowrap}
-.rec-stat .dot{width:6px;height:6px;border-radius:50%;flex:none}
-.rec-stat .dot.amb{background:var(--amber)}
-.rec-stat .dot.grn{background:var(--green)}
-.rec-stat.amb{color:var(--amber)}
-.rec-stat.grn{color:var(--green)}
-.b .rec-q{max-width:none;padding:18px 22px;font-size:15px;font-weight:500;color:var(--ink);background:var(--bg2);border-bottom:1px solid var(--line)}
+.pn{border-radius:14px;background:var(--bg3);border:1px solid var(--line2);overflow:hidden;color:var(--mute)}
+.b .rec-q{max-width:none;margin:0;padding:18px 22px;font-size:14.5px;font-weight:500;color:var(--ink);background:var(--bg2);border-bottom:1px solid var(--line)}
 .rec-says{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .rec-says>div{padding:18px 22px;font-size:17px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
 .rec-says>div+div{border-left:1px solid var(--line)}
 .rec-says s{color:var(--mute);text-decoration-color:var(--faint)}
 .rec-by{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;font-weight:400;letter-spacing:0;color:var(--mute)}
 .rec-ans{display:flex;align-items:center;gap:14px;padding:20px 22px;border-top:1px solid color-mix(in srgb,var(--green) 22%,transparent);background:color-mix(in srgb,var(--green) 7%,var(--bg2))}
-.rec-ans strong{display:block;font-size:22px;line-height:1.2;letter-spacing:-.03em}
+.rec-ans strong{display:block;color:var(--ink);font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.03em}
 .rec-ans div span{display:block;margin-top:3px;font-size:13.5px;color:var(--body)}
 .rec-ok{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--bg2)}
 .rec-ok svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rec-more{list-style:none;margin:clamp(28px,3.2vw,38px) 0 0;padding:clamp(22px,2.4vw,28px) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,2.6vw,32px)}
-.rec-more li{font-size:14px;line-height:1.5;color:var(--mute);text-wrap:pretty}
-.rec-more strong{display:block;margin-bottom:4px;font-size:15px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
-@media(max-width:960px){.rec-grid{grid-template-columns:minmax(0,1fr)}.rec-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.rec-more{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:960px){.rec-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.b.w6{grid-column:span 2}}
 @media(max-width:640px){.b.w6{grid-column:auto}}
 .b h3{font-size:19px}
 .b p{margin-top:8px;color:var(--mute);font-size:15px;max-width:44ch}
-.viz{margin-top:24px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-size:13px}
-/* one panel style for every feature preview */
-.pn{border-radius:14px;background:var(--bg3);border:1px solid var(--line2);box-shadow:inset 0 1px 0 var(--hi);overflow:hidden;color:var(--mute);font-size:13px;line-height:1.45}
-.pn .hd,.pn .ft{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--bg2)}
-.pn .hd{border-bottom:1px solid var(--line)}
-.pn .ft{border-top:1px solid var(--line)}
-.pn strong{font-weight:600;color:var(--ink)}
-.pn .end{margin-left:auto;flex:none}
-.pn .rw{display:flex;align-items:center;gap:10px;padding:11px 16px}
-.pn .rw+.rw{border-top:1px solid var(--line)}
-.pn .rw .rec-stat{margin-left:auto}
-.rec-stat .dot.red{background:var(--red)}.rec-stat.red{color:var(--red)}
-.pn .pill{flex:none;font-size:11.5px;font-weight:500;padding:3px 9px}
-.pn .pill.a{color:var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent);border-color:color-mix(in srgb,var(--amber) 22%,transparent)}
-.pn .pill svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2}
-.pn .bd{padding:14px 16px}
-.b .pn p{margin:0;font-size:13.5px;color:var(--body)}
-.pn .quote{border-left:2px solid var(--amber);padding-left:12px}
-.pn .bar{height:4px;border-radius:4px;background:var(--line2);overflow:hidden}
-.pn .bar i{display:block;height:100%;width:96.6%;border-radius:4px;background:var(--green)}
-.pn .cap{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px}
-.pn dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font:12px/1.55 var(--mono)}
-.pn dt{color:var(--faint)}.pn dd{margin:0;color:var(--body)}
-.pn .hd code{font:12px var(--mono);color:var(--accent)}
-.pn .hd svg.s{flex:none;width:15px;height:15px;stroke:var(--faint);fill:none;stroke-width:2}
-.pn .hd kbd{margin-left:auto;font:11px var(--mono);color:var(--faint);border:1px solid var(--line2);border-radius:5px;padding:1px 6px}
-.pn .rw.on{background:color-mix(in srgb,var(--accent) 6%,transparent);color:var(--ink)}
-.pn mark{background:color-mix(in srgb,var(--accent) 18%,transparent);color:inherit;border-radius:3px;padding:1px 3px}
-.pn .rv{margin-left:auto;font:11.5px var(--mono);color:var(--faint)}
-.pn ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
-.pn li{display:flex;align-items:center;gap:9px;color:var(--body)}
-.pn li svg{flex:none;width:14px;height:14px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pn .bt{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--ink);border:1px solid var(--line2);background:var(--bg2)}
-.pn .bt.ok{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
-.pn .ft .bt:first-child{margin-left:auto}
-
-/* typed relations: one page on the left, its named links on the right */
-.rel{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:20px 16px;font-size:13px}
-.rel .nd{padding:8px 12px;border-radius:9px;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);font-weight:500;white-space:nowrap}
-.rel .to{position:relative;display:grid;gap:14px;margin-left:20px}
-.rel .to::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:1px;background:var(--line2)}
-.rel .to::after{content:"";position:absolute;left:-20px;top:50%;width:20px;height:1px;background:var(--line2)}
-.rel .to>div{display:flex;align-items:center;height:37px}
-.rel .to>div::before{content:"";width:18px;height:1px;background:var(--line2);flex:none}
-.rel code{padding:0 8px;font:12px var(--mono);color:var(--accent);white-space:nowrap}
-.rel i{flex:1;min-width:8px;height:1px;background:var(--line2)}
-@media(max-width:560px){.b{padding:24px 20px}.pn .rw,.pn .hd,.pn .ft{flex-wrap:wrap;row-gap:6px}.pn .hd .pill.a{margin-left:0}.pn .ft .rec-stat{margin-left:0}
-.rel{grid-template-columns:minmax(0,1fr)}.rel>.nd{justify-self:start}.rel .to{margin-left:18px;padding-top:12px}.rel .to::before{top:0}.rel .to::after{display:none}}
+/* each feature shows one object */
+.ob{display:flex;align-items:center;gap:12px;margin-top:auto;min-height:68px;padding:14px 18px;border-radius:14px;background:var(--bg3);border:1px solid var(--line2);font-size:16px;color:var(--ink)}
+.b:not(.w6) p{margin-bottom:28px}
+.ob b{min-width:0;font-weight:500;letter-spacing:-.015em}
+.ob>svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ob>.ob-ok{box-sizing:border-box;width:26px;height:26px;padding:5px;margin-left:auto;border-radius:50%;background:var(--green);stroke:var(--bg2);stroke-width:2.2}
+.ob-i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid rgba(14,15,19,.11)}
+.ob-i img{display:block;width:20px;height:20px}
+.ob-i+.ob-i{margin-left:-4px}
+.ob-n{margin-left:auto;font-size:14px;color:var(--mute)}
+.ob-b{flex:none;margin-left:auto;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:500;background:var(--ink);color:var(--bg2)}
+.ob-c{display:inline-block;width:1.5px;height:18px;margin-left:2px;vertical-align:-3px;background:var(--accent)}
+.ob:has(.ob-p){padding:0;gap:0;background:none;border:0}
+.ob-p{flex:none;padding:14px 18px;border-radius:14px;background:var(--bg3);border:1px solid var(--line2)}
+.ob-l{flex:1;height:2px;background:color-mix(in srgb,var(--accent) 45%,transparent)}
+@media(max-width:560px){.b{padding:24px 20px}}
 @media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b.w3,.b.w2,.b.w4{grid-column:span 1}.b.wide{grid-column:span 2}}
 @media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.b.wide{grid-column:auto}}
 
@@ -794,89 +753,41 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
             <div class="rec-ans"><span class="rec-ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5"/></svg></span><div><strong>Cloud SQL</strong><span>Backed by a deploy report</span></div></div>
           </div>
         </div>
-        <ul class="rec-more">
-          <li><strong>Repeats don't add up</strong>Five agents quoting one source still count as one source.</li>
-          <li><strong>You can ask why</strong>Every fact shows who reported it and what backs it.</li>
-          <li><strong>Nothing disappears</strong>Replaced answers stay in the history.</li>
-          <li><strong>People decide</strong>Lock a fact and no agent can replace it.</li>
-        </ul>
       </div>
       <div class="card b w3">
-        <h3>Revision-checked writes</h3>
-        <p>Every write names the revision it expects. Stale writes are refused, and a three-way merge combines both edits for review.</p>
-        <div class="viz">
-          <div class="pn">
-            <div class="rw"><span class="rec-ico" aria-hidden="true"><img src="/assets/logos/claude-code.png" alt="" width="13" height="13" loading="lazy"></span><span><strong>Claude Code</strong> writes on r41</span><span class="rec-stat grn"><i class="dot grn"></i>saved as r42</span></div>
-            <div class="rw"><span class="rec-ico" aria-hidden="true"><img src="/assets/logos/gemini.svg" alt="" width="13" height="13" loading="lazy"></span><span><strong>Gemini</strong> writes on r41</span><span class="rec-stat red"><i class="dot red"></i>refused, stale</span></div>
-            <div class="rw"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="22" height="22" loading="lazy"><img class="mk-d" src="/assets/mark-dark-64.webp?v=2" alt="" width="22" height="22" loading="lazy"><span><strong>Distral</strong> merges both</span><span class="rec-stat grn"><i class="dot grn"></i>approved as r43</span></div>
-          </div>
-        </div>
+        <h3>No lost edits</h3>
+        <p>When two agents edit the same page, Distral combines both edits for you to review.</p>
+        <div class="ob" aria-hidden="true"><span class="ob-i" aria-hidden="true"><img src="/assets/logos/claude-code.png" alt="" width="20" height="20" loading="lazy"></span><span class="ob-i" aria-hidden="true"><img src="/assets/logos/gemini.svg" alt="" width="20" height="20" loading="lazy"></span><b>Both edits kept</b><svg class="ob-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg></div>
       </div>
       <div class="card b w3">
-        <h3>Human locks</h3>
-        <p>Lock a section and every agent must keep it word for word. Agent edits to it arrive as proposals.</p>
-        <div class="viz">
-          <div class="pn">
-            <div class="hd"><strong>Auth &amp; sessions</strong><span class="pill a end"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked by Platform team</span></div>
-            <div class="bd"><p class="quote">Admin scope is never granted through OAuth.</p></div>
-            <div class="ft"><span class="rec-ico" aria-hidden="true"><img src="/assets/logos/claude-code.png" alt="" width="13" height="13" loading="lazy"></span><span><strong>Claude Code</strong> suggested an edit</span><span class="rec-stat amb end"><i class="dot amb"></i>waiting for you</span></div>
-          </div>
-        </div>
+        <h3>Locked means locked</h3>
+        <p>Lock a section and agents can't change it. They can only suggest.</p>
+        <div class="ob" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Refunds need a manager</b><span class="ob-n">Locked</span></div>
       </div>
       <div class="card b w2">
         <h3>Verified by people</h3>
-        <p>Only a person can mark a page verified. The mark expires on schedule and clears when the text changes.</p>
-        <div class="viz">
-          <div class="pn">
-            <div class="hd"><strong>Auth &amp; sessions</strong><span class="pill v end">Verified</span></div>
-            <div class="bd"><div class="bar"><i></i></div><div class="cap"><span>58 days left</span><span>60-day review</span></div></div>
-          </div>
-        </div>
+        <p>Only a person can mark a page as verified.</p>
+        <div class="ob" aria-hidden="true"><b>Refund policy</b><svg class="ob-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg></div>
       </div>
       <div class="card b w2">
-        <h3>Plain Git you own</h3>
-        <p>Markdown with YAML frontmatter in a normal repo. Clone it, grep it, revert it.</p>
-        <div class="viz">
-          <div class="pn">
-            <div class="hd"><code>a41c9e2</code><strong>docs(auth): rate limit</strong></div>
-            <div class="bd"><dl><dt>Operation</dt><dd>update_page</dd><dt>Client</dt><dd>coding-agent</dd><dt>Intent</dt><dd>tighten login limit</dd></dl></div>
-          </div>
-        </div>
+        <h3>Files you own</h3>
+        <p>Every page is a plain text file in your own Git repo.</p>
+        <div class="ob" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg><b>refund-policy.md</b></div>
       </div>
       <div class="card b w2">
-        <h3>Full-text search</h3>
-        <p>Search by heading and text, with optional vector search. The index rebuilds from Git.</p>
-        <div class="viz">
-          <div class="pn">
-            <div class="hd"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span style="color:var(--ink)">rate limit</span><kbd>⌘K</kbd></div>
-            <div class="rw on"><span>Auth &amp; sessions › <mark>Rate limit</mark></span><span class="rv">r42</span></div>
-            <div class="rw"><span>Runbooks › 429 spikes</span><span class="rv">r7</span></div>
-          </div>
-        </div>
+        <h3>Quick search</h3>
+        <p>Find any page by its title or its text.</p>
+        <div class="ob" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><b>refund<i class="ob-c"></i></b></div>
+      </div>
+      <div class="card b w3">
+        <h3>You choose who connects</h3>
+        <p>Chat assistants ask before they connect, and they never get admin rights.</p>
+        <div class="ob" aria-hidden="true"><span class="ob-i" aria-hidden="true"><img src="/assets/logos/claude.svg" alt="" width="20" height="20" loading="lazy"></span><b>Connect Claude?</b><span class="ob-b">Allow</span></div>
       </div>
       <div class="card b w3 wide">
-        <h3>OAuth sign-in for every client</h3>
-        <p>OAuth 2.1 with PKCE for chat assistants, and scoped tokens for coding agents. Admin rights are never granted through OAuth.</p>
-        <div class="viz">
-          <div class="pn">
-            <div class="hd"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="20" height="20" loading="lazy"><img class="mk-d" src="/assets/mark-dark-64.webp?v=2" alt="" width="20" height="20" loading="lazy"><strong>Claude wants to connect to Acme</strong></div>
-            <div class="bd"><ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg>Read and search pages</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg>Propose and write changes</li></ul></div>
-            <div class="ft"><span class="bt">Deny</span><span class="bt ok">Allow</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="card b w3 wide">
-        <h3>Typed knowledge graph</h3>
-        <p>Pages carry properties and relations such as depends_on and decided_in. Every write is checked, so agents can't break the schema.</p>
-        <div class="viz">
-          <div class="pn">
-            <div class="hd"><strong>Relations</strong><span class="pill v end">Fits the schema</span></div>
-            <div class="rel" role="img" aria-label="Auth and sessions depends on MCP contract and was decided in ADR-014">
-              <span class="nd">Auth &amp; sessions</span>
-              <div class="to"><div><code>depends_on</code><i></i><span class="nd">MCP contract</span></div><div><code>decided_in</code><i></i><span class="nd">ADR-014</span></div></div>
-            </div>
-          </div>
-        </div>
+        <h3>Pages that know each other</h3>
+        <p>Link related pages, so people and agents can follow the trail.</p>
+        <div class="ob" aria-hidden="true"><b class="ob-p">Refund policy</b><i class="ob-l"></i><b class="ob-p">Billing</b></div>
       </div>
     </div>
   </div>
