@@ -29,7 +29,7 @@ export const softwareApplication = ({ description }) => ({
   name: 'Distral Docs',
   description,
   featureList: [
-    'Remote MCP server (Streamable HTTP) with 23 tools',
+    'Remote MCP server (Streamable HTTP) with 25 tools',
     'Flags conflicting facts from different agents, weighs the evidence and shows why',
     'OAuth 2.1 sign-in for chat assistants and scoped tokens for coding agents',
     'Revision-checked writes and human-locked sections',
