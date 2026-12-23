@@ -421,6 +421,9 @@ nav .theme-btn,nav .btn{flex:none}
 .rb .gl{stroke:url(#g-glow);stroke-width:calc(var(--w) + 1.5px);transform:translate(1.8px,1.8px);filter:url(#rb-bloom)}
 .rb .rm{stroke:light-dark(rgba(195,200,214,.92),rgba(175,180,198,.58));stroke-width:calc(var(--w) - 1.5px);transform:translate(-2.4px,-2.4px)}
 .rb .ik{stroke:url(#g-ink);stroke-width:calc(var(--w) - 1.5px);transform:translate(-1.1px,-1.1px)}
+/* With motion on, site.js swaps the two filters below for cheaper look-alikes, because a filter is redrawn on every frame of an animation: soft strokes for the ribbon glow (.bl) and a pre-drawn shadow image (.sd). */
+.fx .rb .gl,.fx .pl,.fx .bd,.fx .kn{filter:none}
+.rb .bl{filter:none;stroke-opacity:var(--a)}.rb .b1{stroke-width:calc(var(--w) + 4.5px);--a:.26}.rb .b2{stroke-width:calc(var(--w) + 10.5px);--a:.1}
 .rb .sp{stroke:url(#g-sheen);stroke-width:calc(var(--w) - 1.5px);transform:translate(-1.1px,-1.1px);opacity:.55;mix-blend-mode:screen}
 .lost{opacity:.20}.lost .gl,.lost .rm,.lost .sp{opacity:0}
 .pl,.bd{fill:light-dark(#fff,#1B1D25);stroke:var(--line2);filter:drop-shadow(0 6px 14px rgba(14,15,19,.13))}
@@ -1002,6 +1005,6 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
   </div>
 </footer>
 
-<script src="/assets/site.js?v=4" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 </body>
 </html>
