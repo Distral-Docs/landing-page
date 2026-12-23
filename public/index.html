@@ -53,7 +53,7 @@
    "description": "Distral Docs is an open-source, self-hosted MCP server and wiki. Claude, ChatGPT, Cursor and Claude Code read and write one Git repo of Markdown pages.",
    "featureList": [
     "Remote MCP server (Streamable HTTP) with 23 tools",
-    "Model-agnostic Knowledge Reconciliation Engine with bi-temporal claims, 5D evidence lineage, and explainability",
+    "Settles conflicting facts from different agents by evidence, and shows why",
     "OAuth 2.1 sign-in for chat assistants and scoped tokens for coding agents",
     "Revision-checked writes and human-locked sections",
     "Pages stored as Markdown in a Git repository",
@@ -123,15 +123,15 @@
      "name": "Does Distral run its own AI model?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. The assistant you already use does the thinking. Distral stores, versions, deterministically reconciles, and serves the result with no internal LLM required. An optional assist provider can draft proposals with your own model, and it's off by default."
+      "text": "No. The assistant you already use does the thinking. Distral stores the result, keeps its history and settles conflicts with fixed rules. An optional assist provider can draft proposals with your own model, and it's off by default."
      }
     },
     {
      "@type": "Question",
-     "name": "How does Distral reconcile conflicting information from multiple agents?",
+     "name": "What happens when two agents disagree?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Distral's model-agnostic Knowledge Reconciliation Engine tracks bi-temporal claims, evaluates evidence across five dimensions (authority, directness, recency, lineage corroboration, and integrity), flags echo-chamber restatements, and applies conservative policies instead of blind last-write-wins. Agents call ingest_observation, query_knowledge, explain_claim, and reconcile_claims over MCP; human-only governance stays on authenticated REST and web UI endpoints."
+      "text": "Distral compares the evidence behind each answer: where it came from, how direct and recent it is, and whether independent sources agree. Repeating a claim doesn't make it stronger. If the evidence settles it, Distral keeps that answer and the history behind it. If not, the fact stays marked as disputed. Facts a person has verified can only be replaced by a person."
      }
     },
     {
@@ -593,7 +593,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 
 <header class="hero" id="top">
   <div class="wrap">
-    <a class="ann" href="#reconciliation"><b>v0.15</b>Knowledge Reconciliation Engine · 0% false supersession <span class="arr">→</span></a>
+    <a class="ann" href="#reconciliation"><b>New</b>Distral settles it when agents disagree <span class="arr">→</span></a>
     <div class="object" aria-label="The Distral ribbon knot with the assistants it connects">
       <div class="halo"></div>
       <div class="floor"></div>
@@ -887,7 +887,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <tr><td>Made for</td><td class="us"><span>Shared memory for assistants and agents</span></td><td><span>Product and API docs</span></td><td><span>All-in-one team workspace</span></td><td><span>Team wiki in the Atlassian suite</span></td></tr>
         <tr><td>Assistants read and write over MCP</td><td class="us"><span class="yes">Any MCP client</span></td><td><span class="yes">Hosted MCP server</span></td><td><span class="yes">Hosted MCP server</span></td><td><span class="yes">Rovo MCP server, billed in Rovo credits</span></td></tr>
         <tr><td>Agents can't overwrite people's work</td><td class="us"><span class="yes">Revision checks and human locks</span></td><td><span class="yes">Edits wait as drafts or pull requests</span></td><td><span class="part">Edits apply directly, with page history</span></td><td><span class="part">Edits apply directly, with version history</span></td></tr>
-        <tr><td>Reconciles conflicting agent facts</td><td class="us"><span class="yes">Bi-temporal, 5D evidence &amp; provenance</span></td><td><span class="no">No reconciliation engine</span></td><td><span class="no">Last write wins</span></td><td><span class="no">Last write wins</span></td></tr>
+        <tr><td>When agents disagree</td><td class="us"><span class="yes">Keeps the best-supported answer</span></td><td><span class="no">No conflict check</span></td><td><span class="no">Last write wins</span></td><td><span class="no">Last write wins</span></td></tr>
         <tr><td>Plain files in a Git repo you own</td><td class="us"><span class="yes">Markdown in Git</span></td><td><span class="yes">MDX in your Git repo</span></td><td><span class="part">Markdown and CSV export</span></td><td><span class="part">PDF, HTML, CSV or XML export</span></td></tr>
         <tr><td>Run it on your own servers</td><td class="us"><span class="yes">Free, one container</span></td><td><span class="part">Enterprise plan only</span></td><td><span class="no">Cloud only</span></td><td><span class="part">Data Center, ends March 2029</span></td></tr>
         <tr><td>Price</td><td class="us"><span>Free and open source<br><span class="cmp-tag">Apache-2.0</span></span></td><td><span>Free tier, Pro $450 a month billed yearly</span></td><td><span>Free tier, paid plans per seat</span></td><td><span>Free up to 10 users, then per user</span></td></tr>
@@ -938,8 +938,8 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <div>
         <div class="nums">
           <div><b>1</b><span>container to run</span></div>
-          <div><b>23</b><span>MCP tools (4 for reconciliation)</span></div>
-          <div><b>0.00%</b><span>false supersession (500-obs benchmark)</span></div>
+          <div><b>23</b><span>MCP tools for your assistants</span></div>
+          <div><b>0</b><span>good facts wrongly replaced in a 500-report test</span></div>
           <div><b>42/42</b><span>merge test cases pass in CI</span></div>
         </div>
         <p class="small">Release images are signed with cosign and ship with an SBOM and SLSA provenance.</p>
@@ -962,7 +962,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <h3>Community</h3>
         <div class="price">$0 <small>forever</small></div>
         <p class="who">For developers, self-hosters and small teams.</p>
-        <ul><li>All 23 MCP tools, including Knowledge Reconciliation, OAuth 2.1 and scoped tokens</li><li>OIDC sign-in, with owner, editor and viewer roles</li><li>Simple mode for teammates, Developer mode for engineers</li><li>Pages in Git + Markdown, with full-text and vector search</li><li>Optional draft help from your own model, including local ones</li><li>Plugins &amp; connectors for 18 AI clients and coding agents</li></ul>
+        <ul><li>All 23 MCP tools, with OAuth 2.1 and scoped tokens</li><li>OIDC sign-in, with owner, editor and viewer roles</li><li>Simple mode for teammates, Developer mode for engineers</li><li>Pages in Git + Markdown, with full-text and vector search</li><li>Optional draft help from your own model, including local ones</li><li>Plugins &amp; connectors for 18 AI clients and coding agents</li></ul>
         <a class="btn pri" href="https://github.com/Distral-Docs/distral-app">Get it on GitHub</a>
       </div>
       <div class="card plan">
@@ -995,8 +995,8 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <details open><summary><span>What is Distral Docs?</span></summary><p>Distral Docs is an open-source, self-hosted wiki that AI assistants and coding agents share over MCP. Claude, ChatGPT, Cursor, Claude Code and other MCP clients read and write the same Markdown pages, stored in a Git repository you own. It is licensed under Apache-2.0.</p></details>
       <details><summary><span>Is the free version really complete?</span></summary><p>Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SCIM, enforced SSO and audit log export.</p></details>
       <details><summary><span>Which assistants can connect?</span></summary><p>Any client that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Gemini CLI, Microsoft Copilot, Perplexity, Grok, DeepSeek, Meta AI, Claude Code, OpenAI Codex, Antigravity, Cursor, OpenCode, JetBrains, Windsurf, Warp and VS Code. Official plugin and connector packages live in <a href="https://github.com/Distral-Docs/distral-plugin">Distral-Docs/distral-plugin</a> on GitHub. Claude and ChatGPT can reach your own server through https://mcp.distral.app/mcp if your admin allows Distral Connect. Which clients have been tested live is listed per client <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">in the repo</a>.</p></details>
-      <details><summary><span>Does Distral run its own AI model?</span></summary><p>No. The assistant you already use does the thinking. Distral stores, versions, deterministically reconciles, and serves the result with no internal LLM required. An optional assist provider can draft proposals with your own model, and it's off by default.</p></details>
-      <details><summary><span>How does Distral reconcile conflicting information from multiple agents?</span></summary><p>Distral's model-agnostic Knowledge Reconciliation Engine tracks bi-temporal claims, evaluates evidence across five dimensions (authority, directness, recency, lineage corroboration, and integrity), flags echo-chamber restatements, and applies conservative policies instead of blind last-write-wins. Agents call <code>ingest_observation</code>, <code>query_knowledge</code>, <code>explain_claim</code>, and <code>reconcile_claims</code> over MCP; human-only governance stays on authenticated REST and web UI endpoints.</p></details>
+      <details><summary><span>Does Distral run its own AI model?</span></summary><p>No. The assistant you already use does the thinking. Distral stores the result, keeps its history and settles conflicts with fixed rules. An optional assist provider can draft proposals with your own model, and it's off by default.</p></details>
+      <details><summary><span>What happens when two agents disagree?</span></summary><p>Distral compares the evidence behind each answer: where it came from, how direct and recent it is, and whether independent sources agree. Repeating a claim doesn't make it stronger. If the evidence settles it, Distral keeps that answer and the history behind it. If not, the fact stays marked as disputed. Facts a person has verified can only be replaced by a person.</p></details>
       <details><summary><span>Where does my data live?</span></summary><p>In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo. On Distral Cloud, each workspace runs in its own private container with nightly backups.</p></details>
       <details><summary><span>Is there a hosted version?</span></summary><p>Yes. Distral Cloud runs your workspace for you at cloud.distral.app, and each workspace gets its own MCP address. It is in invite-only beta. Ask at support@distral.app.</p></details>
       <details><summary><span>Will agents overwrite what my team wrote?</span></summary><p>No. Writes must name the revision they expect, locked sections stay word for word, and conflicting edits surface for review instead of replacing anyone's work.</p></details>
