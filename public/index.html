@@ -377,44 +377,32 @@ nav .theme-btn,nav .btn{flex:none}
 .b{padding:28px 28px 30px;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .b.w3{grid-column:span 3}.b.w2{grid-column:span 2}.b.w4{grid-column:span 4}.b.w6{grid-column:1/-1;padding:clamp(28px,3.2vw,38px)}
 .rec-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,48px);align-items:center}
-.rec-kick{font:500 12.5px var(--mono);color:var(--accent);margin-bottom:10px;letter-spacing:-.01em}
-.b.w6 h3{font-size:clamp(23px,2.3vw,29px);line-height:1.12;letter-spacing:-.035em;max-width:20ch}
+.b.w6 h3{text-wrap:balance;font-size:clamp(23px,2.3vw,29px);line-height:1.12;letter-spacing:-.035em;max-width:20ch}
 .b.w6 .rec-copy p{max-width:48ch;margin-top:12px;font-size:15px;line-height:1.6;color:var(--mute)}
-.rec-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
-.rec-specs div b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
-.rec-specs div span{display:block;font-size:12px;line-height:1.4;color:var(--faint);margin-top:2px}
 .rec-link{display:inline-flex;align-items:center;gap:5px;margin-top:18px;font-size:13.5px;font-weight:500;color:var(--accent);text-decoration:none}
 .rec-link:hover{text-decoration:underline;text-underline-offset:3px}
-.rec-panel{border-radius:16px;background:var(--bg3);border:1px solid var(--line2);box-shadow:inset 0 1px 0 var(--hi);overflow:hidden}
-.rec-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg2);border-bottom:1px solid var(--line);padding:14px 18px}
-.rec-id{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
-.rec-id strong{font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.015em;white-space:nowrap}
-.rec-id code{font:11.5px var(--mono);color:var(--mute)}
-.rec-bar .pill.v{flex:none;font-size:11.5px;font-weight:500;padding:3px 9px}
-.rec-list{position:relative;padding:12px 18px;display:grid;gap:4px}
-.rec-ev{position:relative;display:flex;align-items:center;gap:12px;padding:10px 0}
-.rec-ev:not(:last-child)::after{content:"";position:absolute;left:10.5px;top:32px;bottom:-14px;width:1px;background:var(--line2)}
 .rec-ico{position:relative;z-index:1;flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:#fff;border:1px solid rgba(14,15,19,.11)}
 .rec-ico img,.rec-ico svg{width:13px;height:13px;display:block}
-.rec-ico.dep{background:color-mix(in srgb,var(--green) 11%,var(--bg2));border-color:color-mix(in srgb,var(--green) 28%,transparent);color:var(--green)}
-.rec-ico.dep svg{width:12px;height:12px}
-.rec-txt{min-width:0;flex:1;font-size:13px;line-height:1.4;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec-txt strong{font-weight:600;color:var(--ink)}
-.rec-txt code{font:12px var(--mono);color:var(--ink);background:transparent;padding:0}
-.rec-txt s{color:var(--faint);text-decoration-color:var(--faint)}
 .rec-stat{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:11.5px var(--mono);color:var(--faint);white-space:nowrap}
 .rec-stat .dot{width:6px;height:6px;border-radius:50%;flex:none}
 .rec-stat .dot.amb{background:var(--amber)}
 .rec-stat .dot.grn{background:var(--green)}
 .rec-stat.amb{color:var(--amber)}
 .rec-stat.grn{color:var(--green)}
-.rec-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--bg2);border-top:1px solid var(--line);padding:11px 18px;font:12px var(--mono);color:var(--mute)}
-.rec-fn{color:var(--accent);font-weight:500}
-.rec-path{color:var(--faint);white-space:nowrap}
+.b .rec-q{max-width:none;padding:18px 22px;font-size:15px;font-weight:500;color:var(--ink);background:var(--bg2);border-bottom:1px solid var(--line)}
+.rec-says{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rec-says>div{padding:18px 22px;font-size:17px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.rec-says>div+div{border-left:1px solid var(--line)}
+.rec-says s{color:var(--mute);text-decoration-color:var(--faint)}
+.rec-by{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;font-weight:400;letter-spacing:0;color:var(--mute)}
+.rec-ans{display:flex;align-items:center;gap:14px;padding:20px 22px;border-top:1px solid color-mix(in srgb,var(--green) 22%,transparent);background:color-mix(in srgb,var(--green) 7%,var(--bg2))}
+.rec-ans strong{display:block;font-size:22px;line-height:1.2;letter-spacing:-.03em}
+.rec-ans div span{display:block;margin-top:3px;font-size:13.5px;color:var(--body)}
+.rec-ok{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--bg2)}
+.rec-ok svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:960px){.rec-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.b.w6{grid-column:span 2}}
 @media(max-width:640px){.b.w6{grid-column:auto}}
-@media(max-width:560px){.rec-specs{grid-template-columns:minmax(0,1fr);gap:12px}.rec-ev{flex-wrap:wrap;align-items:flex-start;gap:2px 12px}.rec-ev:not(:last-child)::after{top:32px;bottom:-14px}.rec-txt{white-space:normal;overflow:visible}.rec-stat{flex-basis:100%;margin-left:0;padding-left:34px}.rec-foot{flex-wrap:wrap}}
 .b h3{font-size:19px}
 .b p{margin-top:8px;color:var(--mute);font-size:15px;max-width:44ch}
 .viz{margin-top:24px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-size:13px}
@@ -789,42 +777,17 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <div class="card b w6" id="reconciliation">
         <div class="rec-grid">
           <div class="rec-copy">
-            <div class="rec-kick">Knowledge Reconciliation · v0.15</div>
-            <h3>Reconcile conflicting facts across agents.</h3>
-            <p>When agents disagree, Distral weighs evidence authority, lineage, and time — instead of blindly trusting the last write. Every fact stays explainable and projects cleanly into Markdown.</p>
-            <div class="rec-specs">
-              <div><b>5D evidence</b><span>Authority, lineage &amp; time</span></div>
-              <div><b>Explainable</b><span>Full claim provenance</span></div>
-              <div><b>0% overwrites</b><span>500-obs CI benchmark</span></div>
-            </div>
-            <a class="rec-link" href="https://github.com/Distral-Docs/distral-app/blob/main/docs/reconciliation.md">Architecture &amp; 4 MCP tools <span aria-hidden="true">→</span></a>
+            <h3>When agents disagree, Distral checks the evidence.</h3>
+            <p>It keeps the best-supported answer, even when a different one came later. You can always see why.</p>
+            <a class="rec-link" href="https://github.com/Distral-Docs/distral-app/blob/main/docs/reconciliation.md">How reconciliation works</a>
           </div>
-          <div class="rec-panel" role="img" aria-label="Claim provenance inspector showing Claude reporting PostgreSQL, Codex reporting Cloud SQL as disputed, and a Deploy event confirming Cloud SQL as verified with two independent lineages projected to wiki/eng/api.md">
-            <div class="rec-bar">
-              <div class="rec-id"><strong>Production API</strong><code>runs_in_production_on</code></div>
-              <span class="pill v">Verified</span>
+          <div class="pn rec">
+            <p class="rec-q">Which database runs in production?</p>
+            <div class="rec-says">
+              <div><span class="rec-by"><span class="rec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span>Codex, Monday</span><span>Cloud SQL</span></div>
+              <div><span class="rec-by"><span class="rec-ico" aria-hidden="true"><img src="/assets/logos/claude.svg" alt="" width="13" height="13" loading="lazy"></span>Claude, Tuesday</span><s>PostgreSQL</s></div>
             </div>
-            <div class="rec-list">
-              <div class="rec-ev">
-                <span class="rec-ico" aria-hidden="true"><img src="/assets/logos/claude.svg" alt="" width="13" height="13" loading="lazy"></span>
-                <span class="rec-txt"><strong>Claude</strong> reported <s>PostgreSQL</s></span>
-                <span class="rec-stat">Dec 1 · superseded</span>
-              </div>
-              <div class="rec-ev">
-                <span class="rec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span>
-                <span class="rec-txt"><strong>Codex</strong> reported <code>Cloud SQL</code></span>
-                <span class="rec-stat amb"><i class="dot amb" aria-hidden="true"></i>Dec 8 · disputed</span>
-              </div>
-              <div class="rec-ev">
-                <span class="rec-ico dep" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-6.5"/></svg></span>
-                <span class="rec-txt"><strong>Deploy</strong> confirmed <code>Cloud SQL</code></span>
-                <span class="rec-stat grn"><i class="dot grn" aria-hidden="true"></i>Dec 10 · verified</span>
-              </div>
-            </div>
-            <div class="rec-foot">
-              <span><span class="rec-fn">explain_claim</span> · 2 lineages · 0 echo warnings</span>
-              <span class="rec-path">wiki/eng/api.md</span>
-            </div>
+            <div class="rec-ans"><span class="rec-ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5"/></svg></span><div><strong>Cloud SQL</strong><span>Confirmed by the latest deploy</span></div></div>
           </div>
         </div>
       </div>
