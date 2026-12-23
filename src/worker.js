@@ -47,6 +47,8 @@ function textHeaders(cacheControl) {
     "Content-Type": "text/plain; charset=utf-8",
     "Cache-Control": cacheControl,
     "X-Content-Type-Options": "nosniff",
+    // Keep the raw script out of search results; the self-hosting guide is the page to find.
+    "X-Robots-Tag": "noindex",
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   };
 }

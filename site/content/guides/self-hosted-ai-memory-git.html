@@ -1,0 +1,54 @@
+<h1>Self-hosted AI memory in Git and Markdown</h1>
+<p class="lede">Distral Docs keeps what your AI assistants learn as plain Markdown pages in a Git repo on your own disk. It runs as one Docker container, and it's free under Apache-2.0.</p>
+
+<h2>Install it</h2>
+<p>You need Docker with the Compose plugin. Then run:</p>
+<div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy-btn" data-copy="curl -fsSL https://distral.app/install | bash">Copy</button></div><pre><code>curl -fsSL https://distral.app/install | bash</code></pre></div>
+<p>The script installs into <code>~/distral-docs</code>, pulls the published image, creates your secrets and prints a one-time setup link. Open the link to create your admin password. Run the same command again to upgrade.</p>
+<p>Would you rather read the script first? It's <a href="https://github.com/Distral-Docs/distral-app/blob/main/install.sh">install.sh on GitHub</a>.</p>
+
+<h2>Connect an assistant</h2>
+<p>Your server's MCP address is <code>http://127.0.0.1:3333/mcp</code> until you give it a public one.</p>
+<ul>
+<li><a href="/guides/claude-code-shared-memory">Claude Code setup</a></li>
+<li><a href="/guides/cursor-mcp-knowledge-base">Cursor setup</a></li>
+<li><a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">Every other client</a>, with its test status</li>
+</ul>
+<p>Coding agents on the same computer can use the local address. Claude and ChatGPT on the web need a server with a public https address.</p>
+
+<h2>What is stored, and where</h2>
+<p>Everything lives in one Docker volume, mounted at <code>/data</code>:</p>
+<div class="card vs plain"><table>
+<thead><tr><th scope="col">Path</th><th scope="col">What it holds</th><th scope="col">Back it up?</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>/data/repo</code></th><td>Your pages and their full history, as a Git repo</td><td>Yes</td></tr>
+<tr><th scope="row"><code>/data/state.db</code></th><td>Audit log, proposals, comments, share links and tracked facts</td><td>Yes</td></tr>
+<tr><th scope="row"><code>/data/auth.db</code></th><td>Connected apps and hashed tokens</td><td>Yes</td></tr>
+<tr><th scope="row"><code>/data/index.db</code></th><td>The search index</td><td>No, it's rebuilt from the repo</td></tr>
+</tbody></table></div>
+
+<h2>Take your pages with you</h2>
+<p>This saves every page and every past version as one Git bundle:</p>
+<div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy-btn" data-copy="cd ~/distral-docs
+docker compose exec -T distral git -C /data/repo bundle create - --all &gt; repo.bundle
+git clone repo.bundle my-pages">Copy</button></div><pre><code>cd ~/distral-docs
+docker compose exec -T distral git -C /data/repo bundle create - --all &gt; repo.bundle
+git clone repo.bundle my-pages</code></pre></div>
+<p>You now have a normal Git repo of Markdown files that opens in any editor. For full backups, including the databases and secrets, follow the <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/deployment-and-oidc.md#4-backups--restores">backup guide</a>.</p>
+
+<h2>Why Git works well for AI memory</h2>
+<ul>
+<li><strong>You can see what changed.</strong> Each save is a commit that records who made it and why.</li>
+<li><strong>You can undo it.</strong> A bad edit from an agent is one revert away.</li>
+<li><strong>You can leave.</strong> The pages are plain text files, so there is nothing to convert.</li>
+</ul>
+<p>Git alone doesn't stop two agents writing at once. Distral adds that part: it refuses an edit based on an old version, keeps locked sections word for word, and holds clashing edits for review.</p>
+
+<h2>Before you open it to your team</h2>
+<ul>
+<li>A new install only answers on your own computer. Set a public address with <code>BASE_URL</code> when you install.</li>
+<li>Put it behind https, using a reverse proxy or a tunnel.</li>
+<li>To sign people in with Google, Okta or another provider, follow the <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/deployment-and-oidc.md">deployment guide</a>.</li>
+</ul>
+
+<div class="fine-print"><p>Steps match the Distral docs as of December 23, 2026. Product names are trademarks of their owners. Distral Docs is not affiliated with or endorsed by them.</p></div>

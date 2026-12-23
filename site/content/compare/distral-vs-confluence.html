@@ -1,0 +1,43 @@
+<h1>Distral Docs vs. Confluence for teams using AI agents</h1>
+<p class="lede">Confluence is Atlassian's team wiki, now with an MCP server for AI tools. Distral Docs is a smaller, open-source wiki you host yourself, built for people and agents editing the same pages.</p>
+
+<h2>The short answer</h2>
+<ul>
+<li><strong>Pick Distral</strong> if you want to keep hosting your own wiki, own the files in Git, and let several coding agents write to it safely.</li>
+<li><strong>Pick Confluence</strong> if your company runs on Jira and Atlassian Cloud, and you need its permissions, spaces and support.</li>
+</ul>
+
+<h2>Side by side</h2>
+<div class="card vs"><table>
+<thead><tr><th scope="col"><span class="vh">Question</span></th><th scope="col">Distral Docs</th><th scope="col">Confluence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Made for</th><td>Shared memory for assistants and coding agents</td><td>Team wiki in the Atlassian suite</td></tr>
+<tr><th scope="row">MCP access</th><td><span class="yes">Your own server's MCP address, 23 tools</span></td><td><span class="yes">Atlassian Rovo MCP server, hosted by Atlassian for its Cloud apps</span></td></tr>
+<tr><th scope="row">MCP cost</th><td><span class="yes">Free</span></td><td><span class="part">Basic lookups and updates are free. Enriched tools use Rovo credits.</span></td></tr>
+<tr><th scope="row">How agent edits land</th><td><span class="yes">An edit based on an old version is refused. Agents can also propose a change for review.</span></td><td><span class="part">Agents can edit a page directly, or add suggestions that people accept or discard</span></td></tr>
+<tr><th scope="row">Protected text</th><td><span class="yes">Lock a section and agents can't change it</span></td><td><span class="part">Restrictions apply to the whole page</span></td></tr>
+<tr><th scope="row">Storage</th><td><span class="yes">Markdown files in a Git repo you own</span></td><td><span class="part">Stored by Atlassian. Pages export to Word and PDF, spaces to PDF, CSV, HTML and XML.</span></td></tr>
+<tr><th scope="row">Run it yourself</th><td><span class="yes">Free, one container</span></td><td><span class="part">Data Center only, closed to new customers and ending March 28, 2029</span></td></tr>
+<tr><th scope="row">Price</th><td>Free and open source, Apache-2.0</td><td>Free for up to 10 users, then per user</td></tr>
+</tbody></table></div>
+
+<h2>If you host Confluence today</h2>
+<p>Atlassian stopped selling Data Center to new customers on March 30, 2026. Existing customers can add to their licenses until March 30, 2028. On March 28, 2029, subscriptions end and the products become read-only.</p>
+<p>If you host your wiki to keep it on your own servers, that is a reason to look at other tools. Distral runs as one container with no separate database server. It doesn't match every Confluence feature, so list the ones your team relies on first.</p>
+
+<h2>What changes when agents do the writing</h2>
+<p>Every edit in Distral names the version it started from. If the page has changed since, the edit is refused and the agent has to read it again. Locked sections stay word for word, and only a person can mark a page as verified.</p>
+<p>Atlassian's list of MCP tools covers page versions, comparing them and restoring an old one. It doesn't say what happens when two edits clash.</p>
+
+<h2>When Confluence is the better choice</h2>
+<ul>
+<li>Your pages need to sit next to Jira issues.</li>
+<li>You need a vendor with enterprise plans and support today. Distral's Enterprise edition is still in development.</li>
+<li>Your team relies on Marketplace apps, whiteboards or detailed space permissions.</li>
+</ul>
+<div class="cta"><a class="btn pri" href="/guides/self-hosted-ai-memory-git">Self-host Distral</a><a class="btn sec" href="https://demo.distral.app">Try the live demo</a></div>
+
+<div class="fine-print">
+<p>Checked against Atlassian's own site and docs on December 23, 2026: <a href="https://support.atlassian.com/atlassian-rovo-mcp-server/docs/supported-tools/">MCP tools</a>, <a href="https://support.atlassian.com/rovo/docs/rovo-usage-limits/">Rovo credits</a>, <a href="https://www.atlassian.com/licensing/data-center-end-of-life">Data Center end of life</a>, <a href="https://support.atlassian.com/confluence-cloud/docs/export-content-to-word-pdf-html-and-xml/">export</a> and <a href="https://www.atlassian.com/software/confluence/pricing">pricing</a>. Products change, so check before you decide.</p>
+<p>The Confluence, Jira, Rovo and Atlassian names are trademarks of their owner, used only to compare products. Distral Docs is not affiliated with or endorsed by Atlassian.</p>
+</div>

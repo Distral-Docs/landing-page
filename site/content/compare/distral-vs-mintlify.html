@@ -1,0 +1,42 @@
+<h1>Distral Docs vs. Mintlify: agent memory or public docs?</h1>
+<p class="lede">These two solve different problems. Mintlify publishes polished docs for your customers. Distral Docs keeps the decisions and know-how your team and its AI agents need while they work.</p>
+
+<h2>The short answer</h2>
+<ul>
+<li><strong>Pick Distral</strong> for internal memory: decisions, architecture notes and runbooks that agents read before a task and update after it.</li>
+<li><strong>Pick Mintlify</strong> for a public docs site: guides and API reference with your brand on them.</li>
+</ul>
+
+<h2>Side by side</h2>
+<div class="card vs"><table>
+<thead><tr><th scope="col"><span class="vh">Question</span></th><th scope="col">Distral Docs</th><th scope="col">Mintlify</th></tr></thead>
+<tbody>
+<tr><th scope="row">Made for</th><td>Shared memory for assistants and coding agents</td><td>Product and API docs</td></tr>
+<tr><th scope="row">MCP access</th><td><span class="yes">One address to search, read and write</span></td><td><span class="yes">One server for your team to edit, and one for readers to search published pages</span></td></tr>
+<tr><th scope="row">How agent edits land</th><td><span class="yes">Saved at once if the page hasn't changed, or proposed for review</span></td><td><span class="yes">Held as unpublished changes or a pull request until you publish</span></td></tr>
+<tr><th scope="row">Protected text</th><td><span class="yes">Lock a section and agents can't change it</span></td><td><span class="part">Review happens before publishing</span></td></tr>
+<tr><th scope="row">Storage</th><td><span class="yes">Markdown files in a Git repo you own</span></td><td><span class="yes">MDX in your Git repo</span></td></tr>
+<tr><th scope="row">Run it yourself</th><td><span class="yes">Free, one container</span></td><td><span class="part">Enterprise plan only, set up with their team</span></td></tr>
+<tr><th scope="row">Price</th><td>Free and open source, Apache-2.0</td><td>Free tier with 5 editors. Pro is $450 a month billed yearly, or $540 billed monthly.</td></tr>
+</tbody></table></div>
+
+<h2>Where the two differ most</h2>
+<p>Both keep your writing in Git, and both let an AI tool edit it. The difference is what happens next.</p>
+<p>Mintlify treats an edit as something to publish. It waits on a branch until someone ships it, which is right for pages your customers read.</p>
+<p>Distral treats an edit as something to remember. When a coding agent finishes a task, its notes are saved right away, so the next agent can use them. Safety comes from version checks, locked sections and a review inbox instead of a publish step.</p>
+
+<h2>When Mintlify is the better choice</h2>
+<ul>
+<li>You need a public site with a custom domain, themes and an API playground.</li>
+<li>Every change should be reviewed before anyone sees it.</li>
+<li>You want it hosted for you today. Distral Cloud is still an invite-only beta.</li>
+</ul>
+
+<h2>Using both</h2>
+<p>Many teams need both kinds of docs. Agents can keep working notes and decisions in Distral, and you can publish the parts customers need with Mintlify.</p>
+<div class="cta"><a class="btn pri" href="/guides/self-hosted-ai-memory-git">Self-host Distral</a><a class="btn sec" href="https://demo.distral.app">Try the live demo</a></div>
+
+<div class="fine-print">
+<p>Checked against Mintlify's own site and docs on December 23, 2026: <a href="https://www.mintlify.com/docs/ai/mintlify-mcp">MCP servers</a>, <a href="https://www.mintlify.com/docs/deploy/self-host">self-hosting</a> and <a href="https://www.mintlify.com/pricing">pricing</a>. Products change, so check before you decide.</p>
+<p>Mintlify's name is a trademark of its owner, used only to compare products. Distral Docs is not affiliated with or endorsed by Mintlify.</p>
+</div>

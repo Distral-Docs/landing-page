@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://distral.app/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://distral.app/support</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://distral.app/privacy</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://distral.app/terms</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://distral.app/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://distral.app/compare/distral-vs-notion</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://distral.app/compare/distral-vs-confluence</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://distral.app/compare/distral-vs-mintlify</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://distral.app/guides/claude-code-shared-memory</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://distral.app/guides/cursor-mcp-knowledge-base</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://distral.app/guides/self-hosted-ai-memory-git</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://distral.app/support/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://distral.app/privacy/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://distral.app/terms/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
