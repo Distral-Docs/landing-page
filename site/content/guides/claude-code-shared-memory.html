@@ -1,0 +1,43 @@
+<h1>Give Claude Code a shared team memory</h1>
+<p class="lede">Claude Code starts each session without knowing what your team decided last week. Connect it to Distral Docs and it can look that up first, then write down what it built.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>A Distral server. If you don't have one, <a href="/guides/self-hosted-ai-memory-git">set one up in about a minute</a>.</li>
+<li>Claude Code. The one-step plugin install needs version 2.1.275 or later.</li>
+</ul>
+
+<h2>Option 1: install the plugin</h2>
+<p>Use this when your server has a public https address. Inside Claude Code, run:</p>
+<div class="code"><div class="ch"><span>Claude Code</span><button type="button" class="copy-btn" data-copy="/plugin install distral-docs --marketplace Distral-Docs/distral-plugin">Copy</button></div><pre><code>/plugin install distral-docs --marketplace Distral-Docs/distral-plugin</code></pre></div>
+<p>The first time it connects, your browser opens a Distral page. Type your server's address there and sign in on your own server. The connection goes through Distral Connect at <code>mcp.distral.app</code>, which passes requests along and doesn't store what they say. Your admin can turn it off.</p>
+<p>The plugin adds two skills:</p>
+<ul>
+<li><strong>recall-context</strong> searches Distral for decisions, architecture and specs before Claude plans a change.</li>
+<li><strong>document-implementation</strong> records what was built and why, on the right page, when you ask for it.</li>
+</ul>
+
+<h2>Option 2: connect straight to your server</h2>
+<p>Use this for a server on your own computer or private network, or to skip Distral Connect. This one is for a server on the same computer:</p>
+<div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy-btn" data-copy="claude mcp add --transport http distral http://127.0.0.1:3333/mcp">Copy</button></div><pre><code>claude mcp add --transport http distral http://127.0.0.1:3333/mcp</code></pre></div>
+<p>For a server somewhere else, swap in its address, such as <code>https://docs.example.com/mcp</code>. Run <code>/mcp</code> in Claude Code to sign in.</p>
+
+<h3>For scripts and CI</h3>
+<p>Create a token in the Distral web app under <strong>MCP &amp; API Keys</strong>, then pass it as a header:</p>
+<div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy-btn" data-copy="claude mcp add --transport http distral https://docs.example.com/mcp --header &quot;Authorization: Bearer dst_pat_REPLACE_WITH_TOKEN&quot;">Copy</button></div><pre><code>claude mcp add --transport http distral https://docs.example.com/mcp --header "Authorization: Bearer dst_pat_REPLACE_WITH_TOKEN"</code></pre></div>
+
+<h2>Try it</h2>
+<p>Before a task, ask: "Check Distral for anything we've decided about login rate limits." After it, ask: "Document what we changed and why in Distral."</p>
+
+<h2>What stops Claude overwriting your team</h2>
+<ul>
+<li>Every update names the version Claude read. If someone changed the page since, the update is refused and Claude has to read it again.</li>
+<li>Sections you lock stay word for word.</li>
+<li>Only a person can mark a page as verified.</li>
+<li>Every save is a Git commit, so you can always go back.</li>
+</ul>
+
+<h2>Distral or a CLAUDE.md file?</h2>
+<p>Keep both. A <code>CLAUDE.md</code> file is good for short rules about one repo. Distral is for knowledge that spans repos, people and tools: Cursor, ChatGPT and your teammates can read the same pages.</p>
+
+<div class="fine-print"><p>Setup steps match the Distral docs as of December 23, 2026. How each client has been tested is listed in the <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">client status table</a>. Claude and Claude Code are trademarks of Anthropic. Distral Docs is not affiliated with or endorsed by Anthropic.</p></div>

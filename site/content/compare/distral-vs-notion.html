@@ -1,0 +1,43 @@
+<h1>Distral Docs vs. Notion for AI agent memory</h1>
+<p class="lede">Notion is a team workspace that AI assistants can connect to. Distral Docs is an open-source wiki built to be the memory those assistants share, on a server you run.</p>
+
+<h2>The short answer</h2>
+<ul>
+<li><strong>Pick Distral</strong> if you want your AI memory as Markdown files in your own Git repo, on your own server, with every agent edit checked before it is saved.</li>
+<li><strong>Pick Notion</strong> if you want one hosted workspace for notes, databases, projects and calendars, and your team is happy in the cloud.</li>
+</ul>
+
+<h2>Side by side</h2>
+<div class="card vs"><table>
+<thead><tr><th scope="col"><span class="vh">Question</span></th><th scope="col">Distral Docs</th><th scope="col">Notion</th></tr></thead>
+<tbody>
+<tr><th scope="row">Made for</th><td>Shared memory for assistants and coding agents</td><td>All-in-one team workspace</td></tr>
+<tr><th scope="row">MCP access</th><td><span class="yes">Your own server's MCP address, 23 tools</span></td><td><span class="yes">MCP server hosted by Notion</span></td></tr>
+<tr><th scope="row">How agent edits land</th><td><span class="yes">An edit based on an old version is refused. Agents can also propose a change for review.</span></td><td><span class="part">Edits apply directly. Suggested edits need a Business or Enterprise plan.</span></td></tr>
+<tr><th scope="row">Protected text</th><td><span class="yes">Lock a section and agents can't change it</span></td><td><span class="part">Page permissions decide who can edit</span></td></tr>
+<tr><th scope="row">Storage</th><td><span class="yes">Markdown files in a Git repo you own</span></td><td><span class="part">Stored by Notion. Exports to Markdown, CSV, HTML and PDF.</span></td></tr>
+<tr><th scope="row">History</th><td><span class="yes">Every change is a Git commit you keep</span></td><td><span class="part">7 days on Free, 30 on Plus, 90 on Business</span></td></tr>
+<tr><th scope="row">Run it yourself</th><td><span class="yes">Free, one container</span></td><td><span class="no">No self-hosted plan listed</span></td></tr>
+<tr><th scope="row">Price</th><td>Free and open source, Apache-2.0</td><td>Free tier. Plus and Business are priced per seat.</td></tr>
+</tbody></table></div>
+
+<h2>What changes when agents do the writing</h2>
+<p>Say two coding agents read the same page about your login rules, and both try to update it. In Distral, each edit names the version it started from. The first one saves. The second is refused, so that agent has to read the new page and merge its change.</p>
+<p>Notion's MCP edit tool works by finding the old text and replacing it, and skips an edit when that text is no longer there. That catches some clashes. Its docs don't describe a check on the version of the whole page.</p>
+<p>Distral also looks at facts. When two agents report different answers, it keeps both, marks the fact as disputed and weighs the evidence. A person can always settle it.</p>
+
+<h2>When Notion is the better choice</h2>
+<ul>
+<li>You need databases, project boards, calendars and meeting notes in one place.</li>
+<li>Most of your writers are people, and nobody wants to run a server.</li>
+<li>You want a finished hosted product today. Distral Cloud is still an invite-only beta.</li>
+</ul>
+
+<h2>Using both</h2>
+<p>You don't have to move. Keep projects and notes in Notion, and give your coding agents a Distral server for decisions, architecture and runbooks. An assistant that supports MCP can connect to both.</p>
+<div class="cta"><a class="btn pri" href="/guides/self-hosted-ai-memory-git">Self-host Distral</a><a class="btn sec" href="https://demo.distral.app">Try the live demo</a></div>
+
+<div class="fine-print">
+<p>Checked against Notion's own site and docs on December 23, 2026: <a href="https://developers.notion.com/guides/mcp/mcp-supported-tools">MCP tools</a>, <a href="https://developers.notion.com/guides/mcp/tools-comments">suggested edits</a>, <a href="https://developers.notion.com/guides/mcp/tools-pages-reference">page editing</a>, <a href="https://www.notion.com/help/export-your-content">export</a> and <a href="https://www.notion.com/pricing">pricing</a>. Products change, so check before you decide.</p>
+<p>Notion's name is a trademark of its owner, used only to compare products. Distral Docs is not affiliated with or endorsed by Notion.</p>
+</div>

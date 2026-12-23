@@ -1,0 +1,10 @@
+{
+  "name": "distral-landing",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "check": "node site/build.mjs --check && node site/check.mjs"
+  }
+}
