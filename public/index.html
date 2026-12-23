@@ -400,7 +400,11 @@ nav .theme-btn,nav .btn{flex:none}
 .rec-ans div span{display:block;margin-top:3px;font-size:13.5px;color:var(--body)}
 .rec-ok{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--bg2)}
 .rec-ok svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:960px){.rec-grid{grid-template-columns:minmax(0,1fr)}}
+.rec-more{list-style:none;margin:clamp(28px,3.2vw,38px) 0 0;padding:clamp(22px,2.4vw,28px) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,2.6vw,32px)}
+.rec-more li{font-size:14px;line-height:1.5;color:var(--mute);text-wrap:pretty}
+.rec-more strong{display:block;margin-bottom:4px;font-size:15px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+@media(max-width:960px){.rec-grid{grid-template-columns:minmax(0,1fr)}.rec-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rec-more{grid-template-columns:minmax(0,1fr);gap:18px}}
 @media(max-width:1000px){.b.w6{grid-column:span 2}}
 @media(max-width:640px){.b.w6{grid-column:auto}}
 .b h3{font-size:19px}
@@ -778,7 +782,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <div class="rec-grid">
           <div class="rec-copy">
             <h3>When agents disagree, Distral weighs the evidence.</h3>
-            <p>Being newer isn't enough to win. An answer needs direct evidence, like a deploy, and you can always see why.</p>
+            <p>Being newer isn't enough to win. An answer needs direct evidence, like a deploy.</p>
             <a class="rec-link" href="https://github.com/Distral-Docs/distral-app/blob/main/docs/reconciliation.md">How reconciliation works</a>
           </div>
           <div class="pn rec">
@@ -790,6 +794,12 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
             <div class="rec-ans"><span class="rec-ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-6.5"/></svg></span><div><strong>Cloud SQL</strong><span>Backed by a deploy report</span></div></div>
           </div>
         </div>
+        <ul class="rec-more">
+          <li><strong>Repeats don't add up</strong>Five agents quoting one source still count as one source.</li>
+          <li><strong>You can ask why</strong>Every fact shows who reported it and what backs it.</li>
+          <li><strong>Nothing disappears</strong>Replaced answers stay in the history.</li>
+          <li><strong>People decide</strong>Lock a fact and no agent can replace it.</li>
+        </ul>
       </div>
       <div class="card b w3">
         <h3>Revision-checked writes</h3>
