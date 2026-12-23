@@ -1,0 +1,70 @@
+<h1>Connect Cursor to a self-hosted MCP knowledge base</h1>
+<p class="lede">Cursor can use any MCP server. Point it at Distral Docs and its agent can search your team's decisions, architecture notes and runbooks while it codes, and add to them when you ask.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>Cursor.</li>
+<li>A Distral server. If you don't have one, <a href="/guides/self-hosted-ai-memory-git">set one up in about a minute</a>.</li>
+</ul>
+
+<h2>The quick way</h2>
+<p>In the Distral web app, open <strong>MCP &amp; API Keys</strong> and find <strong>Connect a client</strong>. Press <strong>Add to Cursor</strong>. The link already has your server's address in it.</p>
+
+<h2>By hand</h2>
+<p>Add this to <code>.cursor/mcp.json</code> in your project, or to <code>~/.cursor/mcp.json</code> for every project:</p>
+<div class="code"><div class="ch"><span>.cursor/mcp.json</span><button type="button" class="copy-btn" data-copy="{
+  &quot;mcpServers&quot;: {
+    &quot;distral&quot;: { &quot;url&quot;: &quot;https://docs.example.com/mcp&quot; }
+  }
+}">Copy</button></div><pre><code>{
+  "mcpServers": {
+    "distral": { "url": "https://docs.example.com/mcp" }
+  }
+}</code></pre></div>
+<p>Use your own server's address. For a server on the same computer, that is <code>http://127.0.0.1:3333/mcp</code>. Cursor opens your browser to sign in the first time it connects.</p>
+
+<h3>With a token</h3>
+<p>If you can't sign in through a browser, create a token under <strong>MCP &amp; API Keys</strong> and send it as a header. Keep this version out of Git, because the token is a secret.</p>
+<div class="code"><div class="ch"><span>~/.cursor/mcp.json</span><button type="button" class="copy-btn" data-copy="{
+  &quot;mcpServers&quot;: {
+    &quot;distral&quot;: {
+      &quot;url&quot;: &quot;https://docs.example.com/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer dst_pat_REPLACE_WITH_TOKEN&quot; }
+    }
+  }
+}">Copy</button></div><pre><code>{
+  "mcpServers": {
+    "distral": {
+      "url": "https://docs.example.com/mcp",
+      "headers": { "Authorization": "Bearer dst_pat_REPLACE_WITH_TOKEN" }
+    }
+  }
+}</code></pre></div>
+
+<h2>Tell the agent when to use it</h2>
+<p>A connected server only helps if the agent looks. Save a rule such as this one as <code>.cursor/rules/distral-docs.mdc</code>:</p>
+<div class="code"><div class="ch"><span>.cursor/rules/distral-docs.mdc</span><button type="button" class="copy-btn" data-copy="---
+description: Check Distral Docs for team decisions before non-trivial changes, and record outcomes when asked.
+alwaysApply: false
+---
+
+- Before planning a non-trivial change, call search_knowledge with 2-4 keywords and read_page on the best matches.
+- When asked to document work, update the existing page if there is one, and pass expected_revision.
+- If a write is refused because the page changed, read it again, merge and retry.">Copy</button></div><pre><code>---
+description: Check Distral Docs for team decisions before non-trivial changes, and record outcomes when asked.
+alwaysApply: false
+---
+
+- Before planning a non-trivial change, call search_knowledge with 2-4 keywords and read_page on the best matches.
+- When asked to document work, update the existing page if there is one, and pass expected_revision.
+- If a write is refused because the page changed, read it again, merge and retry.</code></pre></div>
+<p>The <a href="https://github.com/Distral-Docs/distral-plugin/tree/main/plugins/cursor">Cursor package</a> has a fuller rule and two ready-made skills.</p>
+
+<h2>Try it</h2>
+<p>Ask the agent: "What have we decided about how sessions are stored? Check Distral." Then change something small and ask it to record the change.</p>
+
+<h2>Several agents, one set of pages</h2>
+<p>Claude Code, Cursor and a chat assistant can all use the same server. Each update names the version it started from, so a slower agent can't wipe out a newer edit. Sections you lock can't be changed by any agent.</p>
+<p>Using Claude Code as well? <a href="/guides/claude-code-shared-memory">Here is that setup</a>.</p>
+
+<div class="fine-print"><p>Setup steps match the Distral docs as of December 23, 2026. The Cursor package is ready to use, and its live test is still pending: see the <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">client status table</a>. Cursor is a trademark of its owner. Distral Docs is not affiliated with or endorsed by Cursor.</p></div>

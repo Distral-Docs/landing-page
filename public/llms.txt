@@ -16,6 +16,20 @@ The Community edition is free and complete for self-hosting with Docker or Node.
 - [Knowledge Reconciliation Engine](https://github.com/Distral-Docs/distral-app/blob/main/docs/reconciliation.md): bi-temporal claims, 5D evidence lineage, explainability, human governance, Option A projection, and benchmark results
 - [Client setup](https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md): setup instructions and live test status per client
 
+## Setup guides
+
+- [Claude Code shared memory](https://distral.app/guides/claude-code-shared-memory): connect Claude Code with the plugin or one `claude mcp add` command
+- [Cursor MCP knowledge base](https://distral.app/guides/cursor-mcp-knowledge-base): `.cursor/mcp.json`, sign-in, tokens and an agent rule
+- [Self-hosted AI memory in Git](https://distral.app/guides/self-hosted-ai-memory-git): install with Docker, what is stored where, and how to take your pages with you
+
+## Comparisons
+
+Checked against each company's own site and docs on December 23, 2026.
+
+- [Distral Docs vs. Notion](https://distral.app/compare/distral-vs-notion)
+- [Distral Docs vs. Confluence](https://distral.app/compare/distral-vs-confluence)
+- [Distral Docs vs. Mintlify](https://distral.app/compare/distral-vs-mintlify)
+
 ## Contact
 
 - Support: support@distral.app

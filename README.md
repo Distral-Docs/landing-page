@@ -2,21 +2,39 @@
 
 The marketing site for [Distral Docs](https://github.com/Distral-Docs/distral-app): one memory for every assistant you think with.
 
-It is a plain static site with no build step. It deploys to Cloudflare as a static-assets Worker.
+It is a static site. A small Node script with no dependencies writes the search metadata and the compare and guide pages, and its output is committed, so deploys need no build step. It deploys to Cloudflare as a static-assets Worker.
 
 ```
 src/worker.js           serves /install (the self-host installer, proxied from the product repo)
 public/                 everything that gets served
   index.html, 404.html
+  compare/, guides/     generated from site/content/, don't edit by hand
   assets/               logo images and the page script
   og.png                social preview (1200×630)
   favicon.ico, *.png    icons
   site.webmanifest, robots.txt, sitemap.xml, llms.txt
   _headers              security and cache headers
+site/                   page list, JSON-LD builders, page text, build and check scripts
 wrangler.jsonc          Worker config: assets folder, 404 handling, custom domain
 redirect/               www.distral.app → distral.app redirect Worker
-.github/workflows/      deploy on push to main
+.github/workflows/      deploy on push to main, SEO checks on pull requests
 ```
+
+## Pages and search metadata
+
+```sh
+npm run build    # write metadata, JSON-LD, compare and guide pages, page.css and sitemap.xml
+npm run check    # fail if generated files are out of date or an SEO rule is broken
+```
+
+Run the build after changing any page, then commit what it wrote. There is nothing to install.
+
+- `site/pages.mjs` lists every indexable page with its address, title and description. The build turns that into the `seo:start` block in each page and into `sitemap.xml`.
+- `site/schema.mjs` builds the JSON-LD. `FAQPage` is read from the FAQ in `index.html`, so the two always match.
+- `site/content/` holds the text of the compare and guide pages. They take their navigation, footer and shared CSS (`/* shared:start */` blocks) from `index.html`.
+- `site/lastmod.json` records when each page's text last changed, for `<lastmod>`.
+- To add a page, write its text in `site/content/` and add it to `site/pages.mjs`. A comparison needs the date you checked the other product's own docs, links to them, and the trademark note.
+- Link to the address a page is served at: `/support/` for `support/index.html`, `/compare/distral-vs-notion` for `compare/distral-vs-notion.html`. The other form redirects.
 
 ## /install
 
