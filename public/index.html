@@ -163,10 +163,10 @@
  ]
 }
 </script>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" imagesrcset="/assets/mark-320.webp 320w, /assets/mark-600.webp 600w, /assets/mark.webp 960w" imagesizes="(max-width: 560px) 50vw, 300px" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preload" as="image" imagesrcset="/assets/mark-dark-320.webp 320w, /assets/mark-dark.webp 615w" imagesizes="(max-width: 560px) 50vw, 300px" media="(prefers-color-scheme: dark)" fetchpriority="high">
@@ -181,7 +181,7 @@
 --line:light-dark(rgba(14,15,19,.08),rgba(255,255,255,.07));--line2:light-dark(rgba(14,15,19,.13),rgba(255,255,255,.12));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));
 --accent:light-dark(#5B33D1,#A68DFF);--glow:linear-gradient(90deg,#E8432F 0%,#C73A6E 48%,#6A3FE0 100%);
 --green:light-dark(#047857,#34D399);--amber:light-dark(#9A5B00,#FBBF24);--red:light-dark(#B42318,#F79A92);
---sh:0 1px 1px rgba(14,15,19,.04),0 8px 24px -8px rgba(14,15,19,.10),0 24px 48px -24px rgba(14,15,19,.10);
+--sh:0 1px 2px rgba(14,15,19,.04),0 6px 20px -8px rgba(14,15,19,.08);
 --sh-lg:0 2px 4px rgba(14,15,19,.03),0 24px 48px -16px rgba(14,15,19,.14),0 80px 140px -40px rgba(50,25,110,.24);
 --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -192,7 +192,7 @@ picture{display:contents}
 html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--body);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3{color:var(--ink);margin:0;font-weight:500;letter-spacing:-.035em}
-h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;text-wrap:balance}
 h3{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
 p{margin:0}a{color:inherit}
 code,.mono{font-family:var(--mono);font-size:.86em}
@@ -418,42 +418,53 @@ nav .theme-btn,nav .btn{flex:none}
 .b h3{font-size:19px}
 .b p{margin-top:8px;color:var(--mute);font-size:15px;max-width:44ch}
 .viz{margin-top:24px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-size:13px}
-.row2{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg3);border:1px solid var(--line)}
-.row2 .r{margin-left:auto;font:12px var(--mono);color:var(--faint);white-space:nowrap}
-.row2 .tagc{margin-left:auto}
-@media(max-width:420px){.row2{flex-wrap:wrap}}
-.row2.bad{border-color:color-mix(in srgb,#E8432F 30%,transparent);background:color-mix(in srgb,#E8432F 5%,var(--bg2))}
-.row2.good{border-color:color-mix(in srgb,var(--green) 30%,transparent);background:color-mix(in srgb,var(--green) 6%,var(--bg2))}
-.tagc{font:500 11.5px var(--mono);padding:2px 8px;border-radius:6px}
-.tagc.bad{color:var(--red);background:color-mix(in srgb,#E8432F 10%,transparent)}
-.tagc.good{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
-.lk{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--amber);font-weight:500}
-.lockbox{padding:12px 14px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 5%,var(--bg2))}
-.lockbox p{margin-top:4px;color:var(--body);font-size:13.5px}
-.bounce{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
-.stamp{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--bg3);border:1px solid var(--line)}
-.stamp .ring{width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--green) 0 82%,var(--line2) 0);display:grid;place-items:center;flex:none}
-.stamp .ring::after{content:"";width:34px;height:34px;border-radius:50%;background:var(--bg3)}
-.stamp b{color:var(--ink);font-weight:600;display:block;font-size:14px}
-.stamp span{color:var(--mute);font-size:12.5px}
-.gitlog{font:12px/1.7 var(--mono);padding:12px 14px;border-radius:12px;background:#0C0D11;color:#9A9DAB;border:1px solid rgba(255,255,255,.06)}
-.gitlog .h{color:#FBBF24}.gitlog .k{color:#A68DFF}.gitlog .v{color:#E6E6EB}
-.search{border-radius:14px;background:var(--bg2);border:1px solid var(--line2);box-shadow:var(--sh);overflow:hidden}
-.search .q{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--ink)}
-.search .q svg{width:16px;height:16px;stroke:var(--faint);fill:none;stroke-width:2}
-.search .q kbd{margin-left:auto;font:11px var(--mono);color:var(--faint);border:1px solid var(--line2);border-radius:5px;padding:1px 6px}
-.search .res{padding:9px 14px;font-size:13px;display:flex;justify-content:space-between;gap:10px}
-.search .res.on{background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.search .res span{color:var(--faint);font-size:12px}
-.search mark{background:color-mix(in srgb,var(--accent) 18%,transparent);color:inherit;border-radius:3px;padding:0 2px}
-.consent{padding:16px;border-radius:14px;background:var(--bg3);border:1px solid var(--line)}
-.consent .ttl{color:var(--ink);font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
-.consent ul{margin:10px 0 12px;padding:0;list-style:none;display:grid;gap:5px;font-size:12.5px;color:var(--mute)}
-.consent li::before{content:"✓ ";color:var(--green)}
-.consent .acts span{padding:6px 0}
-.graph{position:relative;height:150px}
-.graph svg{position:absolute;inset:0;width:100%;height:100%}
-.node{position:absolute;padding:6px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--line2);font-size:12.5px;color:var(--ink);box-shadow:var(--sh);white-space:nowrap;transform:translate(-50%,-50%)}
+/* one panel style for every feature preview */
+.pn{border-radius:14px;background:var(--bg3);border:1px solid var(--line2);box-shadow:inset 0 1px 0 var(--hi);overflow:hidden;color:var(--mute);font-size:13px;line-height:1.45}
+.pn .hd,.pn .ft{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--bg2)}
+.pn .hd{border-bottom:1px solid var(--line)}
+.pn .ft{border-top:1px solid var(--line)}
+.pn strong{font-weight:600;color:var(--ink)}
+.pn .end{margin-left:auto;flex:none}
+.pn .rw{display:flex;align-items:center;gap:10px;padding:11px 16px}
+.pn .rw+.rw{border-top:1px solid var(--line)}
+.pn .rw .rec-stat{margin-left:auto}
+.rec-stat .dot.red{background:var(--red)}.rec-stat.red{color:var(--red)}
+.pn .pill{flex:none;font-size:11.5px;font-weight:500;padding:3px 9px}
+.pn .pill.a{color:var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent);border-color:color-mix(in srgb,var(--amber) 22%,transparent)}
+.pn .pill svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2}
+.pn .bd{padding:14px 16px}
+.b .pn p{margin:0;font-size:13.5px;color:var(--body)}
+.pn .quote{border-left:2px solid var(--amber);padding-left:12px}
+.pn .bar{height:4px;border-radius:4px;background:var(--line2);overflow:hidden}
+.pn .bar i{display:block;height:100%;width:96.6%;border-radius:4px;background:var(--green)}
+.pn .cap{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px}
+.pn dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font:12px/1.55 var(--mono)}
+.pn dt{color:var(--faint)}.pn dd{margin:0;color:var(--body)}
+.pn .hd code{font:12px var(--mono);color:var(--accent)}
+.pn .hd svg.s{flex:none;width:15px;height:15px;stroke:var(--faint);fill:none;stroke-width:2}
+.pn .hd kbd{margin-left:auto;font:11px var(--mono);color:var(--faint);border:1px solid var(--line2);border-radius:5px;padding:1px 6px}
+.pn .rw.on{background:color-mix(in srgb,var(--accent) 6%,transparent);color:var(--ink)}
+.pn mark{background:color-mix(in srgb,var(--accent) 18%,transparent);color:inherit;border-radius:3px;padding:1px 3px}
+.pn .rv{margin-left:auto;font:11.5px var(--mono);color:var(--faint)}
+.pn ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.pn li{display:flex;align-items:center;gap:9px;color:var(--body)}
+.pn li svg{flex:none;width:14px;height:14px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pn .bt{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--ink);border:1px solid var(--line2);background:var(--bg2)}
+.pn .bt.ok{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
+.pn .ft .bt:first-child{margin-left:auto}
+
+/* typed relations: one page on the left, its named links on the right */
+.rel{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:20px 16px;font-size:13px}
+.rel .nd{padding:8px 12px;border-radius:9px;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);font-weight:500;white-space:nowrap}
+.rel .to{position:relative;display:grid;gap:14px;margin-left:20px}
+.rel .to::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:1px;background:var(--line2)}
+.rel .to::after{content:"";position:absolute;left:-20px;top:50%;width:20px;height:1px;background:var(--line2)}
+.rel .to>div{display:flex;align-items:center;height:37px}
+.rel .to>div::before{content:"";width:18px;height:1px;background:var(--line2);flex:none}
+.rel code{padding:0 8px;font:12px var(--mono);color:var(--accent);white-space:nowrap}
+.rel i{flex:1;min-width:8px;height:1px;background:var(--line2)}
+@media(max-width:560px){.b{padding:24px 20px}.pn .rw,.pn .hd,.pn .ft{flex-wrap:wrap;row-gap:6px}.pn .hd .pill.a{margin-left:0}.pn .ft .rec-stat{margin-left:0}
+.rel{grid-template-columns:minmax(0,1fr)}.rel>.nd{justify-self:start}.rel .to{margin-left:18px;padding-top:12px}.rel .to::before{top:0}.rel .to::after{display:none}}
 @media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b.w3,.b.w2,.b.w4{grid-column:span 1}.b.wide{grid-column:span 2}}
 @media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.b.wide{grid-column:auto}}
 
@@ -518,8 +529,8 @@ nav .theme-btn,nav .btn{flex:none}
 .code .copy-btn:hover{background:rgba(255,255,255,.14)}
 .code .tab-panel[hidden]{display:none}
 .code pre .c{color:#6E7180}.code pre .pr{color:#A68DFF}
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.nums div{padding:22px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09)}
+.nums div{padding:24px 22px;background:#131419}
 .nums b{display:block;font-size:clamp(32px,3.8vw,46px);color:#fff;font-weight:500;letter-spacing:-.045em;line-height:1}
 .nums span{font-size:13.5px;color:#9EA1AF;display:block;margin-top:8px}
 .slab .small{font-size:13px;color:#7E8190;margin-top:14px}
@@ -528,18 +539,19 @@ nav .theme-btn,nav .btn{flex:none}
 
 /* plans */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px;position:relative}
-.plan{padding:30px 28px;display:flex;flex-direction:column;border-radius:22px}
+.plan{padding:28px;display:flex;flex-direction:column;border-radius:22px}
 .plan.hl{background:linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--glow) border-box;border:1.5px solid transparent;box-shadow:var(--sh-lg)}
 .plan .tag{font-size:13px;color:var(--mute)}
 .plan h3{font-size:22px;font-weight:500;letter-spacing:-.03em;margin-top:4px}
 .plan .price{font-size:44px;color:var(--ink);font-weight:500;letter-spacing:-.05em;margin-top:18px;line-height:1}
 .plan .price small{font-size:15px;color:var(--mute);font-weight:400;letter-spacing:0}
 .plan .who{display:block;margin-top:10px;color:var(--mute);font-size:15px;font-weight:400}
-.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;font-size:14.5px}
+.plan ul{list-style:none;padding:22px 0 0;margin:22px 0 28px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:14.5px}
 .plan li{display:flex;gap:10px}
 .plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 8.3l2.1 2.1 4.7-4.8' fill='none' stroke='%237B5BE6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan h3 .st{margin-left:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:0;color:var(--mute);background:var(--bg);border:1px solid var(--line);vertical-align:3px;white-space:nowrap}
+@media(min-width:901px){.plan .who{min-height:3.2em}}
 .plan .btn{margin-top:auto}
-.plan .soon{margin-top:auto;font-size:14px;color:var(--mute);text-align:center;padding:14px 0 0;border-top:1px solid var(--line)}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
 
 /* faq */
@@ -573,7 +585,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 
 <nav>
   <div class="bar glass">
-    <a class="brand" href="#top"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="28" height="28"><img class="mk-d" src="/assets/mark-dark-64.webp" alt="" width="28" height="28">Distral Docs</a>
+    <a class="brand" href="#top"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="28" height="28"><img class="mk-d" src="/assets/mark-dark-64.webp?v=2" alt="" width="28" height="28">Distral Docs</a>
     <div class="links">
       <a href="#product">Product</a>
       <a href="#features">Features</a>
@@ -618,7 +630,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <div class="top"><i></i><i></i><i></i><span>docs.acme.dev/p/engineering/auth-sessions</span></div>
         <div class="body">
           <div class="side">
-            <div class="ws"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="20" height="20"><img class="mk-d" src="/assets/mark-dark-64.webp" alt="" width="20" height="20">Acme</div>
+            <div class="ws"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="20" height="20"><img class="mk-d" src="/assets/mark-dark-64.webp?v=2" alt="" width="20" height="20">Acme</div>
             <div class="search"><span>Search</span><kbd>⌘K</kbd></div>
             <div class="sp">Home</div>
             <a>Activity</a><a>Review inbox <em>2</em></a>
@@ -820,50 +832,78 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <h3>Revision-checked writes</h3>
         <p>Every write names the revision it expects. Stale writes are refused, and a three-way merge combines both edits for review.</p>
         <div class="viz">
-          <div class="row2"><span class="who"><i class="ic"><img src="/assets/logos/claude-code.png" alt="" width="13" height="13" loading="lazy"></i></span>Claude Code writes on r41<span class="r">r41 → r42</span></div>
-          <div class="row2 bad"><span class="who"><i class="ic"><img src="/assets/logos/gemini.svg" alt="" width="13" height="13" loading="lazy"></i></span>Gemini writes on r41<span class="tagc bad">REVISION_CONFLICT</span></div>
-          <div class="row2 good"><span class="who"><i style="--c:#0E0F13">R</i></span>Reconciled, both kept<span class="tagc good">r43</span></div>
+          <div class="pn">
+            <div class="rw"><span class="rec-ico" aria-hidden="true"><img src="/assets/logos/claude-code.png" alt="" width="13" height="13" loading="lazy"></span><span><strong>Claude Code</strong> writes on r41</span><span class="rec-stat grn"><i class="dot grn"></i>saved as r42</span></div>
+            <div class="rw"><span class="rec-ico" aria-hidden="true"><img src="/assets/logos/gemini.svg" alt="" width="13" height="13" loading="lazy"></span><span><strong>Gemini</strong> writes on r41</span><span class="rec-stat red"><i class="dot red"></i>refused, stale</span></div>
+            <div class="rw"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="22" height="22" loading="lazy"><img class="mk-d" src="/assets/mark-dark-64.webp?v=2" alt="" width="22" height="22" loading="lazy"><span><strong>Distral</strong> merges both</span><span class="rec-stat grn"><i class="dot grn"></i>approved as r43</span></div>
+          </div>
         </div>
       </div>
       <div class="card b w3">
         <h3>Human locks</h3>
         <p>Lock a section and every agent must keep it word for word. Agent edits to it arrive as proposals.</p>
         <div class="viz">
-          <div class="lockbox"><div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked by Platform team</div><p>Admin scope is never granted through OAuth.</p></div>
-          <div class="bounce">↳ Agent edit to this section became a proposal · <b style="color:var(--ink);font-weight:500">Keep human version</b></div>
+          <div class="pn">
+            <div class="hd"><strong>Auth &amp; sessions</strong><span class="pill a end"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked by Platform team</span></div>
+            <div class="bd"><p class="quote">Admin scope is never granted through OAuth.</p></div>
+            <div class="ft"><span class="rec-ico" aria-hidden="true"><img src="/assets/logos/claude-code.png" alt="" width="13" height="13" loading="lazy"></span><span><strong>Claude Code</strong> suggested an edit</span><span class="rec-stat amb end"><i class="dot amb"></i>waiting for you</span></div>
+          </div>
         </div>
       </div>
       <div class="card b w2">
         <h3>Verified by people</h3>
         <p>Only a person can mark a page verified. The mark expires on schedule and clears when the text changes.</p>
-        <div class="viz"><div class="stamp"><div class="ring"></div><div><b>Verified</b><span>58 of 60 days left</span></div></div></div>
+        <div class="viz">
+          <div class="pn">
+            <div class="hd"><strong>Auth &amp; sessions</strong><span class="pill v end">Verified</span></div>
+            <div class="bd"><div class="bar"><i></i></div><div class="cap"><span>58 days left</span><span>60-day review</span></div></div>
+          </div>
+        </div>
       </div>
       <div class="card b w2">
         <h3>Plain Git you own</h3>
         <p>Markdown with YAML frontmatter in a normal repo. Clone it, grep it, revert it.</p>
-        <div class="viz"><div class="gitlog"><span class="h">a41c9e2</span> <span class="v">docs(auth): rate limit</span><br><span class="k">Distral-Operation:</span> update_page<br><span class="k">Distral-Client:</span> coding-agent<br><span class="k">Distral-Intent:</span> tighten login limit</div></div>
+        <div class="viz">
+          <div class="pn">
+            <div class="hd"><code>a41c9e2</code><strong>docs(auth): rate limit</strong></div>
+            <div class="bd"><dl><dt>Operation</dt><dd>update_page</dd><dt>Client</dt><dd>coding-agent</dd><dt>Intent</dt><dd>tighten login limit</dd></dl></div>
+          </div>
+        </div>
       </div>
       <div class="card b w2">
         <h3>Full-text search</h3>
         <p>Search by heading and text, with optional vector search. The index rebuilds from Git.</p>
-        <div class="viz"><div class="search"><div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>rate limit<kbd>⌘K</kbd></div><div class="res on">Auth &amp; sessions › <mark>Rate limit</mark><span>r42</span></div><div class="res">Runbooks › 429 spikes<span>r7</span></div></div></div>
+        <div class="viz">
+          <div class="pn">
+            <div class="hd"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span style="color:var(--ink)">rate limit</span><kbd>⌘K</kbd></div>
+            <div class="rw on"><span>Auth &amp; sessions › <mark>Rate limit</mark></span><span class="rv">r42</span></div>
+            <div class="rw"><span>Runbooks › 429 spikes</span><span class="rv">r7</span></div>
+          </div>
+        </div>
       </div>
       <div class="card b w3 wide">
         <h3>OAuth sign-in for every client</h3>
         <p>OAuth 2.1 with PKCE for chat assistants, and scoped tokens for coding agents. Admin rights are never granted through OAuth.</p>
-        <div class="viz"><div class="consent"><div class="ttl"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="22" height="22" loading="lazy"><img class="mk-d" src="/assets/mark-dark-64.webp" alt="" width="22" height="22" loading="lazy">Claude wants to connect to Acme</div><ul><li>Read and search pages</li><li>Propose and write changes</li></ul><div class="acts"><span class="ok">Allow</span><span>Deny</span></div></div></div>
+        <div class="viz">
+          <div class="pn">
+            <div class="hd"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="20" height="20" loading="lazy"><img class="mk-d" src="/assets/mark-dark-64.webp?v=2" alt="" width="20" height="20" loading="lazy"><strong>Claude wants to connect to Acme</strong></div>
+            <div class="bd"><ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg>Read and search pages</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg>Propose and write changes</li></ul></div>
+            <div class="ft"><span class="bt">Deny</span><span class="bt ok">Allow</span></div>
+          </div>
+        </div>
       </div>
       <div class="card b w3 wide">
         <h3>Typed knowledge graph</h3>
         <p>Pages carry properties and relations such as depends_on and decided_in. Every write is checked, so agents can't break the schema.</p>
-        <div class="viz"><div class="graph">
-          <svg aria-hidden="true"><g stroke="currentColor" style="color:var(--faint)" stroke-width="1.2" fill="none"><line x1="20%" y1="30%" x2="50%" y2="70%"/><line x1="80%" y1="30%" x2="50%" y2="70%"/><line x1="20%" y1="30%" x2="80%" y2="30%" stroke-dasharray="4 4"/></g></svg>
-          <div class="node" style="left:20%;top:30%">Auth &amp; sessions</div>
-          <div class="node" style="left:80%;top:30%">ADR-014</div>
-          <div class="node" style="left:50%;top:70%">MCP contract</div>
-          <div class="node" style="left:35%;top:52%;font:11px var(--mono);color:var(--accent);box-shadow:none">depends_on</div>
-          <div class="node" style="left:66%;top:52%;font:11px var(--mono);color:var(--accent);box-shadow:none">decided_in</div>
-        </div></div>
+        <div class="viz">
+          <div class="pn">
+            <div class="hd"><strong>Relations</strong><span class="pill v end">Fits the schema</span></div>
+            <div class="rel" role="img" aria-label="Auth and sessions depends on MCP contract and was decided in ADR-014">
+              <span class="nd">Auth &amp; sessions</span>
+              <div class="to"><div><code>depends_on</code><i></i><span class="nd">MCP contract</span></div><div><code>decided_in</code><i></i><span class="nd">ADR-014</span></div></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -879,7 +919,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
     <div class="cmp-wrap">
     <div class="card tbl">
     <table class="cmp stack">
-      <thead><tr><th></th><th class="us"><span class="cmp-badge">Built for AI memory</span><span class="lg us"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="20" height="20" loading="lazy"><img class="mk-d" src="/assets/mark-dark-64.webp" alt="" width="20" height="20" loading="lazy">Distral Docs</span><span class="nm">Distral</span><span class="sub">Shared memory in Git</span></th><th><span class="lg"><img src="/assets/logos/mintlify.svg" alt="Mintlify" width="82" height="18" loading="lazy"></span><span class="nm">Mintlify</span><span class="sub">Public product docs</span></th><th><span class="lg"><img src="/assets/logos/notion.png" alt="" width="20" height="20" loading="lazy">Notion</span><span class="nm">Notion</span><span class="sub">Team workspace</span></th><th><span class="lg"><img src="/assets/logos/confluence.svg" alt="Confluence by Atlassian" width="83" height="18" loading="lazy"></span><span class="nm">Confluence</span><span class="sub">Atlassian wiki</span></th></tr></thead>
+      <thead><tr><th></th><th class="us"><span class="cmp-badge">Built for AI memory</span><span class="lg us"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="20" height="20" loading="lazy"><img class="mk-d" src="/assets/mark-dark-64.webp?v=2" alt="" width="20" height="20" loading="lazy">Distral Docs</span><span class="nm">Distral</span><span class="sub">Shared memory in Git</span></th><th><span class="lg"><img src="/assets/logos/mintlify.svg" alt="Mintlify" width="82" height="18" loading="lazy"></span><span class="nm">Mintlify</span><span class="sub">Public product docs</span></th><th><span class="lg"><img src="/assets/logos/notion.png" alt="" width="20" height="20" loading="lazy">Notion</span><span class="nm">Notion</span><span class="sub">Team workspace</span></th><th><span class="lg"><img src="/assets/logos/confluence.svg" alt="Confluence by Atlassian" width="83" height="18" loading="lazy"></span><span class="nm">Confluence</span><span class="sub">Atlassian wiki</span></th></tr></thead>
       <tbody>
         <tr><td>Made for</td><td class="us"><span>Shared memory for assistants and agents</span></td><td><span>Product and API docs</span></td><td><span>All-in-one team workspace</span></td><td><span>Team wiki in the Atlassian suite</span></td></tr>
         <tr><td>Assistants read and write over MCP</td><td class="us"><span class="yes">Any MCP client</span></td><td><span class="yes">Hosted MCP server</span></td><td><span class="yes">Hosted MCP server</span></td><td><span class="yes">Rovo MCP server, billed in Rovo credits</span></td></tr>
@@ -962,21 +1002,21 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <ul><li>All 23 MCP tools, including Knowledge Reconciliation, OAuth 2.1 and scoped tokens</li><li>OIDC sign-in, with owner, editor and viewer roles</li><li>Simple mode for teammates, Developer mode for engineers</li><li>Pages in Git + Markdown, with full-text and vector search</li><li>Optional draft help from your own model, including local ones</li><li>Plugins &amp; connectors for 18 AI clients and coding agents</li></ul>
         <a class="btn pri" href="https://github.com/Distral-Docs/distral-app">Get it on GitHub</a>
       </div>
-      <div class="glass plan">
+      <div class="card plan">
         <div class="tag">Managed by us</div>
-        <h3>Cloud</h3>
+        <h3>Cloud <span class="st">Invite-only</span></h3>
         <div class="price">Beta</div>
         <p class="who">For teams that don't want to run a server.</p>
         <ul><li>Hosted workspace with nightly backups and upgrades</li><li>One sign-in at cloud.distral.app</li><li>Your workspace's own MCP address for any client</li><li>Team review queue</li></ul>
-        <p class="soon">Invite-only beta · support@distral.app</p>
+        <a class="btn sec" href="mailto:support@distral.app?subject=Distral%20Cloud%20invite">Ask for an invite</a>
       </div>
-      <div class="glass plan">
+      <div class="card plan">
         <div class="tag">Your infrastructure</div>
-        <h3>Enterprise</h3>
+        <h3>Enterprise <span class="st">In development</span></h3>
         <div class="price">Custom</div>
         <p class="who">For regulated and larger engineering orgs.</p>
         <ul><li>SCIM provisioning and enforced SSO</li><li>Audit log export</li><li>Advanced permissions and external sync</li><li>Priority support</li></ul>
-        <p class="soon">In development · support@distral.app</p>
+        <a class="btn sec" href="mailto:support@distral.app?subject=Distral%20Enterprise">Talk to us</a>
       </div>
     </div>
   </div>
@@ -1017,7 +1057,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 
 <footer>
   <div class="wrap">
-    <div><a class="brand" href="#top"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="28" height="28"><img class="mk-d" src="/assets/mark-dark-64.webp" alt="" width="28" height="28">Distral Docs</a><p class="tl">Open-source, self-hosted shared memory for AI assistants and coding agents.</p></div>
+    <div><a class="brand" href="#top"><img class="mk-l" src="/assets/mark-64.webp" alt="" width="28" height="28"><img class="mk-d" src="/assets/mark-dark-64.webp?v=2" alt="" width="28" height="28">Distral Docs</a><p class="tl">Open-source, self-hosted shared memory for AI assistants and coding agents.</p></div>
     <div class="cols">
       <div><h4>Product</h4><a href="#product">Overview</a><a href="#features">Features</a><a href="https://demo.distral.app">Live demo</a><a href="#plans">Plans</a><a href="#faq">FAQ</a></div>
       <div><h4>Open source</h4><a href="https://github.com/Distral-Docs/distral-app">GitHub</a><a href="https://github.com/Distral-Docs/distral-plugin">Plugins &amp; extensions</a><a href="https://github.com/Distral-Docs/distral-app/tree/main/docs">Docs</a><a href="https://github.com/Distral-Docs/distral-app/blob/main/LICENSE">Apache-2.0 license</a><a href="https://github.com/Distral-Docs/distral-app/blob/main/SECURITY.md">Security policy</a></div>
