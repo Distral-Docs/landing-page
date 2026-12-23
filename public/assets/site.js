@@ -45,4 +45,26 @@
       setTimeout(() => { b.textContent = 'Copy'; }, 1800);
     });
   }
+
+  // Feature scenes: play once when a card comes into view, replay on hover or tap.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cards = document.querySelectorAll('.bento .b');
+    const replay = (card) => {
+      const anims = card.getAnimations({ subtree: true });
+      if (anims.some((a) => a.playState === 'running')) return;
+      for (const a of anims) { a.cancel(); a.play(); }
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.remove('wait');
+        io.unobserve(e.target);
+      }
+    }, { threshold: 0.35 });
+    for (const c of cards) {
+      c.classList.add('play', 'wait');
+      io.observe(c);
+      c.addEventListener('pointerenter', () => { if (!c.classList.contains('wait')) replay(c); });
+    }
+  }
 }
