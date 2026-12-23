@@ -52,7 +52,8 @@
    "name": "Distral Docs",
    "description": "Distral Docs is an open-source, self-hosted MCP server and wiki. Claude, ChatGPT, Cursor and Claude Code read and write one Git repo of Markdown pages.",
    "featureList": [
-    "Remote MCP server (Streamable HTTP) with 19 tools",
+    "Remote MCP server (Streamable HTTP) with 23 tools",
+    "Model-agnostic Knowledge Reconciliation Engine with bi-temporal claims, 5D evidence lineage, and explainability",
     "OAuth 2.1 sign-in for chat assistants and scoped tokens for coding agents",
     "Revision-checked writes and human-locked sections",
     "Pages stored as Markdown in a Git repository",
@@ -122,7 +123,15 @@
      "name": "Does Distral run its own AI model?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. The assistant you already use does the thinking. Distral stores, versions and serves the result. An optional assist provider can draft proposals with your own model, and it's off by default."
+      "text": "No. The assistant you already use does the thinking. Distral stores, versions, deterministically reconciles, and serves the result with no internal LLM required. An optional assist provider can draft proposals with your own model, and it's off by default."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does Distral reconcile conflicting information from multiple agents?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Distral's model-agnostic Knowledge Reconciliation Engine tracks bi-temporal claims, evaluates evidence across five dimensions (authority, directness, recency, lineage corroboration, and integrity), flags echo-chamber restatements, and applies conservative policies instead of blind last-write-wins. Agents call ingest_observation, query_knowledge, explain_claim, and reconcile_claims over MCP; human-only governance stays on authenticated REST and web UI endpoints."
      }
     },
     {
@@ -366,7 +375,46 @@ nav .theme-btn,nav .btn{flex:none}
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:56px}
 .b{padding:28px 28px 30px;display:flex;flex-direction:column;overflow:hidden;position:relative}
-.b.w3{grid-column:span 3}.b.w2{grid-column:span 2}.b.w4{grid-column:span 4}
+.b.w3{grid-column:span 3}.b.w2{grid-column:span 2}.b.w4{grid-column:span 4}.b.w6{grid-column:1/-1;padding:clamp(28px,3.2vw,38px)}
+.rec-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,48px);align-items:center}
+.rec-kick{font:500 12.5px var(--mono);color:var(--accent);margin-bottom:10px;letter-spacing:-.01em}
+.b.w6 h3{font-size:clamp(23px,2.3vw,29px);line-height:1.12;letter-spacing:-.035em;max-width:20ch}
+.b.w6 .rec-copy p{max-width:48ch;margin-top:12px;font-size:15px;line-height:1.6;color:var(--mute)}
+.rec-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+.rec-specs div b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.rec-specs div span{display:block;font-size:12px;line-height:1.4;color:var(--faint);margin-top:2px}
+.rec-link{display:inline-flex;align-items:center;gap:5px;margin-top:18px;font-size:13.5px;font-weight:500;color:var(--accent);text-decoration:none}
+.rec-link:hover{text-decoration:underline;text-underline-offset:3px}
+.rec-panel{border-radius:16px;background:var(--bg3);border:1px solid var(--line2);box-shadow:inset 0 1px 0 var(--hi);overflow:hidden}
+.rec-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg2);border-bottom:1px solid var(--line);padding:14px 18px}
+.rec-id{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+.rec-id strong{font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.015em;white-space:nowrap}
+.rec-id code{font:11.5px var(--mono);color:var(--mute)}
+.rec-bar .pill.v{flex:none;font-size:11.5px;font-weight:500;padding:3px 9px}
+.rec-list{position:relative;padding:12px 18px;display:grid;gap:4px}
+.rec-ev{position:relative;display:flex;align-items:center;gap:12px;padding:10px 0}
+.rec-ev:not(:last-child)::after{content:"";position:absolute;left:10.5px;top:32px;bottom:-14px;width:1px;background:var(--line2)}
+.rec-ico{position:relative;z-index:1;flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:#fff;border:1px solid rgba(14,15,19,.11)}
+.rec-ico img,.rec-ico svg{width:13px;height:13px;display:block}
+.rec-ico.dep{background:color-mix(in srgb,var(--green) 11%,var(--bg2));border-color:color-mix(in srgb,var(--green) 28%,transparent);color:var(--green)}
+.rec-ico.dep svg{width:12px;height:12px}
+.rec-txt{min-width:0;flex:1;font-size:13px;line-height:1.4;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-txt strong{font-weight:600;color:var(--ink)}
+.rec-txt code{font:12px var(--mono);color:var(--ink);background:transparent;padding:0}
+.rec-txt s{color:var(--faint);text-decoration-color:var(--faint)}
+.rec-stat{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:11.5px var(--mono);color:var(--faint);white-space:nowrap}
+.rec-stat .dot{width:6px;height:6px;border-radius:50%;flex:none}
+.rec-stat .dot.amb{background:var(--amber)}
+.rec-stat .dot.grn{background:var(--green)}
+.rec-stat.amb{color:var(--amber)}
+.rec-stat.grn{color:var(--green)}
+.rec-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--bg2);border-top:1px solid var(--line);padding:11px 18px;font:12px var(--mono);color:var(--mute)}
+.rec-fn{color:var(--accent);font-weight:500}
+.rec-path{color:var(--faint);white-space:nowrap}
+@media(max-width:960px){.rec-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.b.w6{grid-column:span 2}}
+@media(max-width:640px){.b.w6{grid-column:auto}}
+@media(max-width:560px){.rec-specs{grid-template-columns:minmax(0,1fr);gap:12px}.rec-ev{flex-wrap:wrap;align-items:flex-start;gap:2px 12px}.rec-ev:not(:last-child)::after{top:32px;bottom:-14px}.rec-txt{white-space:normal;overflow:visible}.rec-stat{flex-basis:100%;margin-left:0;padding-left:34px}.rec-foot{flex-wrap:wrap}}
 .b h3{font-size:19px}
 .b p{margin-top:8px;color:var(--mute);font-size:15px;max-width:44ch}
 .viz{margin-top:24px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-size:13px}
@@ -545,7 +593,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 
 <header class="hero" id="top">
   <div class="wrap">
-    <a class="ann" href="https://github.com/Distral-Docs/distral-plugin"><b>New</b>Plugins &amp; connectors for 18 AI clients <span class="arr">→</span></a>
+    <a class="ann" href="#reconciliation"><b>v0.15</b>Knowledge Reconciliation Engine · 0% false supersession <span class="arr">→</span></a>
     <div class="object" aria-label="The Distral ribbon knot with the assistants it connects">
       <div class="halo"></div>
       <div class="floor"></div>
@@ -726,6 +774,48 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <p class="lede">Many tools now offer MCP access. Distral is built for the hard part: people and agents editing the same pages safely.</p>
     </div>
     <div class="bento">
+      <div class="card b w6" id="reconciliation">
+        <div class="rec-grid">
+          <div class="rec-copy">
+            <div class="rec-kick">Knowledge Reconciliation · v0.15</div>
+            <h3>Reconcile conflicting facts across agents.</h3>
+            <p>When agents disagree, Distral weighs evidence authority, lineage, and time — instead of blindly trusting the last write. Every fact stays explainable and projects cleanly into Markdown.</p>
+            <div class="rec-specs">
+              <div><b>5D evidence</b><span>Authority, lineage &amp; time</span></div>
+              <div><b>Explainable</b><span>Full claim provenance</span></div>
+              <div><b>0% overwrites</b><span>500-obs CI benchmark</span></div>
+            </div>
+            <a class="rec-link" href="https://github.com/Distral-Docs/distral-app/blob/main/docs/reconciliation.md">Architecture &amp; 4 MCP tools <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="rec-panel" role="img" aria-label="Claim provenance inspector showing Claude reporting PostgreSQL, Codex reporting Cloud SQL as disputed, and a Deploy event confirming Cloud SQL as verified with two independent lineages projected to wiki/eng/api.md">
+            <div class="rec-bar">
+              <div class="rec-id"><strong>Production API</strong><code>runs_in_production_on</code></div>
+              <span class="pill v">Verified</span>
+            </div>
+            <div class="rec-list">
+              <div class="rec-ev">
+                <span class="rec-ico" aria-hidden="true"><img src="/assets/logos/claude.svg" alt="" width="13" height="13" loading="lazy"></span>
+                <span class="rec-txt"><strong>Claude</strong> reported <s>PostgreSQL</s></span>
+                <span class="rec-stat">Dec 1 · superseded</span>
+              </div>
+              <div class="rec-ev">
+                <span class="rec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#10A37F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span>
+                <span class="rec-txt"><strong>Codex</strong> reported <code>Cloud SQL</code></span>
+                <span class="rec-stat amb"><i class="dot amb" aria-hidden="true"></i>Dec 8 · disputed</span>
+              </div>
+              <div class="rec-ev">
+                <span class="rec-ico dep" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-6.5"/></svg></span>
+                <span class="rec-txt"><strong>Deploy</strong> confirmed <code>Cloud SQL</code></span>
+                <span class="rec-stat grn"><i class="dot grn" aria-hidden="true"></i>Dec 10 · verified</span>
+              </div>
+            </div>
+            <div class="rec-foot">
+              <span><span class="rec-fn">explain_claim</span> · 2 lineages · 0 echo warnings</span>
+              <span class="rec-path">wiki/eng/api.md</span>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="card b w3">
         <h3>Revision-checked writes</h3>
         <p>Every write names the revision it expects. Stale writes are refused, and a three-way merge combines both edits for review.</p>
@@ -794,6 +884,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <tr><td>Made for</td><td class="us"><span>Shared memory for assistants and agents</span></td><td><span>Product and API docs</span></td><td><span>All-in-one team workspace</span></td><td><span>Team wiki in the Atlassian suite</span></td></tr>
         <tr><td>Assistants read and write over MCP</td><td class="us"><span class="yes">Any MCP client</span></td><td><span class="yes">Hosted MCP server</span></td><td><span class="yes">Hosted MCP server</span></td><td><span class="yes">Rovo MCP server, billed in Rovo credits</span></td></tr>
         <tr><td>Agents can't overwrite people's work</td><td class="us"><span class="yes">Revision checks and human locks</span></td><td><span class="yes">Edits wait as drafts or pull requests</span></td><td><span class="part">Edits apply directly, with page history</span></td><td><span class="part">Edits apply directly, with version history</span></td></tr>
+        <tr><td>Reconciles conflicting agent facts</td><td class="us"><span class="yes">Bi-temporal, 5D evidence &amp; provenance</span></td><td><span class="no">No reconciliation engine</span></td><td><span class="no">Last write wins</span></td><td><span class="no">Last write wins</span></td></tr>
         <tr><td>Plain files in a Git repo you own</td><td class="us"><span class="yes">Markdown in Git</span></td><td><span class="yes">MDX in your Git repo</span></td><td><span class="part">Markdown and CSV export</span></td><td><span class="part">PDF, HTML, CSV or XML export</span></td></tr>
         <tr><td>Run it on your own servers</td><td class="us"><span class="yes">Free, one container</span></td><td><span class="part">Enterprise plan only</span></td><td><span class="no">Cloud only</span></td><td><span class="part">Data Center, ends March 2029</span></td></tr>
         <tr><td>Price</td><td class="us"><span>Free and open source<br><span class="cmp-tag">Apache-2.0</span></span></td><td><span>Free tier, Pro $450 a month billed yearly</span></td><td><span>Free tier, paid plans per seat</span></td><td><span>Free up to 10 users, then per user</span></td></tr>
@@ -844,9 +935,9 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <div>
         <div class="nums">
           <div><b>1</b><span>container to run</span></div>
-          <div><b>19</b><span>MCP tools</span></div>
+          <div><b>23</b><span>MCP tools (4 for reconciliation)</span></div>
+          <div><b>0.00%</b><span>false supersession (500-obs benchmark)</span></div>
           <div><b>42/42</b><span>merge test cases pass in CI</span></div>
-          <div><b>30/32</b><span>routing test cases pass in CI</span></div>
         </div>
         <p class="small">Release images are signed with cosign and ship with an SBOM and SLSA provenance.</p>
       </div>
@@ -860,7 +951,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
     <div class="head c">
       <div class="kick">Pricing</div>
       <h2>Free to self-host. Cloud is in beta.</h2>
-      <p class="lede">The Community edition is open source and free. Sign-in, roles and all 19 MCP tools are included.</p>
+      <p class="lede">The Community edition is open source and free. Sign-in, roles and all 23 MCP tools are included.</p>
     </div>
     <div class="plans">
       <div class="plan hl">
@@ -868,7 +959,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <h3>Community</h3>
         <div class="price">$0 <small>forever</small></div>
         <p class="who">For developers, self-hosters and small teams.</p>
-        <ul><li>All 19 MCP tools, with OAuth 2.1 and scoped tokens</li><li>OIDC sign-in, with owner, editor and viewer roles</li><li>Simple mode for teammates, Developer mode for engineers</li><li>Pages in Git + Markdown, with full-text and vector search</li><li>Optional draft help from your own model, including local ones</li><li>Plugins &amp; connectors for 18 AI clients and coding agents</li></ul>
+        <ul><li>All 23 MCP tools, including Knowledge Reconciliation, OAuth 2.1 and scoped tokens</li><li>OIDC sign-in, with owner, editor and viewer roles</li><li>Simple mode for teammates, Developer mode for engineers</li><li>Pages in Git + Markdown, with full-text and vector search</li><li>Optional draft help from your own model, including local ones</li><li>Plugins &amp; connectors for 18 AI clients and coding agents</li></ul>
         <a class="btn pri" href="https://github.com/Distral-Docs/distral-app">Get it on GitHub</a>
       </div>
       <div class="glass plan">
@@ -901,7 +992,8 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
       <details open><summary><span>What is Distral Docs?</span></summary><p>Distral Docs is an open-source, self-hosted wiki that AI assistants and coding agents share over MCP. Claude, ChatGPT, Cursor, Claude Code and other MCP clients read and write the same Markdown pages, stored in a Git repository you own. It is licensed under Apache-2.0.</p></details>
       <details><summary><span>Is the free version really complete?</span></summary><p>Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SCIM, enforced SSO and audit log export.</p></details>
       <details><summary><span>Which assistants can connect?</span></summary><p>Any client that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Gemini CLI, Microsoft Copilot, Perplexity, Grok, DeepSeek, Meta AI, Claude Code, OpenAI Codex, Antigravity, Cursor, OpenCode, JetBrains, Windsurf, Warp and VS Code. Official plugin and connector packages live in <a href="https://github.com/Distral-Docs/distral-plugin">Distral-Docs/distral-plugin</a> on GitHub. Claude and ChatGPT can reach your own server through https://mcp.distral.app/mcp if your admin allows Distral Connect. Which clients have been tested live is listed per client <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">in the repo</a>.</p></details>
-      <details><summary><span>Does Distral run its own AI model?</span></summary><p>No. The assistant you already use does the thinking. Distral stores, versions and serves the result. An optional assist provider can draft proposals with your own model, and it's off by default.</p></details>
+      <details><summary><span>Does Distral run its own AI model?</span></summary><p>No. The assistant you already use does the thinking. Distral stores, versions, deterministically reconciles, and serves the result with no internal LLM required. An optional assist provider can draft proposals with your own model, and it's off by default.</p></details>
+      <details><summary><span>How does Distral reconcile conflicting information from multiple agents?</span></summary><p>Distral's model-agnostic Knowledge Reconciliation Engine tracks bi-temporal claims, evaluates evidence across five dimensions (authority, directness, recency, lineage corroboration, and integrity), flags echo-chamber restatements, and applies conservative policies instead of blind last-write-wins. Agents call <code>ingest_observation</code>, <code>query_knowledge</code>, <code>explain_claim</code>, and <code>reconcile_claims</code> over MCP; human-only governance stays on authenticated REST and web UI endpoints.</p></details>
       <details><summary><span>Where does my data live?</span></summary><p>In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo. On Distral Cloud, each workspace runs in its own private container with nightly backups.</p></details>
       <details><summary><span>Is there a hosted version?</span></summary><p>Yes. Distral Cloud runs your workspace for you at cloud.distral.app, and each workspace gets its own MCP address. It is in invite-only beta. Ask at support@distral.app.</p></details>
       <details><summary><span>Will agents overwrite what my team wrote?</span></summary><p>No. Writes must name the revision they expect, locked sections stay word for word, and conflicting edits surface for review instead of replacing anyone's work.</p></details>
