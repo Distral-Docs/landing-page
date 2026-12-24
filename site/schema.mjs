@@ -38,6 +38,7 @@ export const softwareApplication = ({ description }) => ({
     'Typed page properties and relations',
   ],
   url: `${ORIGIN}/`,
+  softwareVersion: '0.16.0',
   applicationCategory: 'DeveloperApplication',
   applicationSubCategory: 'Knowledge base',
   operatingSystem: 'Linux, macOS, Windows (Docker or Node.js 22)',
