@@ -54,16 +54,20 @@
    "name": "Distral Docs",
    "description": "Distral Docs is an open-source, self-hosted MCP server and wiki. Claude, ChatGPT, Cursor and Claude Code read and write one Git repo of Markdown pages.",
    "featureList": [
-    "Remote MCP server (Streamable HTTP) with 25 tools",
+    "Remote MCP server (Streamable HTTP) with 33 tools and scoped toolset profiles",
     "Flags conflicting facts from different agents, weighs the evidence and shows why",
     "OAuth 2.1 sign-in for chat assistants and scoped tokens for coding agents",
     "Revision-checked writes and human-locked sections",
     "Pages stored as Markdown in a Git repository",
     "Full-text search with optional vector search",
-    "Typed page properties and relations"
+    "Typed page properties and relations",
+    "Live multi-editor Yjs collaboration with shared drafts",
+    "Page comments, @mentions, watch lists and email notifications",
+    "Universal importers for Notion, Confluence, Google Docs, Word, Obsidian and docs sites",
+    "Signed outgoing webhooks, Slack notifications and distral.extension/v1 extensions"
    ],
    "url": "https://distral.app/",
-   "softwareVersion": "0.16.0",
+   "softwareVersion": "0.18.0",
    "applicationCategory": "DeveloperApplication",
    "applicationSubCategory": "Knowledge base",
    "operatingSystem": "Linux, macOS, Windows (Docker or Node.js 22)",
@@ -613,7 +617,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 <main>
 <header class="hero" id="top">
   <div class="wrap">
-    <a class="ann" href="#voice"><b>v0.16</b>Voice capture, audit receipts &amp; Facts UI <span class="arr">→</span></a>
+    <a class="ann" href="#features"><b>v0.18</b>Live Yjs editing, 33 MCP tools, profiles &amp; extensions <span class="arr">→</span></a>
     <div class="object" role="group" aria-label="The Distral ribbon knot with the assistants it connects">
       <div class="halo"></div>
       <div class="floor"></div>

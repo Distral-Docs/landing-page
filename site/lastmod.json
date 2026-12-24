@@ -12,20 +12,20 @@
     "date": "2026-12-17"
   },
   "/": {
-    "hash": "ce4c45798f23",
+    "hash": "e50312e469ff",
     "date": "2026-12-24"
   },
   "/compare/distral-vs-notion": {
-    "hash": "e9dfd98d1728",
-    "date": "2026-12-23"
+    "hash": "88ba71628fe5",
+    "date": "2026-12-24"
   },
   "/compare/distral-vs-confluence": {
-    "hash": "9d20fa036b61",
-    "date": "2026-12-23"
+    "hash": "bce9598d4feb",
+    "date": "2026-12-24"
   },
   "/compare/distral-vs-mintlify": {
-    "hash": "5d2a3660399f",
-    "date": "2026-12-23"
+    "hash": "ba5af782d145",
+    "date": "2026-12-24"
   },
   "/guides/claude-code-shared-memory": {
     "hash": "455a88c4ff8b",
@@ -40,15 +40,15 @@
     "date": "2026-12-23"
   },
   "/compare/distral-vs-outline-docmost": {
-    "hash": "9c344f85fe0e",
+    "hash": "ee61d4c0cfe5",
     "date": "2026-12-24"
   },
   "/compare/distral-vs-affine-appflowy": {
-    "hash": "6f2a5c73a97c",
+    "hash": "59e853e403d5",
     "date": "2026-12-24"
   },
   "/compare/distral-vs-docusaurus-macro-docs": {
-    "hash": "2ad55f26c25e",
+    "hash": "c870b6813287",
     "date": "2026-12-24"
   }
 }

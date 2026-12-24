@@ -139,7 +139,7 @@
 <tr><th scope="row">Made for</th><td>Live internal memory for AI assistants and agents</td><td>Static public docs sites and portals</td><td>Hosted collaborative Markdown docs with built-in AI</td></tr>
 <tr><th scope="row">License</th><td><span class="yes">Apache-2.0</span></td><td><span class="yes">MIT (docs CC-BY-4.0)</span></td><td><span class="part">Hosted SaaS (commercial per-seat plans)</span></td></tr>
 <tr><th scope="row">Storage</th><td><span class="yes">Plain Markdown in a Git repo you own</span></td><td><span class="yes">Markdown/MDX in a Git repo you own</span></td><td><span class="part">Hosted CRDT Markdown workspace</span></td></tr>
-<tr><th scope="row">MCP access</th><td><span class="yes">Built-in Streamable HTTP /mcp, 25 tools, OAuth 2.1</span></td><td><span class="no">Static build output only (no built-in MCP server)</span></td><td><span class="part">Built-in AI co-editing; not a self-hosted MCP hub</span></td></tr>
+<tr><th scope="row">MCP access</th><td><span class="yes">Built-in Streamable HTTP /mcp, 33 tools, <code>?tools=</code> profiles, batch <code>read_page</code>, OAuth 2.1</span></td><td><span class="no">Static build output only (no built-in MCP server)</span></td><td><span class="part">Built-in AI co-editing; not a self-hosted MCP hub</span></td></tr>
 <tr><th scope="row">How agent edits land</th><td><span class="yes">Immediate revision-checked commits, 3-way merge, or proposals</span></td><td><span class="part">Local files, git commits, and CI rebuilds</span></td><td><span class="part">Real-time collaborative editing inside the app</span></td></tr>
 <tr><th scope="row">Protected text &amp; conflicts</th><td><span class="yes"><code>distral:lock</code> blocks + Knowledge Reconciliation</span></td><td><span class="part">Standard Git PR reviews</span></td><td><span class="no">No locked sections or claim reconciliation engine</span></td></tr>
 <tr><th scope="row">Self-hosting</th><td><span class="yes">Free, one Docker container</span></td><td><span class="yes">Static hosting anywhere (free)</span></td><td><span class="no">Hosted SaaS (paid seats for teams)</span></td></tr>
@@ -151,7 +151,7 @@
 <p>Macro Docs leans into hosted multiplayer editing with integrated AI inside one app. Distral Docs stays model-agnostic: you keep working in Claude, ChatGPT, Gemini, Cursor, or Claude Code, and Distral stores, versions, and reconciles what they learn in one self-hosted Git repo.</p>
 
 <h2>Using Distral alongside Docusaurus</h2>
-<p>Both speak plain Markdown in Git, so they pair naturally. Keep living engineering decisions, architecture notes, and agent observations in Distral Docs, and publish customer-facing guides with Docusaurus when they are ready.</p>
+<p>Both speak plain Markdown in Git, so they pair naturally. Keep living engineering decisions, architecture notes, and agent observations in Distral Docs — with live Yjs co-editing, comments/@mentions, and a built-in docs-site importer — and publish customer-facing guides with Docusaurus when they are ready.</p>
 
 <div class="cta"><a class="btn pri" href="/guides/self-hosted-ai-memory-git">Self-host Distral</a><a class="btn sec" href="https://demo.distral.app">Try the live demo</a></div>
 

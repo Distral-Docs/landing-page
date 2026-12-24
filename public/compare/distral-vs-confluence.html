@@ -54,7 +54,7 @@
    "url": "https://distral.app/compare/distral-vs-confluence",
    "name": "Distral Docs vs. Confluence: self-hosted wiki for AI",
    "description": "How Distral Docs and Confluence compare for teams using AI agents: MCP access, agent edits, Git storage, self-hosting after Data Center and price.",
-   "dateModified": "2026-12-23",
+   "dateModified": "2026-12-24",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://distral.app/#website"
@@ -136,7 +136,7 @@
 <thead><tr><th scope="col"><span class="vh">Question</span></th><th scope="col">Distral Docs</th><th scope="col">Confluence</th></tr></thead>
 <tbody>
 <tr><th scope="row">Made for</th><td>Shared memory for assistants and coding agents</td><td>Team wiki in the Atlassian suite</td></tr>
-<tr><th scope="row">MCP access</th><td><span class="yes">Your own server's MCP address, 25 tools</span></td><td><span class="yes">Atlassian Rovo MCP server, hosted by Atlassian for its Cloud apps</span></td></tr>
+<tr><th scope="row">MCP access</th><td><span class="yes">Your own server's MCP address, 33 tools (with scoped <code>?tools=</code> profiles and batch <code>read_page</code>)</span></td><td><span class="yes">Atlassian Rovo MCP server, hosted by Atlassian for its Cloud apps</span></td></tr>
 <tr><th scope="row">MCP cost</th><td><span class="yes">Free</span></td><td><span class="part">Basic lookups and updates are free. Enriched tools use Rovo credits.</span></td></tr>
 <tr><th scope="row">How agent edits land</th><td><span class="yes">An edit based on an old version is refused. Agents can also propose a change for review.</span></td><td><span class="part">Agents can edit a page directly, or add suggestions that people accept or discard</span></td></tr>
 <tr><th scope="row">Protected text</th><td><span class="yes">Lock a section and agents can't change it</span></td><td><span class="part">Restrictions apply to the whole page</span></td></tr>
@@ -147,7 +147,7 @@
 
 <h2>If you host Confluence today</h2>
 <p>Atlassian stopped selling Data Center to new customers on March 30, 2026. Existing customers can add to their licenses until March 30, 2028. On March 28, 2029, subscriptions end and the products become read-only.</p>
-<p>If you host your wiki to keep it on your own servers, that is a reason to look at other tools. Distral runs as one container with no separate database server. It doesn't match every Confluence feature, so list the ones your team relies on first.</p>
+<p>If you host your wiki to keep it on your own servers, that is a reason to look at other tools. Distral runs as one container with no separate database server, supports live multi-editor Yjs collaboration, comments/@mentions, signed webhooks/Slack, <code>distral.extension/v1</code> extensions, and includes direct Confluence API-token and export importers. It doesn't match every Confluence feature, so list the ones your team relies on first.</p>
 
 <h2>What changes when agents do the writing</h2>
 <p>Every edit in Distral names the version it started from. If the page has changed since, the edit is refused and the agent has to read it again. Locked sections stay word for word, and only a person can mark a page as verified.</p>
