@@ -1,0 +1,37 @@
+<h1>Distral Docs vs. Docusaurus and Macro Docs: Git docs</h1>
+<p class="lede">Docusaurus turns Git Markdown into a static documentation website, and Macro Docs offers hosted real-time collaborative Markdown with built-in AI. Distral Docs is an Apache-2.0, self-hosted server that turns a Git Markdown repo into live shared memory for every AI assistant you use.</p>
+
+<h2>The short answer</h2>
+<ul>
+<li><strong>Pick Distral Docs</strong> when you want AI assistants and coding agents to search, read, write, and reconcile internal Markdown pages live over MCP, with revision checks and locked sections in a Git repo you own.</li>
+<li><strong>Pick Docusaurus</strong> when you want to build and host a public, versioned documentation portal via CI/CD pull requests.</li>
+<li><strong>Pick Macro Docs</strong> when you want a hosted, real-time CRDT Markdown editor bundled with tasks and built-in AI co-editing and don't want to self-host.</li>
+</ul>
+
+<h2>Side by side</h2>
+<div class="card vs"><table>
+<thead><tr><th scope="col"><span class="vh">Question</span></th><th scope="col">Distral Docs</th><th scope="col">Docusaurus</th><th scope="col">Macro Docs</th></tr></thead>
+<tbody>
+<tr><th scope="row">Made for</th><td>Live internal memory for AI assistants and agents</td><td>Static public docs sites and portals</td><td>Hosted collaborative Markdown docs with built-in AI</td></tr>
+<tr><th scope="row">License</th><td><span class="yes">Apache-2.0</span></td><td><span class="yes">MIT (docs CC-BY-4.0)</span></td><td><span class="part">Hosted SaaS (commercial per-seat plans)</span></td></tr>
+<tr><th scope="row">Storage</th><td><span class="yes">Plain Markdown in a Git repo you own</span></td><td><span class="yes">Markdown/MDX in a Git repo you own</span></td><td><span class="part">Hosted CRDT Markdown workspace</span></td></tr>
+<tr><th scope="row">MCP access</th><td><span class="yes">Built-in Streamable HTTP /mcp, 25 tools, OAuth 2.1</span></td><td><span class="no">Static build output only (no built-in MCP server)</span></td><td><span class="part">Built-in AI co-editing; not a self-hosted MCP hub</span></td></tr>
+<tr><th scope="row">How agent edits land</th><td><span class="yes">Immediate revision-checked commits, 3-way merge, or proposals</span></td><td><span class="part">Local files, git commits, and CI rebuilds</span></td><td><span class="part">Real-time collaborative editing inside the app</span></td></tr>
+<tr><th scope="row">Protected text &amp; conflicts</th><td><span class="yes"><code>distral:lock</code> blocks + Knowledge Reconciliation</span></td><td><span class="part">Standard Git PR reviews</span></td><td><span class="no">No locked sections or claim reconciliation engine</span></td></tr>
+<tr><th scope="row">Self-hosting</th><td><span class="yes">Free, one Docker container</span></td><td><span class="yes">Static hosting anywhere (free)</span></td><td><span class="no">Hosted SaaS (paid seats for teams)</span></td></tr>
+<tr><th scope="row">Price</th><td>Free and open source (Apache-2.0)</td><td>Free and open source (MIT)</td><td>Limited free tier; paid plans per seat (starting around $20/user/mo)</td></tr>
+</tbody></table></div>
+
+<h2>Static docs site vs. live agent memory</h2>
+<p>Docusaurus excels at publishing polished, versioned public websites from a Git repo. It is built for readers browsing finished pages, not for chat assistants and coding agents querying decisions, checking freshness, and recording new facts between tasks.</p>
+<p>Macro Docs leans into hosted multiplayer editing with integrated AI inside one app. Distral Docs stays model-agnostic: you keep working in Claude, ChatGPT, Gemini, Cursor, or Claude Code, and Distral stores, versions, and reconciles what they learn in one self-hosted Git repo.</p>
+
+<h2>Using Distral alongside Docusaurus</h2>
+<p>Both speak plain Markdown in Git, so they pair naturally. Keep living engineering decisions, architecture notes, and agent observations in Distral Docs, and publish customer-facing guides with Docusaurus when they are ready.</p>
+
+<div class="cta"><a class="btn pri" href="/guides/self-hosted-ai-memory-git">Self-host Distral</a><a class="btn sec" href="https://demo.distral.app">Try the live demo</a></div>
+
+<div class="fine-print">
+<p>Checked against Docusaurus's and Macro Docs' own sites and docs on December 24, 2026: Docusaurus <a href="https://docusaurus.io/docs">docs</a> and <a href="https://github.com/facebook/docusaurus">repository</a>; Macro Docs <a href="https://macro.com">site</a>. Products change, so check before you decide.</p>
+<p>Docusaurus and Macro Docs names are trademarks of their owners, used only to compare products. Distral Docs is not affiliated with or endorsed by them.</p>
+</div>

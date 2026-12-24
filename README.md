@@ -14,6 +14,7 @@ public/                 everything that gets served
   favicon.ico, *.png    icons
   site.webmanifest, robots.txt, sitemap.xml, llms.txt
   _headers              security and cache headers
+  _redirects            /docs → the docs folder in the product repo
 site/                   page list, JSON-LD builders, page text, build and check scripts
 wrangler.jsonc          Worker config: assets folder, 404 handling, custom domain
 redirect/               www.distral.app → distral.app redirect Worker
