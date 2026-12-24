@@ -1,0 +1,167 @@
+# Distral Docs — Complete Reference (llms-full.txt)
+
+> Distral Docs is an open-source (Apache-2.0), self-hosted knowledge base and MCP server that gives AI assistants and coding agents one shared, versioned memory stored as plain Markdown files in a Git repository you own.
+
+Website: https://distral.app/
+Short summary: https://distral.app/llms.txt
+Source code: https://github.com/Distral-Docs/distral-app
+Official plugins & connectors: https://github.com/Distral-Docs/distral-plugin
+Live read-only demo: https://demo.distral.app/ (read-only MCP: https://demo.distral.app/mcp)
+Current released version documented here: v0.16.0 (December 2026)
+
+---
+
+## 1. What Distral Docs Is (and What It Replaces)
+
+Teams work across multiple AI assistants and coding agents (Claude, ChatGPT, Gemini, Cursor, Claude Code, Codex, Antigravity, OpenCode, Windsurf, Warp, JetBrains, Copilot, Perplexity, Grok, DeepSeek, Meta AI). Each assistant learns decisions, constraints, and environment facts that end up trapped in isolated chat histories.
+
+Distral Docs is a model-agnostic, MCP-first knowledge layer where:
+- Your existing AI assistant does the thinking (Distral runs no mandatory proprietary LLM).
+- Every approved decision, spec, runbook, or brainstorm becomes a plain Markdown file with typed YAML frontmatter committed to a Git repository you own.
+- Multiple agents can read and write concurrently without overwriting people's work or silently superseding verified facts.
+
+What it replaces or complements:
+- Replaces fragmented chat memories and ad-hoc markdown notes across tools.
+- Offers an Apache-2.0, single-container alternative to cloud-only workspaces (Notion, Macro Docs), enterprise-locked wikis (Confluence Data Center), Postgres+Redis+S3 wiki stacks (Outline, Docmost), and CRDT block canvases (AFFiNE, AppFlowy) when the goal is shared AI agent memory in plain Git.
+- Complements public documentation generators (Mintlify, Docusaurus): keep internal, living decisions and agent observations in Distral Docs and publish customer-facing docs with Mintlify or Docusaurus.
+
+---
+
+## 2. Editions & Licensing
+
+- **Community (Apache-2.0, free, no seat cap):** Full single-container server with Streamable HTTP `/mcp` (25 tools), OAuth 2.1 (DCR, CIMD, PKCE S256), upstream OIDC sign-in, local admin auth, RBAC (`owner`, `admin`, `editor`, `viewer`), Git + Markdown canonical store, SQLite WAL + FTS5 + optional vector search, typed ontology, Knowledge Reconciliation Engine, Facts & Conflicts UI, Voice Capture PWA modal, hash-chained audit receipts, Mermaid/C4 validation, and optional BYO LLM assist (disabled by default).
+- **Distral Cloud (`https://cloud.distral.app`, invite-only beta):** Hosted workspaces with one sign-in, private per-workspace containers, nightly backups, and dedicated MCP endpoints (`https://cloud.distral.app/w/<workspace>/mcp`).
+- **Distral Connect (`https://mcp.distral.app/mcp`):** Hosted front door allowing Claude and ChatGPT to reach a self-hosted Distral server whose admin allows relay (`CONNECT_RELAY=allow`). Stores encrypted tokens and link metadata, never request or response bodies.
+- **Enterprise (`ee/`, in development):** SCIM provisioning, enforced SSO, audit log export, advanced permissions, external sync, and priority support.
+
+---
+
+## 3. Core Architecture
+
+- **Single container, zero external DBs:** Runs on Docker or Node.js 22.5+ and Git. No PostgreSQL, Redis, Neo4j, or vector database required.
+- **Canonical Git + Markdown store:**
+  - `wiki/<workspace>/*.md`: Human-readable pages with typed YAML frontmatter (`id`, `title`, `workspace`, `page_type`, `status`, `tags`, `sources`, `related`, `supersedes`, `superseded_by`, `superseded_decisions`, `properties`, `relations`, `verified_at`, `verified_by`, `review_interval_days`).
+  - `_schema/ontology.yaml`, `_schema/taxonomy.yaml`, `_schema/workspace-policy.yaml`, `_schema/page-schema.json`: Versioned schema and mutation policies.
+  - `raw/`: Optional and disabled by default (`allow_raw_capture: false`).
+- **Derived SQLite index (`state.db` + `index.db`):** WAL mode with FTS5 (`porter unicode61`) and optional cosine vector RRF fusion (`k = 60`). Fully rebuildable from Git.
+- **Safety & concurrency:**
+  - Every write checks `expected_revision` / `expected_content_hash`. Conflicts return `REVISION_CONFLICT`, trigger 3-way Markdown merge, or queue a reviewable proposal.
+  - Dual lock markers (`<!-- distral:lock --> ... <!-- /distral:lock -->` and legacy `<!-- human:lock --> ... <!-- /human:lock -->`) stay verbatim; agents can only suggest changes.
+  - Non-human agents cannot mutate `/docs/specs/` directly and cannot self-verify pages or claims.
+  - Deterministic linear-time Mermaid/C4 validation runs on save.
+  - Every MCP read emits a hash-chained `audit_receipt` backed by `audit_log` v2 (verifiable by humans/admins via `GET /api/audit/verify`).
+- **Web / PWA Reader:** Simple mode (calm, jargon-free) vs. Developer mode (commit SHAs, Git paths, raw Markdown, MCP details), `⌘K` search, Mermaid rendering, Transit-Line diffs, Proposal Review inbox, Facts & Conflicts UI (`/reconciliation`), and built-in mobile Voice Capture (Web Speech API).
+- **Supply chain security:** Signed container images (cosign), SBOM, SLSA provenance.
+
+---
+
+## 4. Knowledge Reconciliation Engine
+
+Distral reconciles partial and conflicting observations across AI agents deterministically without requiring its own hosted LLM:
+
+- **Five canonical primitives:** Entity (`rec_entities`, `rec_entity_aliases`), Claim (`rec_claims`), Evidence (`rec_evidence`, `rec_claim_evidence`), Relationship (`rec_relationships`), and State (`rec_claims.state`, `rec_conflicts.status`, append-only `rec_events` ledger).
+- **Bi-temporal model:** Separates real-world validity (`valid_from`, `valid_until`) from belief/recording time (`recorded_at`, `superseded_at`) so both `current_claims` and `historical_belief` / `valid_at` queries remain reconstructable.
+- **5D evidence evaluation & lineage:** Evaluates authority, directness, recency, independent-lineage corroboration (`root_source_hash` prevents echo-chamber restatements from counting twice), and integrity.
+- **Operational evidence trust boundary:** PAT-only `evidence:operational` scope guards authoritative deploy/health evidence (stripped from OAuth JWTs).
+- **Explainability:** `explain_claim` answers "Why does Distral believe this?" with original observations, supporting/contradicting evidence, lineages, supersession chain, applied policy IDs, human governance state, and open conflicts.
+- **Option A Markdown projection:** Crash-safe transactional outbox projects reconciled entity summaries into fenced `<!-- distral:reconciled:start -->` blocks while preserving human prose and lock blocks verbatim.
+- **Synthetic M006 benchmark (50 entities, 500 observations):** 100.00% entity resolution precision, 100.00% claim matching precision, 100.00% contradiction recall, 0.00% false supersession rate (0/290), 100.00% evidence provenance completeness, 100.00% temporal accuracy, 100.00% idempotency, 100.00% human-lock guard, and 100.00% stale-evidence guard.
+
+---
+
+## 5. MCP Endpoint & 25-Tool Catalog (v0.16.0)
+
+Endpoint: Streamable HTTP `/mcp` with OAuth 2.1 (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`, Dynamic Client Registration `/oauth/register`, Client ID Metadata Documents, PKCE `S256`, RFC 8707 audience-bound JWTs, rotating refresh tokens) and scoped PATs (`dst_pat_...`).
+
+### Search & Read (6 tools)
+- `search_knowledge` — Keyword/hybrid search with `verification_status`, `superseded_by`, `compact: true` for voice/mobile, and `audit_receipt`.
+- `read_page` — Full or `compact: true` Markdown page with frontmatter, revision SHA, backlinks, `verification_status`, and `audit_receipt`.
+- `list_pages` — Hierarchical `wiki/` tree filtered by workspace ACLs, with `audit_receipt`.
+- `get_revision` — Inspect Git commit diffs, trailers, and page history.
+- `get_schema` — Fetch allowed page types, workspaces, tags, and `_schema/ontology.yaml`.
+- `list_freshness` — Freshness state (`verified`, `active`, `due_soon`, `stale`, `inactive`).
+
+### Authoring & Lifecycle (7 tools)
+- `create_page` — Create a canonical Markdown page with atomic Git commit (requires `authorization_basis`).
+- `update_page` — Optimistically locked update requiring `expected_revision`; preserves `distral:lock` / `human:lock`.
+- `move_page` — Rename or move a page while preserving references and history.
+- `delete_page` — Soft-delete to trash with Git commit.
+- `restore_page` — Restore a page from trash.
+- `list_trash` — Inspect soft-deleted pages.
+- `link_pages` — Connect related pages with typed relations.
+
+### Routing, Merging & Review (5 tools)
+- `suggest_route` — Zero-LLM `TopicRouter` suggestion for where content belongs.
+- `reconcile_conflict` — 3-way Markdown merge for overlapping edits.
+- `propose_change` — Queue a reviewable change proposal instead of direct commit.
+- `list_proposals` — Inspect pending, approved, or rejected proposals.
+- `resolve_proposal` — Resolve proposals per authorization policy.
+
+### Optional Raw Capture (1 tool)
+- `capture_raw_source` — Archive raw input when both `allow_raw_capture: true` and `raw:write` scope are granted (disabled by default).
+
+### Knowledge Reconciliation Engine (4 tools)
+- `ingest_observation` — Submit structured, hybrid, or raw observations (with `idempotency_key`) or inspect ingestion status.
+- `query_knowledge` — Query entities, current claims, historical beliefs, `valid_at`, belief diffs, and related claims (returns `audit_receipt`).
+- `explain_claim` — Full provenance, 5D evidence profile, echo-chamber warnings, supersession chain, and conflicts (returns `audit_receipt`).
+- `reconcile_claims` — List unresolved conflicts, reconcile normalized observations, or propose resolutions for human review (human governance actions stay on REST/Web UI).
+
+### Voice & Mobile Capture (2 tools)
+- `capture_brainstorm` — Structured capture of spoken/mobile brainstorms into canonical Markdown + follow-up ticket drafts with a thinness gate, `TopicRouter` routing, `/docs/specs/` guard, and concise `voice_confirmation`.
+- `extract_actions` — Read-only extraction of deduplicated follow-up tickets from tables, checkboxes, and optional open questions (`compact: true`, returns `audit_receipt`).
+
+Prompts: `document-implementation`, `capture-voice-brainstorm`.
+
+Voice note: Works via Distral's built-in mobile Web/PWA Voice Capture button on any phone and custom remote MCP connectors in Claude and ChatGPT (live mobile voice tests tracked per client). Consumer Gemini Live does not currently allow user-added third-party remote MCP servers; Gemini Enterprise and Gemini CLI / Antigravity are supported.
+
+---
+
+## 6. Quickstart (Self-Host in ~1 Minute)
+
+```bash
+curl -fsSL https://distral.app/install | bash
+```
+
+Requires only Docker. Installs into `~/distral-docs`, pulls the signed multi-arch image (`ghcr.io/distral-docs/distral-app`), starts the server on port 3333, and prints first-run setup details.
+
+---
+
+## 7. Official Plugins & Connectors (18 Clients)
+
+Packages and guides live in https://github.com/Distral-Docs/distral-plugin and https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md:
+Claude, ChatGPT, Gemini, Gemini CLI, Microsoft Copilot, Perplexity, Grok, DeepSeek, Meta AI, Claude Code, OpenAI Codex, Antigravity, Cursor, OpenCode, JetBrains, Windsurf, Warp, and VS Code.
+
+Per-client live verification status is tracked strictly in `docs/client-compatibility.md`.
+
+---
+
+## 8. Guides, Comparisons & Docs
+
+### Setup Guides
+- https://distral.app/guides/claude-code-shared-memory
+- https://distral.app/guides/cursor-mcp-knowledge-base
+- https://distral.app/guides/self-hosted-ai-memory-git
+
+### Comparisons
+- https://distral.app/compare/distral-vs-notion
+- https://distral.app/compare/distral-vs-confluence
+- https://distral.app/compare/distral-vs-mintlify
+- https://distral.app/compare/distral-vs-outline-docmost
+- https://distral.app/compare/distral-vs-affine-appflowy
+- https://distral.app/compare/distral-vs-docusaurus-macro-docs
+
+### Technical Documentation
+- Documentation index: https://github.com/Distral-Docs/distral-app/tree/main/docs
+- Knowledge Reconciliation Engine: https://github.com/Distral-Docs/distral-app/blob/main/docs/reconciliation.md
+- Voice & Mobile capture: https://github.com/Distral-Docs/distral-app/blob/main/docs/voice-and-mobile.md
+- Client compatibility matrix: https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md
+- Security policy: https://github.com/Distral-Docs/distral-app/blob/main/SECURITY.md
+
+---
+
+## 9. Contact
+
+- Support: support@distral.app (https://distral.app/support/)
+- Security: security@distral.app
+- Privacy: https://distral.app/privacy/
+- Terms: https://distral.app/terms/

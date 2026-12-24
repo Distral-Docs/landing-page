@@ -8,6 +8,7 @@ The Community edition is free and complete for self-hosting with Docker or Node.
 
 ## Product
 
+- [Full LLM reference](https://distral.app/llms-full.txt): complete plain-text architecture, 25-tool MCP catalog, reconciliation engine, and comparison summary
 - [Home](https://distral.app/): what Distral does, how it works with coding agents, how it compares with Mintlify, Notion and Confluence, pricing and FAQ
 - [Live demo](https://demo.distral.app/): read-only pre-seeded preview (no sign-in needed; read-only MCP at `https://demo.distral.app/mcp`)
 - [Source code](https://github.com/Distral-Docs/distral-app): server, web app, install script and Docker image
@@ -24,11 +25,14 @@ The Community edition is free and complete for self-hosting with Docker or Node.
 
 ## Comparisons
 
-Checked against each company's own site and docs on December 23, 2026.
+Checked against each company's own site and docs on December 23–24, 2026.
 
 - [Distral Docs vs. Notion](https://distral.app/compare/distral-vs-notion)
 - [Distral Docs vs. Confluence](https://distral.app/compare/distral-vs-confluence)
 - [Distral Docs vs. Mintlify](https://distral.app/compare/distral-vs-mintlify)
+- [Distral Docs vs. Outline and Docmost](https://distral.app/compare/distral-vs-outline-docmost)
+- [Distral Docs vs. AFFiNE and AppFlowy](https://distral.app/compare/distral-vs-affine-appflowy)
+- [Distral Docs vs. Docusaurus and Macro Docs](https://distral.app/compare/distral-vs-docusaurus-macro-docs)
 
 ## Contact
 

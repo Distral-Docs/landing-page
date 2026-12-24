@@ -12,8 +12,8 @@
     "date": "2026-12-17"
   },
   "/": {
-    "hash": "b9d49a1a5a9b",
-    "date": "2026-12-23"
+    "hash": "ce4c45798f23",
+    "date": "2026-12-24"
   },
   "/compare/distral-vs-notion": {
     "hash": "e9dfd98d1728",
@@ -38,5 +38,17 @@
   "/guides/self-hosted-ai-memory-git": {
     "hash": "e88f114fdf31",
     "date": "2026-12-23"
+  },
+  "/compare/distral-vs-outline-docmost": {
+    "hash": "9c344f85fe0e",
+    "date": "2026-12-24"
+  },
+  "/compare/distral-vs-affine-appflowy": {
+    "hash": "6f2a5c73a97c",
+    "date": "2026-12-24"
+  },
+  "/compare/distral-vs-docusaurus-macro-docs": {
+    "hash": "2ad55f26c25e",
+    "date": "2026-12-24"
   }
 }

@@ -89,6 +89,10 @@ for (const [path, page] of html) {
 
 const robots = readFileSync(join(dir, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap');
+for (const file of ['llms.txt', 'llms-full.txt']) {
+  const full = join(dir, file);
+  if (!existsSync(full) || readFileSync(full, 'utf8').trim().length === 0) problems.push(`missing or empty public/${file}`);
+}
 const listed = [...readFileSync(join(dir, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const expected = indexable.map((path) => ORIGIN + path);
 for (const url of expected) if (!listed.includes(url)) problems.push(`sitemap.xml is missing ${url}`);
