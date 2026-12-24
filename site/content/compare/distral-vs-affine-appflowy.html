@@ -3,7 +3,7 @@
 
 <h2>The short answer</h2>
 <ul>
-<li><strong>Pick Distral Docs</strong> if you want Apache-2.0 self-hosting with no seat caps, plain Markdown files in Git that every tool can read, and 25 read/write MCP tools with revision checks, locked sections, and conflict reconciliation.</li>
+<li><strong>Pick Distral Docs</strong> if you want Apache-2.0 self-hosting with no seat caps, plain Markdown files in Git that every tool can read, and 33 read/write MCP tools (with <code>?tools=</code> profiles and batch <code>read_page</code>), revision checks, locked sections, and conflict reconciliation.</li>
 <li><strong>Pick AFFiNE</strong> if you want an infinite canvas, whiteboards, and CRDT docs in one workspace (MIT frontend with source-available backend free up to 10 self-hosted seats).</li>
 <li><strong>Pick AppFlowy</strong> if you want a cross-platform Flutter Notion alternative with databases and boards (commercial self-hosted backend includes a 1-seat free tier).</li>
 </ul>
@@ -15,7 +15,7 @@
 <tr><th scope="row">Made for</th><td>Shared memory for AI assistants and coding agents</td><td>Local-first docs, whiteboards, and canvas</td><td>Open-core Notion-style workspace</td></tr>
 <tr><th scope="row">License</th><td><span class="yes">Apache-2.0 (no self-host seat cap)</span></td><td><span class="part">MIT frontend + source-available AFFiNE EE backend (10 seats free)</span></td><td><span class="part">Open-core client + commercial self-hosted backend (1 seat free)</span></td></tr>
 <tr><th scope="row">Storage format</th><td><span class="yes">Plain Markdown files in a Git repo you own</span></td><td><span class="part">CRDT binary documents (exportable)</span></td><td><span class="part">PostgreSQL / CRDT workspace storage</span></td></tr>
-<tr><th scope="row">MCP access</th><td><span class="yes">Built-in Streamable HTTP /mcp, 25 read/write tools, OAuth 2.1</span></td><td><span class="part">Built-in Streamable HTTP MCP focused on search and read</span></td><td><span class="part"><code>appflowy_mcp</code> on commercial self-host, plus community adapters</span></td></tr>
+<tr><th scope="row">MCP access</th><td><span class="yes">Built-in Streamable HTTP /mcp, 33 read/write tools, <code>?tools=</code> profiles, OAuth 2.1</span></td><td><span class="part">Built-in Streamable HTTP MCP focused on search and read</span></td><td><span class="part"><code>appflowy_mcp</code> on commercial self-host, plus community adapters</span></td></tr>
 <tr><th scope="row">Agent safety</th><td><span class="yes">Revision checks, <code>distral:lock</code>, and review proposals</span></td><td><span class="part">Scoped read tokens and document permissions</span></td><td><span class="part">Account/token permissions</span></td></tr>
 <tr><th scope="row">When agents disagree</th><td><span class="yes">Bi-temporal claims, 5D evidence, and conflict inbox</span></td><td><span class="no">No claim reconciliation engine</span></td><td><span class="no">No claim reconciliation engine</span></td></tr>
 <tr><th scope="row">Self-hosting</th><td><span class="yes">Free, one container (no Postgres or Redis)</span></td><td><span class="part">Docker Compose stack with backend config</span></td><td><span class="part">Multi-service Docker Compose stack</span></td></tr>
@@ -23,7 +23,7 @@
 
 <h2>Plain Git Markdown vs. CRDT block canvases</h2>
 <p>CRDT canvases shine when people sketch diagrams and rearrange blocks together on one screen. They are much harder for coding agents, Git diffs, and CI pipelines to inspect cleanly without fragile export layers.</p>
-<p>Distral Docs keeps every page as a plain Markdown file with typed YAML frontmatter in a Git repository you own. You can clone it, grep it, review exact commit diffs, and let Claude, ChatGPT, Cursor, or Claude Code update it safely without losing human-locked sections.</p>
+<p>Distral Docs keeps every page as a plain Markdown file with typed YAML frontmatter in a Git repository you own — while still offering live Yjs co-editing and universal importers for existing wikis and docs. You can clone it, grep it, review exact commit diffs, and let Claude, ChatGPT, Cursor, or Claude Code update it safely without losing human-locked sections.</p>
 
 <h2>When AFFiNE or AppFlowy is the better choice</h2>
 <ul>

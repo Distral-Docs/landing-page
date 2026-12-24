@@ -127,7 +127,7 @@
 
 <h2>The short answer</h2>
 <ul>
-<li><strong>Pick Distral Docs</strong> if you want permissive Apache-2.0 licensing, one Docker container with Git + Markdown + SQLite (no Postgres or Redis), and full 25-tool MCP access with revision checks, locked sections, and conflict reconciliation included free.</li>
+<li><strong>Pick Distral Docs</strong> if you want permissive Apache-2.0 licensing, one Docker container with Git + Markdown + SQLite (no Postgres or Redis), and full 33-tool MCP access (with scoped <code>?tools=</code> profiles and batch <code>read_page</code>), revision checks, locked sections, and conflict reconciliation included free.</li>
 <li><strong>Pick Outline</strong> if you want a polished team wiki with SSO and S3 storage and are comfortable with BSL 1.1 source-available terms and operating Postgres, Redis, and S3.</li>
 <li><strong>Pick Docmost</strong> if you want a real-time multiplayer team wiki under AGPL-3.0 and are willing to run Postgres and Redis (and pay for Business/Enterprise if you need its native MCP server).</li>
 </ul>
@@ -139,7 +139,7 @@
 <tr><th scope="row">Made for</th><td>Shared memory for AI assistants and coding agents</td><td>Team wiki and knowledge base</td><td>Collaborative team wiki</td></tr>
 <tr><th scope="row">License</th><td><span class="yes">Apache-2.0 (OSI open source)</span></td><td><span class="part">BSL 1.1 source-available (converts to Apache-2.0 after 4 years)</span></td><td><span class="part">AGPL-3.0 core + commercial Business/Enterprise editions</span></td></tr>
 <tr><th scope="row">Infrastructure</th><td><span class="yes">Single container (Git + Markdown + SQLite)</span></td><td><span class="no">PostgreSQL, Redis, S3 storage, and OIDC/SSO required</span></td><td><span class="no">PostgreSQL and Redis required</span></td></tr>
-<tr><th scope="row">MCP access</th><td><span class="yes">Included free: Streamable HTTP /mcp, 25 tools, OAuth 2.1</span></td><td><span class="yes">Native MCP server for search, read, create, and edit</span></td><td><span class="part">Native MCP server requires Business or Enterprise license</span></td></tr>
+<tr><th scope="row">MCP access</th><td><span class="yes">Included free: Streamable HTTP /mcp, 33 tools, <code>?tools=</code> profiles, OAuth 2.1</span></td><td><span class="yes">Native MCP server for search, read, create, and edit</span></td><td><span class="part">Native MCP server requires Business or Enterprise license</span></td></tr>
 <tr><th scope="row">How agent edits land</th><td><span class="yes">Revision-checked writes, 3-way merge, or reviewable proposals</span></td><td><span class="part">Edits apply directly via workspace permissions</span></td><td><span class="part">Edits apply directly with user account permissions</span></td></tr>
 <tr><th scope="row">Protected text &amp; conflicts</th><td><span class="yes"><code>distral:lock</code> blocks + Knowledge Reconciliation</span></td><td><span class="no">No locked sections or claim conflict engine</span></td><td><span class="no">No locked sections or claim conflict engine</span></td></tr>
 <tr><th scope="row">Data format</th><td><span class="yes">Plain Markdown files in a Git repo you own</span></td><td><span class="part">PostgreSQL database with Markdown/HTML export</span></td><td><span class="part">PostgreSQL database with export</span></td></tr>
@@ -148,7 +148,7 @@
 
 <h2>Why infrastructure and licensing matter</h2>
 <p>Running a team wiki shouldn't require babysitting a database cluster, a cache server, and an object store just so your coding agents can read architecture decisions. Distral Docs packs its canonical Git repository, SQLite FTS5 search index, OAuth 2.1 server, and web reader into one container with no external dependencies.</p>
-<p>Licensing differs sharply too. Outline's BSL 1.1 restricts commercial hosting for four years before converting to Apache-2.0, and Docmost gates its official MCP server behind a paid Business or Enterprise license. Distral Docs ships its complete 25-tool MCP server, OAuth 2.1, OIDC sign-in, and reconciliation engine under Apache-2.0.</p>
+<p>Licensing differs sharply too. Outline's BSL 1.1 restricts commercial hosting for four years before converting to Apache-2.0, and Docmost gates its official MCP server behind a paid Business or Enterprise license. Distral Docs ships its complete 33-tool MCP server (with scoped <code>?tools=</code> profiles and batch <code>read_page</code>), OAuth 2.1, OIDC sign-in, live Yjs co-editing, comments/@mentions, Slack/webhooks, extensions, and reconciliation engine under Apache-2.0.</p>
 
 <h2>When Outline or Docmost is the better choice</h2>
 <ul>
