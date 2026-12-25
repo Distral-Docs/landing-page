@@ -22,12 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -47,8 +49,11 @@ jobs:
           npm run build
           npm run check
 
-      - name: Commit and push if changed
+      - name: Open PR (and merge if allowed)
         id: commit
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_SYNC_TOKEN: ${{ secrets.SYNC_TOKEN != '' }}
         run: |
           set -euo pipefail
           if git diff --quiet; then
@@ -57,12 +62,41 @@ jobs:
             exit 0
           fi
           version="$(node -e "const s=require('fs').readFileSync('site/schema.mjs','utf8'); console.log(s.match(/softwareVersion: '([^']+)'/)[1]);")"
+          branch="chore/sync-release-version"
+          title="chore: sync version to v${version}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
           git add site/schema.mjs public/llms.txt public/llms-full.txt public/
-          git commit -m "chore: sync version to v${version}"
-          git push origin main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git commit -m "$title"
+          git push --force origin "$branch"
+          pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$pr" ]; then
+            pr="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title "$title" \
+              --body "Syncs \`softwareVersion\` and \`llms*.txt\` to \`v${version}\`. \`npm run build && npm run check\` already passed in the sync workflow." \
+              | grep -oE '[0-9]+$')"
+          else
+            gh pr edit "$pr" --repo "$GITHUB_REPOSITORY" --title "$title" >/dev/null
+          fi
+          if gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch 2>/dev/null; then
+            state="$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json state --jq .state)"
+            if [ "$state" = "MERGED" ]; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              if [ "$HAS_SYNC_TOKEN" != "true" ]; then
+                echo "::notice::PR #${pr} is ready for 1-click admin merge (GITHUB_TOKEN PRs do not trigger Check/seo; configure SYNC_TOKEN secret for zero-click auto-merge)."
+              else
+                echo "Enabled auto-merge on PR #${pr}; deploy will run after merge to main."
+              fi
+            fi
+          elif gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --squash --delete-branch 2>/dev/null; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::PR #${pr} passed local build/check and is ready for 1-click admin merge (configure SYNC_TOKEN secret for zero-click auto-merge)."
+          fi
 
   deploy:
     needs: sync
