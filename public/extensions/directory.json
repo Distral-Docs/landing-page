@@ -1,0 +1,48 @@
+{
+  "api_version": "distral.extension-directory/v1",
+  "name": "Distral Docs Starter Extensions",
+  "extensions": [
+    {
+      "id": "example.starter",
+      "name": "Starter (local SDK example)",
+      "description": "Counts words in a page and logs new pages. Local SDK example — run it yourself on localhost:4000 before enabling.",
+      "publisher": {
+        "name": "Distral Docs",
+        "url": "https://github.com/Distral-Docs/distral-app"
+      },
+      "version": "0.1.0",
+      "manifest_url": "http://localhost:4000/distral-extension.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/tree/main/sdk/extension-sdk/examples/starter",
+      "permissions": ["pages:read", "events:metadata"],
+      "kinds": ["mcp_tools", "event_handlers"]
+    },
+    {
+      "id": "example.opml-import",
+      "name": "OPML import (local SDK example)",
+      "description": "Imports OPML outlines from OmniOutliner, Workflowy, Dynalist, or Logseq. Local SDK example — run it yourself on localhost:4001 before enabling.",
+      "publisher": {
+        "name": "Distral Docs",
+        "url": "https://github.com/Distral-Docs/distral-app"
+      },
+      "version": "0.1.0",
+      "manifest_url": "http://localhost:4001/distral-extension.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/tree/main/sdk/extension-sdk/examples/opml-import",
+      "permissions": ["import:files"],
+      "kinds": ["importers"]
+    },
+    {
+      "id": "example.bar-chart",
+      "name": "Bar chart (local SDK example)",
+      "description": "Renders bar charts from plain text lines in a sandboxed editor block. Local SDK example — run it yourself on localhost:4002 before enabling.",
+      "publisher": {
+        "name": "Distral Docs",
+        "url": "https://github.com/Distral-Docs/distral-app"
+      },
+      "version": "0.1.0",
+      "manifest_url": "http://localhost:4002/distral-extension.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/tree/main/sdk/extension-sdk/examples/bar-chart",
+      "permissions": [],
+      "kinds": ["blocks"]
+    }
+  ]
+}

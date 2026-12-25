@@ -58,7 +58,7 @@
    },
    "image": "https://distral.app/og.png",
    "description": "Connect Claude Code to a self-hosted Distral Docs server with the plugin or one MCP command, so it reads team decisions first and records new ones.",
-   "dateModified": "2026-12-23",
+   "dateModified": "2026-12-25",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://distral.app/#website"
@@ -136,7 +136,10 @@
 </ul>
 
 <h2>Option 1: install the plugin</h2>
-<p>Use this when your server has a public https address. Inside Claude Code, run:</p>
+<p>Use this when your server has a public https address. From your terminal:</p>
+<div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy-btn" data-copy="claude plugin marketplace add Distral-Docs/distral-plugin && claude plugin install distral-docs@distral">Copy</button></div><pre><code>claude plugin marketplace add Distral-Docs/distral-plugin
+claude plugin install distral-docs@distral</code></pre></div>
+<p>Or inside Claude Code, run:</p>
 <div class="code"><div class="ch"><span>Claude Code</span><button type="button" class="copy-btn" data-copy="/plugin install distral-docs --marketplace Distral-Docs/distral-plugin">Copy</button></div><pre><code>/plugin install distral-docs --marketplace Distral-Docs/distral-plugin</code></pre></div>
 <p>The first time it connects, your browser opens a Distral page. Type your server's address there and sign in on your own server. The connection goes through Distral Connect at <code>mcp.distral.app</code>, which passes requests along and doesn't store what they say. Your admin can turn it off.</p>
 <p>The plugin adds two skills:</p>
@@ -148,7 +151,7 @@
 <h2>Option 2: connect straight to your server</h2>
 <p>Use this for a server on your own computer or private network, or to skip Distral Connect. This one is for a server on the same computer:</p>
 <div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy-btn" data-copy="claude mcp add --transport http distral http://127.0.0.1:3333/mcp">Copy</button></div><pre><code>claude mcp add --transport http distral http://127.0.0.1:3333/mcp</code></pre></div>
-<p>For a server somewhere else, swap in its address, such as <code>https://docs.example.com/mcp</code>. Run <code>/mcp</code> in Claude Code to sign in.</p>
+<p>For a server somewhere else, swap in its address, such as <code>https://docs.example.com/mcp</code>. Append <code>?tools=coding</code> (or <code>?tools=reader</code> / <code>?tools=voice</code>) on direct URLs to trim tool-schema context. Run <code>/mcp</code> in Claude Code to sign in.</p>
 
 <h3>For scripts and CI</h3>
 <p>Create a token in the Distral web app under <strong>MCP &amp; API Keys</strong>, then pass it as a header:</p>
