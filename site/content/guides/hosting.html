@@ -1,0 +1,25 @@
+<h1>Where to run Distral Docs</h1>
+<p class="lede">Self-host Community for free if you want to manage your own data and server. If you'd like us to run your workspace, choose between two Managed Cloud options in our invite-only beta.</p>
+
+<h2>Just exploring? Try the demo</h2>
+<p><a href="https://demo.distral.app">demo.distral.app</a> is always free. Browse sample pages without signing in, or connect an assistant to <code>https://demo.distral.app/mcp</code>. Both are read-only. The demo isn't a personal workspace.</p>
+<p>The demo bundles a sample Git repository and a prebuilt, read-only SQLite database. It needs no external database and scales to zero when idle (<code>min-instances=0</code>), so the first visit may take a moment.</p>
+
+<h2>Community: run it yourself</h2>
+<p><a href="/guides/self-hosted-ai-memory-git">Install Community</a> in one Docker container. The full server is free under Apache-2.0, including all 33 MCP tools, sign-in and team roles. You provide the infrastructure, choose when it runs and manage backups and upgrades.</p>
+
+<h2>Managed Cloud: Standard or Dedicated / Warm?</h2>
+<p>With either option, sign in at <a href="https://cloud.distral.app">cloud.distral.app</a>. Creating a workspace automatically queues a setup job. A worker provisions your private container and storage. You get nightly backups and your own MCP address: <code>https://cloud.distral.app/w/&lt;workspace&gt;/mcp</code>.</p>
+
+<h3>Standard: pause between sessions</h3>
+<p>Choose Standard if a brief wait after a quiet period is fine. A successful login starts warming up your workspace, so it can be ready by the time you open a page.</p>
+<p>After 30 minutes without HTTP, MCP or server-sent event (SSE) activity, the workspace container scales to zero. The timeout is configurable. Your Git history, SQLite databases and Yjs collaboration state stay on disk. The next request wakes the container, so an agent connecting before you sign in may wait briefly.</p>
+
+<h3>Dedicated / Warm: skip the idle wake-up</h3>
+<p>If a scheduled agent needs to get straight to work after a quiet night, this optional tier keeps one container running for your workspace (equivalent to <code>min-instances=1</code>). There are no cold starts from inactivity. “Dedicated” refers to the container and does not guarantee a separate virtual machine.</p>
+<p>For both options, our target is a response in under a second once the container is warm. That's a performance target, not a guarantee.</p>
+
+<h2>What costs remain when Standard sleeps?</h2>
+<p>Only the workspace container stops. As an example, each extra GiB of persistent disk might cost the operator about $0.04 per month. Shared VM, NAT and database costs still apply. This is an infrastructure example, not a customer price.</p>
+
+<div class="cta"><a class="btn pri" href="/guides/self-hosted-ai-memory-git">Self-host free</a><a class="btn sec" href="mailto:support@distral.app?subject=Distral%20Cloud%20invite">Ask for a Cloud invite</a></div>

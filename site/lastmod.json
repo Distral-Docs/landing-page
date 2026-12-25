@@ -1,7 +1,7 @@
 {
   "/support/": {
-    "hash": "65a6c8eeb71c",
-    "date": "2026-12-17"
+    "hash": "d07f8e639ca1",
+    "date": "2026-12-25"
   },
   "/privacy/": {
     "hash": "80e68b2c1a76",
@@ -12,20 +12,20 @@
     "date": "2026-12-17"
   },
   "/": {
-    "hash": "418cae756b79",
+    "hash": "4bc073e00b94",
     "date": "2026-12-25"
   },
   "/compare/distral-vs-notion": {
-    "hash": "88ba71628fe5",
-    "date": "2026-12-24"
+    "hash": "5fa6713aa237",
+    "date": "2026-12-25"
   },
   "/compare/distral-vs-confluence": {
-    "hash": "bce9598d4feb",
-    "date": "2026-12-24"
+    "hash": "cba7dea0c233",
+    "date": "2026-12-25"
   },
   "/compare/distral-vs-mintlify": {
-    "hash": "ba5af782d145",
-    "date": "2026-12-24"
+    "hash": "7ac7b661dabd",
+    "date": "2026-12-25"
   },
   "/guides/claude-code-shared-memory": {
     "hash": "e13d2812f11e",
@@ -36,7 +36,7 @@
     "date": "2026-12-25"
   },
   "/guides/self-hosted-ai-memory-git": {
-    "hash": "76ca35971e64",
+    "hash": "3c56ac920504",
     "date": "2026-12-25"
   },
   "/compare/distral-vs-outline-docmost": {
@@ -48,7 +48,11 @@
     "date": "2026-12-24"
   },
   "/compare/distral-vs-docusaurus-macro-docs": {
-    "hash": "c870b6813287",
-    "date": "2026-12-24"
+    "hash": "e8319e353113",
+    "date": "2026-12-25"
+  },
+  "/guides/hosting": {
+    "hash": "dfe16beee723",
+    "date": "2026-12-25"
   }
 }
