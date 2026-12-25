@@ -37,6 +37,17 @@ Run the build after changing any page, then commit what it wrote. There is nothi
 - To add a page, write its text in `site/content/` and add it to `site/pages.mjs`. A comparison needs the date you checked the other product's own docs, links to them, and the trademark note.
 - Link to the address a page is served at: `/support/` for `support/index.html`, `/compare/distral-vs-notion` for `compare/distral-vs-notion.html`. The other form redirects.
 
+## Hosting and pricing
+
+The [plans](https://distral.app/#plans) and [hosting guide](https://distral.app/guides/hosting) describe the product, not this static site's deployment. Keep `public/index.html`, `site/content/guides/hosting.html`, `public/llms.txt` and `public/llms-full.txt` in sync. The build regenerates the guide and FAQ schema, but not the two text files.
+
+- **[Live demo](https://demo.distral.app):** Always free, no sign-in, read-only in the browser and over MCP. The image bundles a sample Git repo and prebuilt read-only SQLite database. No external database; scales to zero (`min-instances=0`).
+- **[Community](https://distral.app/guides/self-hosted-ai-memory-git):** Free, Apache-2.0 self-hosting. You provide the infrastructure and manage the server, upgrades and backups.
+- **[Managed Cloud](https://cloud.distral.app) Standard (invite-only beta):** Workspace creation queues a job for a worker to provision the workspace automatically. Successful login pre-warms it. After 30 minutes without HTTP, MCP or SSE activity (configurable), the tenant container scales to zero. Git, SQLite and Yjs data remain on disk. The next request can take a moment while it wakes.
+- **Managed Cloud Dedicated / Warm (optional, invite-only beta):** Keeps one workspace container running (equivalent to `min-instances=1`), avoiding idle cold starts. This does not guarantee a separate VM.
+
+Both Cloud options target subsecond responses when warm, not a latency guarantee. Scaling a container to zero does not remove shared VM, NAT or database costs. Roughly $0.04/GiB-month is an example marginal disk cost, not a customer price.
+
 ## /install
 
 `curl -fsSL https://distral.app/install | bash` installs a self-hosted server. `src/worker.js` answers `/install` and `/install.sh` by fetching `install.sh` from `main` of the product repo (cached for 5 minutes) and serving it as plain text. Only those two paths run the script (`run_worker_first` in `wrangler.jsonc`); every other path is served straight from `public/`.

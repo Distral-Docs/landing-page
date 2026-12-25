@@ -120,7 +120,15 @@
      "name": "Is the free version really complete?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SCIM, enforced SSO and audit log export."
+      "text": "Yes. Self-hosted Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. You supply the infrastructure. Enterprise features such as SCIM, enforced SSO and audit log export are in development."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I save changes in the demo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. demo.distral.app is always free and read-only, including over MCP. It bundles a sample Git repo and a prebuilt read-only SQLite database, with no external database. It scales to zero when idle (min-instances=0). To edit your own pages, self-host Community or request a Managed Cloud invite."
      }
     },
     {
@@ -168,7 +176,15 @@
      "name": "Is there a hosted version?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Distral Cloud runs your workspace for you at cloud.distral.app, and each workspace gets its own MCP address. It is in invite-only beta. Ask at support@distral.app."
+      "text": "Yes. Managed Cloud is in invite-only beta at cloud.distral.app. When you create a workspace, a background worker picks up the setup job from a queue and provisions your workspace automatically. Each workspace has its own MCP address. Ask for an invite."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens when my Cloud workspace is idle?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Standard scales your container to zero after 30 minutes without HTTP, MCP or server-sent event (SSE) activity. That timeout is configurable. Git, SQLite and Yjs collaboration data stay on disk. A successful login pre-warms the container, but a request that wakes it may take a moment. Dedicated / Warm keeps one container running (equivalent to min-instances=1) to avoid idle cold starts. Once warm, we target responses under one second, not a guaranteed response time."
      }
     },
     {
@@ -558,7 +574,8 @@ nav .theme-btn,nav .btn{flex:none}
 .plan ul{list-style:none;padding:22px 0 0;margin:22px 0 28px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:14.5px}
 .plan li{display:flex;gap:10px}
 .plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 8.3l2.1 2.1 4.7-4.8' fill='none' stroke='%237B5BE6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.plan h3 .st{margin-left:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:0;color:var(--mute);background:var(--bg);border:1px solid var(--line);vertical-align:3px;white-space:nowrap}
+.plan-guide{text-align:center;margin-top:24px;font-size:15px}
+#plans p a{color:var(--accent);text-underline-offset:3px}
 @media(min-width:901px){.plan .who{min-height:3.2em}}
 .plan .btn{margin-top:auto}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
@@ -632,7 +649,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
     <p class="lede">An open-source wiki that any MCP client can read and write, kept as Markdown in a Git repo you host.</p>
     <div class="cta">
       <a class="btn pri" href="#self-host">Self-host free <span class="arr">→</span></a>
-      <a class="btn sec" href="https://demo.distral.app">Try live demo</a>
+      <a class="btn sec" href="https://demo.distral.app">Try read-only demo</a>
       <a class="btn sec" href="https://github.com/Distral-Docs/distral-app"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Star on GitHub</a>
     </div>
     <p class="note2">Apache-2.0 · Self-hosted in one container · Git + Markdown · Any MCP client</p>
@@ -865,7 +882,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
         <tr><td>When agents disagree</td><td class="us"><span class="yes">Flags it and weighs the evidence</span></td><td><span class="no">No conflict check</span></td><td><span class="no">No conflict check</span></td><td><span class="no">No conflict check</span></td></tr>
         <tr><td>Plain files in a Git repo you own</td><td class="us"><span class="yes">Markdown in Git</span></td><td><span class="yes">MDX in your Git repo</span></td><td><span class="part">Markdown and CSV export</span></td><td><span class="part">PDF, HTML, CSV or XML export</span></td></tr>
         <tr><td>Run it on your own servers</td><td class="us"><span class="yes">Free, one container</span></td><td><span class="part">Enterprise plan only</span></td><td><span class="no">Cloud only</span></td><td><span class="part">Data Center, ends March 2029</span></td></tr>
-        <tr><td>Price</td><td class="us"><span>Free and open source<br><span class="cmp-tag">Apache-2.0</span></span></td><td><span>Free tier, Pro $450 a month billed yearly</span></td><td><span>Free tier, paid plans per seat</span></td><td><span>Free up to 10 users, then per user</span></td></tr>
+        <tr><td>Price</td><td class="us"><span>Free to self-host<br><span class="cmp-tag">Apache-2.0</span></span></td><td><span>Free tier, Pro $450 a month billed yearly</span></td><td><span>Free tier, paid plans per seat</span></td><td><span>Free up to 10 users, then per user</span></td></tr>
       </tbody>
       <tfoot>
         <tr><td></td><td class="us"><div class="cmp-cta"><a class="btn pri" href="#self-host">Self-host free</a><a class="btn sec" href="https://demo.distral.app">Live demo</a></div></td><td></td><td></td><td></td></tr>
@@ -939,35 +956,54 @@ https://mcp.distral.app/mcp</pre>
   <div class="wrap">
     <div class="head c">
       <div class="kick">Pricing</div>
-      <h2>Free to self-host. Cloud is in beta.</h2>
-      <p class="lede">The Community edition is open source and free. Sign-in, roles and all 33 MCP tools are included.</p>
+      <h2>Self-host for free or choose Managed Cloud.</h2>
+      <p class="lede">Want to look around first? The <a href="https://demo.distral.app">read-only demo</a> is always free. Explore sample pages without signing in.</p>
     </div>
     <div class="plans">
       <div class="plan hl">
         <div class="tag">Self-managed</div>
         <h3>Community</h3>
         <div class="price">$0 <small>forever</small></div>
-        <p class="who">For developers, self-hosters and small teams.</p>
-        <ul><li>All 33 MCP tools, with OAuth 2.1 and scoped tokens</li><li>OIDC sign-in, with owner, editor and viewer roles</li><li>Simple mode for teammates, Developer mode for engineers</li><li>Pages in Git + Markdown, with full-text and vector search</li><li>Voice capture &amp; hash-chained audit receipts built in</li><li>Optional draft help from your own model, including local ones</li><li>Plugins &amp; connectors for 18 AI clients and coding agents</li></ul>
-        <a class="btn pri" href="https://github.com/Distral-Docs/distral-app">Get it on GitHub</a>
+        <p class="who">Run Distral on your own infrastructure.</p>
+        <ul>
+          <li>Open source under Apache-2.0, with no seat limit</li>
+          <li>One Docker container with Git and SQLite on your disk</li>
+          <li>All 33 MCP tools, OAuth 2.1 and scoped tokens</li>
+          <li>OIDC sign-in, team roles and review tools</li>
+          <li>You manage upgrades and backups</li>
+        </ul>
+        <a class="btn pri" href="#self-host">Self-host free <span class="arr">→</span></a>
       </div>
       <div class="card plan">
-        <div class="tag">Managed by us</div>
-        <h3>Cloud <span class="st">Invite-only</span></h3>
-        <div class="price">Beta</div>
-        <p class="who">For teams that don't want to run a server.</p>
-        <ul><li>Hosted workspace with nightly backups and upgrades</li><li>One sign-in at cloud.distral.app</li><li>Your workspace's own MCP address for any client</li><li>Team review queue</li></ul>
+        <div class="tag">Managed Cloud · Beta</div>
+        <h3>Standard</h3>
+        <div class="price">By invite</div>
+        <p class="who">For teams that use Distral throughout the workday.</p>
+        <ul>
+          <li>Automatic setup when you create a workspace</li>
+          <li>Private container, your own MCP address and nightly backups</li>
+          <li>Starts warming up as soon as you sign in</li>
+          <li>Stops after 30 minutes of inactivity by default, keeping your data on disk</li>
+          <li>The first request after a pause may take a moment</li>
+        </ul>
         <a class="btn sec" href="mailto:support@distral.app?subject=Distral%20Cloud%20invite">Ask for an invite</a>
       </div>
       <div class="card plan">
-        <div class="tag">Your infrastructure</div>
-        <h3>Enterprise <span class="st">In development</span></h3>
-        <div class="price">Custom</div>
-        <p class="who">For regulated and larger engineering orgs.</p>
-        <ul><li>SCIM provisioning and enforced SSO</li><li>Audit log export</li><li>Advanced permissions and external sync</li><li>Priority support</li></ul>
-        <a class="btn sec" href="mailto:support@distral.app?subject=Distral%20Enterprise">Talk to us</a>
+        <div class="tag">Managed Cloud · Beta</div>
+        <h3>Dedicated / Warm</h3>
+        <div class="price">By invite</div>
+        <p class="who">For teams whose agents need to start work without waiting for a wake-up.</p>
+        <ul>
+          <li>Optional alternative to Standard</li>
+          <li>The same managed setup, MCP access and nightly backups</li>
+          <li>One container stays running for your workspace, even overnight</li>
+          <li>No cold starts after idle periods</li>
+          <li>Dedicated container, not a guarantee of a separate VM</li>
+        </ul>
+        <a class="btn sec" href="mailto:support@distral.app?subject=Distral%20Cloud%20Warm%20invite">Ask about Warm</a>
       </div>
     </div>
+    <p class="plan-guide"><a href="/guides/hosting">Compare hosting, storage and wake-up times →</a></p>
   </div>
 </section>
 
@@ -979,13 +1015,15 @@ https://mcp.distral.app/mcp</pre>
     </div>
     <div>
       <details open><summary><h3>What is Distral Docs?</h3></summary><p>Distral Docs is an open-source, self-hosted wiki that AI assistants and coding agents share over MCP. Claude, ChatGPT, Cursor, Claude Code and other MCP clients read and write the same Markdown pages, stored in a Git repository you own. It is licensed under Apache-2.0.</p></details>
-      <details><summary><h3>Is the free version really complete?</h3></summary><p>Yes. Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. Paid features are limited to enterprise needs like SCIM, enforced SSO and audit log export.</p></details>
+      <details><summary><h3>Is the free version really complete?</h3></summary><p>Yes. Self-hosted Community is Apache-2.0 and includes the full MCP server, OAuth, OIDC sign-in, roles, search and the web app. You supply the infrastructure. Enterprise features such as SCIM, enforced SSO and audit log export are in development.</p></details>
+      <details><summary><h3>Can I save changes in the demo?</h3></summary><p>No. <a href="https://demo.distral.app">demo.distral.app</a> is always free and read-only, including over MCP. It bundles a sample Git repo and a prebuilt read-only SQLite database, with no external database. It scales to zero when idle (<code>min-instances=0</code>). To edit your own pages, self-host Community or request a Managed Cloud invite.</p></details>
       <details><summary><h3>Which assistants can connect?</h3></summary><p>Any client that speaks remote MCP over HTTP, including Claude, ChatGPT, Gemini, Gemini CLI, Microsoft Copilot, Perplexity, Grok, DeepSeek, Meta AI, Claude Code, OpenAI Codex, Antigravity, Cursor, OpenCode, JetBrains, Windsurf, Warp and VS Code. Official plugin and connector packages live in <a href="https://github.com/Distral-Docs/distral-plugin">Distral-Docs/distral-plugin</a> on GitHub. Claude and ChatGPT can reach your own server through https://mcp.distral.app/mcp if your admin allows Distral Connect. Which clients have been tested live is listed per client <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">in the repo</a>.</p></details>
       <details><summary><h3>Does Distral run its own AI model?</h3></summary><p>No. The assistant you already use does the thinking. Distral stores the result, keeps its history and handles conflicts with fixed rules. An optional assist provider can draft proposals with your own model, and it's off by default.</p></details>
       <details><summary><h3>Does Distral work with voice assistants?</h3></summary><p>Yes, via Distral's built-in mobile Web/PWA Voice Capture button on any phone, or through custom remote MCP connectors in Claude and ChatGPT (live mobile voice tests are tracked per client). Consumer Gemini Live does not currently allow user-added remote MCP servers, so use Gemini Enterprise, Gemini CLI, or Distral's own mic button there.</p></details>
       <details><summary><h3>What happens when two agents disagree?</h3></summary><p>Distral keeps both answers and marks the fact as disputed. Direct evidence, such as a deploy report, or a person's confirmation can settle it. Repeating a claim or writing it later can't. Distral relies on the type of evidence each agent reports, so lock the facts that matter: only a person can replace a locked fact.</p></details>
       <details><summary><h3>Where does my data live?</h3></summary><p>In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo. On Distral Cloud, each workspace runs in its own private container with nightly backups.</p></details>
-      <details><summary><h3>Is there a hosted version?</h3></summary><p>Yes. Distral Cloud runs your workspace for you at cloud.distral.app, and each workspace gets its own MCP address. It is in invite-only beta. Ask at support@distral.app.</p></details>
+      <details><summary><h3>Is there a hosted version?</h3></summary><p>Yes. Managed Cloud is in invite-only beta at <a href="https://cloud.distral.app">cloud.distral.app</a>. When you create a workspace, a background worker picks up the setup job from a queue and provisions your workspace automatically. Each workspace has its own MCP address. <a href="mailto:support@distral.app?subject=Distral%20Cloud%20invite">Ask for an invite</a>.</p></details>
+      <details><summary><h3>What happens when my Cloud workspace is idle?</h3></summary><p>Standard scales your container to zero after 30 minutes without HTTP, MCP or server-sent event (SSE) activity. That timeout is configurable. Git, SQLite and Yjs collaboration data stay on disk. A successful login pre-warms the container, but a request that wakes it may take a moment. Dedicated / Warm keeps one container running (equivalent to <code>min-instances=1</code>) to avoid idle cold starts. Once warm, we target responses under one second, not a guaranteed response time.</p></details>
       <details><summary><h3>Will agents overwrite what my team wrote?</h3></summary><p>No. Writes must name the revision they expect, locked sections stay word for word, and conflicting edits surface for review instead of replacing anyone's work.</p></details>
     </div>
   </div>

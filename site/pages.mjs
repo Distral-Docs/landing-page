@@ -90,6 +90,15 @@ export const pages = [
     description: 'Set up Distral Docs in Cursor with .cursor/mcp.json, sign in with OAuth or a token, and add a rule so the agent checks team decisions before it codes.',
   },
   {
+    path: '/guides/hosting',
+    file: 'guides/hosting.html',
+    source: 'guides/hosting.html',
+    kind: 'guide',
+    crumb: 'Hosting options',
+    title: 'Distral Docs hosting: Community, Standard and Dedicated / Warm',
+    description: 'Compare the free read-only demo, self-hosted Community and invite-only Managed Cloud. See when workspaces sleep, what stays on disk and how they wake.',
+  },
+  {
     path: '/guides/self-hosted-ai-memory-git',
     file: 'guides/self-hosted-ai-memory-git.html',
     source: 'guides/self-hosted-ai-memory-git.html',
