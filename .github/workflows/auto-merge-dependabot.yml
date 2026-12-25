@@ -1,44 +1,48 @@
 name: Auto-merge Dependabot PRs
 
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize]
+  workflow_run:
+    workflows: ["Check"]
+    types: [completed]
 
 permissions:
   contents: read
 
 jobs:
   auto-merge:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
     steps:
-      - name: Check update type and enable auto-merge
+      - name: Check update type and squash-merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           set -euo pipefail
-          case "$HEAD_REF" in
-            dependabot/github_actions/*)
-              gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash
-              exit 0
-              ;;
-            dependabot/*)
-              ;;
-            *)
-              exit 0
-              ;;
-          esac
-          title="$(gh pr view "$PR_NUMBER" --repo "$REPO" --json title --jq .title)"
-          if [[ "$title" =~ from[[:space:]]([0-9]+)\.[0-9]+\.[0-9]+[[:space:]]to[[:space:]]([0-9]+)\.[0-9]+\.[0-9]+ ]]; then
+          [[ "$HEAD_BRANCH" == dependabot/* ]] || exit 0
+          pr_json="$(gh pr list --repo "$REPO" --head "$HEAD_BRANCH" --state open --json number,title,author --jq '.[0] // empty')"
+          [ -n "$pr_json" ] || { echo "No open PR for ${HEAD_BRANCH}."; exit 0; }
+          author="$(echo "$pr_json" | jq -r '.author.login // empty')"
+          if [ "$author" != "app/dependabot" ] && [ "$author" != "dependabot[bot]" ]; then
+            echo "Skipping PR authored by ${author}."
+            exit 0
+          fi
+          pr_num="$(echo "$pr_json" | jq -r '.number')"
+          title="$(echo "$pr_json" | jq -r '.title')"
+
+          if [[ "$HEAD_BRANCH" == dependabot/github_actions/* ]]; then
+            gh pr merge "$pr_num" --repo "$REPO" --squash --delete-branch
+          elif [[ "$title" =~ from[[:space:]]([0-9]+)\.[0-9]+\.[0-9]+[[:space:]]to[[:space:]]([0-9]+)\.[0-9]+\.[0-9]+ ]]; then
             if [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ]; then
-              gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash
+              gh pr merge "$pr_num" --repo "$REPO" --squash --delete-branch
             fi
           elif [[ "$title" =~ group ]]; then
-            gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash
+            gh pr merge "$pr_num" --repo "$REPO" --squash --delete-branch
           fi
