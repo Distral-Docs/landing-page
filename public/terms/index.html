@@ -88,9 +88,12 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" type="image/png" href="/favicon-32.png?v=2">
+<script src="/assets/theme.js?v=1"></script>
 <style>
 :root{color-scheme:light dark;--ink:#16161a;--muted:#5f5f6b;--line:#e3e3e8;--bg:#f7f7f8;--card:#fff;--accent:#5b33d1;--mark:#fff3bf}
-@media (prefers-color-scheme:dark){:root{--ink:#ececf1;--muted:#a0a0ab;--line:#2a2b31;--bg:#0a0b0e;--card:#111217;--accent:#a68dff;--mark:#4a3f00}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#ececf1;--muted:#a0a0ab;--line:#2a2b31;--bg:#0a0b0e;--card:#111217;--accent:#a68dff;--mark:#4a3f00}}
+:root[data-theme=dark]{--ink:#ececf1;--muted:#a0a0ab;--line:#2a2b31;--bg:#0a0b0e;--card:#111217;--accent:#a68dff;--mark:#4a3f00}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
 header,main,footer{max-width:760px;margin:0 auto;padding:0 24px}
 header{display:flex;align-items:center;gap:10px;padding-top:28px;padding-bottom:8px}
