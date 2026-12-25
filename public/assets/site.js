@@ -1,4 +1,13 @@
 {
+  const pause = document.querySelector('[data-marquee-pause]');
+  const marquee = document.querySelector('.marquee');
+  if (pause && marquee) {
+    pause.addEventListener('click', () => {
+      const paused = marquee.classList.toggle('paused');
+      pause.textContent = paused ? 'Play' : 'Pause';
+    });
+  }
+
   const menu = document.querySelector('[data-menu]');
   if (menu) {
     const links = document.getElementById(menu.getAttribute('aria-controls'));
