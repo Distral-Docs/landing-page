@@ -95,9 +95,19 @@ test('all install commands are stable, linked, keyboard accessible and copy inde
 
 test('motion is finite; only visible reconciliation plays, once', async t => {
   const page = await visit(t, '/', { viewport: { width: 1440, height: 900 } });
-  assert.equal(await page.locator('.works [role=group] a').count(), 18);
+  assert.equal(await page.locator('.marquee-group:not([aria-hidden]) a').count(), 18);
   assert.equal(await page.locator('.bento image.sd').count(), 0);
-  assert.ok(await page.evaluate(() => document.getAnimations().every(a => a.effect.getComputedTiming().endTime <= 5000)));
+  assert.ok(await page.evaluate(() => document.getAnimations().every(a => {
+    const end = a.effect.getComputedTiming().endTime;
+    return end <= 5000 || a.animationName === 'marquee';
+  })));
+  const track = page.locator('.marquee-track');
+  assert.equal(await track.evaluate(el => getComputedStyle(el).animationPlayState), 'running');
+  await page.getByRole('button', { name: 'Pause' }).click();
+  assert.equal(await track.evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
+  await page.getByRole('button', { name: 'Play' }).click();
+  await page.locator('h1').click();
+  assert.equal(await track.evaluate(el => getComputedStyle(el).animationPlayState), 'running');
   const scene = page.locator('#reconciliation .scene');
   const running = () => page.locator('.bento').evaluate(el => el.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length);
   await scene.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().top - innerHeight + 30, behavior: 'instant' }));
@@ -119,6 +129,10 @@ test('reduced motion and no JS leave the illustrated outcome visible', async t =
     assert.equal(await scene.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
     assert.ok(await scene.getByText('Production runs on').isVisible());
     assert.equal(await scene.locator('.pop').last().evaluate(el => getComputedStyle(el).opacity), '1');
+    if (options.reducedMotion === 'reduce') {
+      assert.equal(await page.locator('.marquee-track').evaluate(el => getComputedStyle(el).animationName), 'none');
+    }
+    assert.equal(await page.locator('.marquee-group:not([aria-hidden]) a').count(), 18);
   }
 });
 
