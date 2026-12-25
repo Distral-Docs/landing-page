@@ -7,7 +7,7 @@ Short summary: https://distral.app/llms.txt
 Source code: https://github.com/Distral-Docs/distral-app
 Official plugins & connectors: https://github.com/Distral-Docs/distral-plugin
 Live read-only demo: https://demo.distral.app/ (read-only MCP: https://demo.distral.app/mcp)
-Current released version documented here: v0.18.0 (December 2026)
+Current released version documented here: v0.22.0 (December 2026)
 
 ---
 
@@ -73,7 +73,7 @@ Distral reconciles partial and conflicting observations across AI agents determi
 
 ---
 
-## 5. MCP Endpoint & 33-Tool Catalog (v0.18.0)
+## 5. MCP Endpoint & 33-Tool Catalog (v0.22.0)
 
 Endpoint: Streamable HTTP `/mcp` with OAuth 2.1 (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`, Dynamic Client Registration `/oauth/register`, Client ID Metadata Documents, PKCE `S256`, RFC 8707 audience-bound JWTs, rotating refresh tokens) and scoped PATs (`dst_pat_...`).
 
