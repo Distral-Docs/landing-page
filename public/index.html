@@ -898,18 +898,28 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
           <div class="ch">
             <div class="ch-tabs" role="tablist" aria-label="Connect a client">
               <button type="button" role="tab" aria-selected="true" data-tab="claude-code">Claude Code</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="cursor">Cursor</button>
               <button type="button" role="tab" aria-selected="false" data-tab="gemini-cli">Gemini CLI</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="vscode">VS Code</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="chatgpt">ChatGPT</button>
               <button type="button" role="tab" aria-selected="false" data-tab="codex">Codex</button>
               <button type="button" role="tab" aria-selected="false" data-tab="opencode">OpenCode</button>
             </div>
-            <button type="button" class="copy-btn" data-copy-active data-copy="/plugin install distral-docs --marketplace Distral-Docs/distral-plugin">Copy</button>
+            <button type="button" class="copy-btn" data-copy-active data-copy="claude plugin marketplace add Distral-Docs/distral-plugin && claude plugin install distral-docs@distral">Copy</button>
           </div>
-          <pre class="tab-panel" role="tabpanel" data-panel="claude-code" data-cmd="/plugin install distral-docs --marketplace Distral-Docs/distral-plugin"><span class="pr">&gt;</span> /plugin install distral-docs --marketplace Distral-Docs/distral-plugin</pre>
+          <pre class="tab-panel" role="tabpanel" data-panel="claude-code" data-cmd="claude plugin marketplace add Distral-Docs/distral-plugin &amp;&amp; claude plugin install distral-docs@distral"><span class="pr">$</span> claude plugin marketplace add Distral-Docs/distral-plugin
+<span class="pr">$</span> claude plugin install distral-docs@distral</pre>
+          <pre class="tab-panel" role="tabpanel" data-panel="cursor" data-cmd='{ &quot;mcpServers&quot;: { &quot;distral&quot;: { &quot;url&quot;: &quot;https://mcp.distral.app/mcp&quot; } } }' hidden><span class="c"># .cursor/mcp.json — or <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=distral&amp;config=eyJ1cmwiOiJodHRwczovL21jcC5kaXN0cmFsLmFwcC9tY3AifQ==" style="color:#C4B5FF">one-click install in Cursor →</a></span>
+{ "mcpServers": { "distral": { "url": "https://mcp.distral.app/mcp" } } }</pre>
           <pre class="tab-panel" role="tabpanel" data-panel="gemini-cli" data-cmd="gemini extensions install https://github.com/Distral-Docs/distral-plugin" hidden><span class="pr">$</span> gemini extensions install https://github.com/Distral-Docs/distral-plugin</pre>
+          <pre class="tab-panel" role="tabpanel" data-panel="vscode" data-cmd="code --add-mcp '{&quot;name&quot;:&quot;distral&quot;,&quot;type&quot;:&quot;http&quot;,&quot;url&quot;:&quot;https://mcp.distral.app/mcp&quot;}'" hidden><span class="c"># Terminal — or <a href="vscode:mcp/install?%7B%22name%22%3A%22distral%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.distral.app%2Fmcp%22%7D" style="color:#C4B5FF">one-click install in VS Code →</a></span>
+<span class="pr">$</span> code --add-mcp '{"name":"distral","type":"http","url":"https://mcp.distral.app/mcp"}'</pre>
+          <pre class="tab-panel" role="tabpanel" data-panel="chatgpt" data-cmd="https://mcp.distral.app/mcp" hidden><span class="c"># Settings → Apps / Plugins → Add custom MCP server (OAuth 2.1)</span>
+https://mcp.distral.app/mcp</pre>
           <pre class="tab-panel" role="tabpanel" data-panel="codex" data-cmd="codex mcp add distral --url 'https://mcp.distral.app/mcp'" hidden><span class="pr">$</span> codex mcp add distral --url 'https://mcp.distral.app/mcp'</pre>
           <pre class="tab-panel" role="tabpanel" data-panel="opencode" data-cmd="opencode mcp add distral --url https://mcp.distral.app/mcp" hidden><span class="pr">$</span> opencode mcp add distral --url https://mcp.distral.app/mcp</pre>
         </div>
-        <p class="small">Browse all <a href="https://github.com/Distral-Docs/distral-plugin" style="color:#C4B5FF">18 plugins &amp; connectors →</a> or try the read-only demo at <a href="https://demo.distral.app" style="color:#C4B5FF">demo.distral.app</a>.</p>
+        <p class="small">On direct self-hosted URLs, append <code>?tools=coding</code> or <code>?tools=voice</code> to trim tool schemas. Browse all <a href="https://github.com/Distral-Docs/distral-plugin" style="color:#C4B5FF">18 plugins &amp; connectors →</a> or try <a href="https://demo.distral.app" style="color:#C4B5FF">demo.distral.app</a>.</p>
       </div>
       <div>
         <div class="nums">

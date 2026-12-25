@@ -8,7 +8,7 @@
 </ul>
 
 <h2>The quick way</h2>
-<p>In the Distral web app, open <strong>MCP &amp; API Keys</strong> and find <strong>Connect a client</strong>. Press <strong>Add to Cursor</strong>. The link already has your server's address in it.</p>
+<p>In the Distral web app, open <strong>MCP &amp; API Keys</strong> and find <strong>Connect a client</strong>. Press <strong>Add to Cursor</strong> for your server directly, or use the <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=distral&amp;config=eyJ1cmwiOiJodHRwczovL21jcC5kaXN0cmFsLmFwcC9tY3AifQ==">one-click Distral Connect install link</a> (<code>https://mcp.distral.app/mcp</code>).</p>
 
 <h2>By hand</h2>
 <p>Add this to <code>.cursor/mcp.json</code> in your project, or to <code>~/.cursor/mcp.json</code> for every project:</p>
@@ -21,7 +21,7 @@
     "distral": { "url": "https://docs.example.com/mcp" }
   }
 }</code></pre></div>
-<p>Use your own server's address. For a server on the same computer, that is <code>http://127.0.0.1:3333/mcp</code>. Cursor opens your browser to sign in the first time it connects.</p>
+<p>Use your own server's address. For a server on the same computer, that is <code>http://127.0.0.1:3333/mcp</code>. Append <code>?tools=coding</code> (or <code>?tools=reader</code> / <code>?tools=voice</code>) to trim tool-schema context. Cursor opens your browser to sign in the first time it connects.</p>
 
 <h3>With a token</h3>
 <p>If you can't sign in through a browser, create a token under <strong>MCP &amp; API Keys</strong> and send it as a header. Keep this version out of Git, because the token is a secret.</p>
