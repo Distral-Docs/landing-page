@@ -7,7 +7,8 @@ It is a static site. A small Node script with no dependencies writes the search 
 ```
 src/worker.js           serves /install (the self-host installer, proxied from the product repo)
 public/                 everything that gets served
-  index.html, 404.html
+  index.html            hand-written home page
+  404.html              generated from site/build.mjs
   compare/, guides/     generated from site/content/, don't edit by hand
   assets/               logo images and the page script
   og.png                social preview (1200×630)
@@ -29,6 +30,8 @@ npm run check    # fail if generated files are out of date or an SEO rule is bro
 ```
 
 Run the build after changing any page, then commit what it wrote. There is nothing to install.
+
+For optional interaction checks, run `node --test site/browser.test.mjs` with Playwright and Chromium installed. Set `NODE_PATH` to an existing `node_modules` directory containing `playwright` if needed. The tests route all requests to local files, apply the site's CSP and simulate clipboard writes. No Cloud credentials or live services are used.
 
 - `site/pages.mjs` lists every indexable page with its address, title and description. The build turns that into the `seo:start` block in each page and into `sitemap.xml`.
 - `site/schema.mjs` builds the JSON-LD. `FAQPage` is read from the FAQ in `index.html`, so the two always match.

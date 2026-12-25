@@ -1,125 +1,115 @@
 {
-  const THEME_KEY = 'distral-landing-theme';
-  try {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === 'light' || saved === 'dark') {
-      document.documentElement.dataset.theme = saved;
-    }
-  } catch (e) {}
+  const menu = document.querySelector('[data-menu]');
+  if (menu) {
+    const links = document.getElementById(menu.getAttribute('aria-controls'));
+    const open = () => menu.getAttribute('aria-expanded') === 'true';
+    const close = () => menu.setAttribute('aria-expanded', 'false');
+    menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(!open())));
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !open()) return;
+      close();
+      menu.focus();
+    });
+    document.addEventListener('click', event => {
+      if (open() && !menu.contains(event.target)) close();
+    });
+    document.addEventListener('focusin', event => {
+      if (open() && !menu.contains(event.target) && !links.contains(event.target)) close();
+    });
+    matchMedia('(max-width: 900px)').addEventListener('change', close);
+  }
 
-  for (const btn of document.querySelectorAll('[data-theme-toggle]')) {
-    btn.addEventListener('click', () => {
-      const root = document.documentElement;
-      const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const next = current === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    let version = 0;
+    let timer;
+    const reset = () => {
+      version++;
+      clearTimeout(timer);
+      button.textContent = 'Copy';
+    };
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      reset();
+      const request = version;
+      let status;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        status = 'Copied';
+      } catch {
+        status = 'Copy failed';
+      }
+      // Switching away and back must also invalidate an outstanding write.
+      if (request !== version) return;
+      button.textContent = status;
+      timer = setTimeout(reset, 1800);
+    });
+    const box = button.closest('[data-client-tabs]');
+    if (box) setupTabs(box, command => {
+      reset();
+      button.dataset.copy = command;
     });
   }
 
-  for (const c of document.querySelectorAll('.stack td')) {
-    let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
-    c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
-  }
-  for (const box of document.querySelectorAll('[data-client-tabs]')) {
-    const tabs = box.querySelectorAll('[data-tab]');
-    const panels = box.querySelectorAll('[data-panel]');
-    const copyBtn = box.querySelector('[data-copy-active]');
-    for (const tab of tabs) {
-      tab.addEventListener('click', () => {
-        const target = tab.dataset.tab;
-        for (const t of tabs) t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-        for (const p of panels) {
-          const active = p.dataset.panel === target;
-          p.hidden = !active;
-          if (active && copyBtn) copyBtn.dataset.copy = p.dataset.cmd || '';
-        }
+  function setupTabs(box, setCommand) {
+    const list = box.querySelector('[role=tablist]');
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    function activate(tab) {
+      for (const item of tabs) {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(item.getAttribute('aria-controls'));
+        panel.hidden = !selected;
+        if (selected) setCommand(panel.dataset.cmd);
+      }
+      tab.focus({ preventScroll: true });
+      tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+    }
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', event => {
+        const target = {
+          ArrowLeft: tabs.at(index - 1),
+          ArrowRight: tabs[(index + 1) % tabs.length],
+          Home: tabs[0],
+          End: tabs.at(-1),
+        }[event.key];
+        if (!target) return;
+        event.preventDefault();
+        activate(target);
       });
     }
-  }
-  for (const b of document.querySelectorAll('[data-copy]')) {
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
-      catch (e) { b.textContent = 'Select to copy'; }
-      setTimeout(() => { b.textContent = 'Copy'; }, 1800);
-    });
+    const previous = box.querySelector('[data-previous]');
+    const next = box.querySelector('[data-next]');
+    const update = () => {
+      previous.disabled = list.scrollLeft <= 1;
+      next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+    };
+    previous.onclick = () => list.scrollBy(-list.clientWidth, 0);
+    next.onclick = () => list.scrollBy(list.clientWidth, 0);
+    list.addEventListener('scroll', update);
+    new ResizeObserver(update).observe(list);
+    document.fonts.ready.then(update);
   }
 
-  // Feature scenes: play once when a card comes into view, replay on hover or tap.
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const cards = document.querySelectorAll('.bento .b');
-    const replay = (card) => {
-      const anims = card.getAnimations({ subtree: true });
-      if (anims.some((a) => a.playState === 'running')) return;
-      for (const a of anims) { a.cancel(); a.play(); }
-    };
-    // A blur filter is redrawn on every frame of an animation, which made the scenes
-    // stutter on phones. Swap both filters for look-alikes that cost almost nothing:
-    // two soft strokes for the ribbon glow, and each card's drop shadow drawn once to
-    // an image. Without motion (or without this script) the filters stay as they are.
-    const bento = document.querySelector('.bento');
-    if (bento && CanvasRenderingContext2D.prototype.roundRect) {
-      for (const p of bento.querySelectorAll('.rb path.gl')) {
-        for (const n of [2, 1]) {
-          const c = p.cloneNode(false);
-          c.classList.add('bl', 'b' + n);
-          p.before(c);
-        }
-      }
-      const shadows = new Map();
-      for (const el of bento.querySelectorAll('.pl, .bd, .kn')) {
-        // Same values as the CSS drop-shadow on .pl/.bd and .kn.
-        const kn = el.classList.contains('kn'), dy = kn ? 3 : 6, blur = kn ? 8 : 14;
-        const b = el.getBBox(), pad = blur * 1.5, k = 2;
-        const key = [el.localName, el.getAttribute('d'), b.width, b.height, el.getAttribute('rx'), kn].join();
-        let url = shadows.get(key);
-        if (!url) {
-          const cv = document.createElement('canvas');
-          cv.width = Math.ceil((b.width + 2 * pad) * k);
-          cv.height = Math.ceil((b.height + 2 * pad + dy) * k);
-          const ctx = cv.getContext('2d'), off = 10000;
-          // Draw the shape far off the canvas so only its shadow lands on it.
-          ctx.scale(k, k);
-          ctx.translate(pad - b.x - off, pad - b.y);
-          ctx.shadowColor = kn ? 'rgba(14,15,19,.3)' : 'rgba(14,15,19,.13)';
-          ctx.shadowBlur = blur * k;
-          ctx.shadowOffsetX = off * k;
-          ctx.shadowOffsetY = dy * k;
-          if (el.localName === 'path') ctx.fill(new Path2D(el.getAttribute('d')));
-          else {
-            ctx.beginPath();
-            if (el.localName === 'circle') ctx.arc(+el.getAttribute('cx') || 0, +el.getAttribute('cy') || 0, +el.getAttribute('r'), 0, 2 * Math.PI);
-            else ctx.roundRect(b.x, b.y, b.width, b.height, +el.getAttribute('rx') || 0);
-            ctx.fill();
-          }
-          url = cv.toDataURL();
-          shadows.set(key, url);
-        }
-        const img = document.createElementNS('http://www.w3.org/2000/svg', 'image');
-        img.setAttribute('href', url);
-        img.setAttribute('preserveAspectRatio', 'none');
-        img.setAttribute('x', b.x - pad);
-        img.setAttribute('y', b.y - pad);
-        img.setAttribute('width', b.width + 2 * pad);
-        img.setAttribute('height', b.height + 2 * pad + dy);
-        img.setAttribute('class', kn ? 'sd kn' : 'sd'); // .kn keeps the knob's slide
-        if (el.hasAttribute('style')) img.setAttribute('style', el.getAttribute('style'));
-        el.before(img);
-      }
-      bento.classList.add('fx');
-    }
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        e.target.classList.remove('wait');
-        io.unobserve(e.target);
-      }
-    }, { threshold: 0.35 });
-    for (const c of cards) {
-      c.classList.add('play', 'wait');
-      io.observe(c);
-      c.addEventListener('pointerenter', () => { if (!c.classList.contains('wait')) replay(c); });
-    }
+  // Keep every illustration at its final frame by default. Only the visible
+  // evidence trail gets a single pass; never restart on hover or preference changes.
+  const scene = document.querySelector('#reconciliation .scene');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (scene && motion.matches && 'IntersectionObserver' in window) {
+    const threshold = 0.55;
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries.at(-1);
+      if (!entry.isIntersecting || entry.intersectionRatio < threshold) return;
+      observer.disconnect();
+      scene.classList.add('play');
+      Promise.allSettled(scene.getAnimations({ subtree: true }).map(a => a.finished))
+        .then(() => scene.classList.remove('play'));
+    }, { threshold, rootMargin: '-70px 0px 0px' });
+    observer.observe(scene);
+    motion.addEventListener('change', () => {
+      observer.disconnect();
+      scene.classList.remove('play');
+    }, { once: true });
   }
 }
