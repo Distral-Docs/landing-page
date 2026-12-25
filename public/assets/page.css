@@ -8,7 +8,7 @@
 --green:light-dark(#047857,#34D399);--amber:light-dark(#9A5B00,#FBBF24);--red:light-dark(#B42318,#F79A92);
 --sh:0 1px 2px rgba(14,15,19,.04),0 6px 20px -8px rgba(14,15,19,.08);
 --sh-lg:0 2px 4px rgba(14,15,19,.03),0 24px 48px -16px rgba(14,15,19,.14),0 80px 140px -40px rgba(50,25,110,.24);
---sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+--sans:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sh:0 1px 1px rgba(0,0,0,.4),0 20px 50px -16px rgba(0,0,0,.6);--sh-lg:0 30px 80px -20px rgba(0,0,0,.7),0 80px 160px -40px rgba(106,63,224,.28)}}
 :root[data-theme=dark]{--sh:0 1px 1px rgba(0,0,0,.4),0 20px 50px -16px rgba(0,0,0,.6);--sh-lg:0 30px 80px -20px rgba(0,0,0,.7),0 80px 160px -40px rgba(106,63,224,.28)}
@@ -16,9 +16,9 @@
 picture{display:contents}
 html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--body);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3{color:var(--ink);margin:0;font-weight:500;letter-spacing:-.035em}
+h1,h2,h3{color:var(--ink);margin:0;font-weight:500;letter-spacing:-.018em}
 h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;text-wrap:balance}
-h3{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+h3{font-size:17px;font-weight:600;letter-spacing:-.008em;line-height:1.3}
 p{margin:0}a{color:inherit}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 code,.mono{font-family:var(--mono);font-size:.86em}
@@ -46,7 +46,7 @@ section{padding:clamp(88px,11vw,144px) 0;position:relative}
 nav{position:fixed;top:12px;left:0;right:0;z-index:30;pointer-events:none}
 nav .bar{pointer-events:auto;max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:20px;height:58px;padding:0 8px 0 16px;border-radius:999px}
 @media(max-width:1040px){nav .bar{margin:0 14px}}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.02em;color:var(--ink);flex:none}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink);flex:none}
 .brand img{width:28px;height:28px}
 nav .links{display:flex;gap:4px;margin-left:auto}
 nav .links a{color:var(--mute);text-decoration:none;font-size:14.5px;padding:7px 12px;border-radius:999px;transition:color .15s,background .15s}
@@ -90,7 +90,7 @@ footer .fine{flex-basis:100%;padding-top:24px;border-top:1px solid var(--line);f
 .page{max-width:860px;margin:0 auto;padding:118px clamp(18px,4vw,40px) clamp(72px,9vw,112px)}
 .page .crumbs{font-size:13.5px;color:var(--mute);margin-bottom:22px}
 .page .crumbs a{text-decoration:none}.page .crumbs a:hover{color:var(--ink)}
-.page h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.042em;text-wrap:balance}
+.page h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.021em;text-wrap:balance}
 .page h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:60px 0 14px}
 .page h3{font-size:18px;margin:30px 0 6px}
 .page p,.page ul,.page ol{max-width:68ch}
