@@ -1,0 +1,44 @@
+name: Auto-merge Dependabot PRs
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check update type and enable auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          case "$HEAD_REF" in
+            dependabot/github_actions/*)
+              gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash
+              exit 0
+              ;;
+            dependabot/*)
+              ;;
+            *)
+              exit 0
+              ;;
+          esac
+          title="$(gh pr view "$PR_NUMBER" --repo "$REPO" --json title --jq .title)"
+          if [[ "$title" =~ from[[:space:]]([0-9]+)\.[0-9]+\.[0-9]+[[:space:]]to[[:space:]]([0-9]+)\.[0-9]+\.[0-9]+ ]]; then
+            if [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ]; then
+              gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash
+            fi
+          elif [[ "$title" =~ group ]]; then
+            gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash
+          fi

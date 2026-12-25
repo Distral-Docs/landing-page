@@ -42,7 +42,7 @@ export const softwareApplication = ({ description }) => ({
     'Signed outgoing webhooks, Slack notifications and distral.extension/v1 extensions',
   ],
   url: `${ORIGIN}/`,
-  softwareVersion: '0.18.0',
+  softwareVersion: '0.22.0',
   applicationCategory: 'DeveloperApplication',
   applicationSubCategory: 'Knowledge base',
   operatingSystem: 'Linux, macOS, Windows (Docker or Node.js 22)',
