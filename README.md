@@ -5,7 +5,7 @@ The marketing site for [Distral Docs](https://github.com/Distral-Docs/distral-ap
 It is a static site. A small Node script with no dependencies writes the search metadata and the compare and guide pages, and its output is committed, so deploys need no build step. It deploys to Cloudflare as a static-assets Worker.
 
 ```
-src/worker.js           serves /install (the self-host installer, proxied from the product repo)
+src/                    serves /install (the self-host installer, proxied from the product repo) and its counts
 public/                 everything that gets served
   index.html            hand-written home page
   404.html              generated from site/build.mjs
@@ -53,9 +53,16 @@ Both Cloud options target subsecond responses when warm, not a latency guarantee
 
 ## /install
 
-`curl -fsSL https://distral.app/install | bash` installs a self-hosted server. `src/worker.js` answers `/install` and `/install.sh` by fetching `install.sh` from `main` of the product repo (cached for 5 minutes) and serving it as plain text. Only those two paths and `/install-stats` run the script (`run_worker_first` in `wrangler.jsonc`); every other path is served straight from `public/`.
+`curl -fsSL https://distral.app/install | bash` installs a self-hosted server. `src/worker.js` answers `/install` and `/install.sh` by fetching `install.sh` from `main` of the product repo (cached for 5 minutes) and serving it as plain text. Only those two paths, `/install/done` and `/install-stats` run the script (`run_worker_first` in `wrangler.jsonc`); every other path is served straight from `public/`.
 
-Each `GET` of the installer adds a row to the `install_metrics` D1 database: the day, a salted hash of the IP address that changes daily, the user agent and the country. `/install-stats?key=…` shows the counts to whoever has `STATS_KEY`; without the right key it answers 404. Nothing is recorded unless the `HASH_SALT` secret is set. The `installs` table was made by hand: the code needs the columns `day`, `ip_hash`, `ua` and `country`, and relies on a unique key over `day` and `ip_hash` to count each address once a day.
+Each `GET` of the installer adds a row to the `installs` table in the `install_metrics` D1 database: the day, a salted hash of the IP address that changes daily, the user agent and the country. That table was made by hand: the code needs the columns `day`, `ip_hash`, `ua` and `country`, and relies on a unique key over `day` and `ip_hash` to count each address once a day.
+
+`install.sh` posts to `/install/done` once the new server answers. That adds a row to `install_events` (the Worker makes the table itself): a random ID per server, the day, `install` or `update`, the version, OS, CPU type, country and the same daily hash. One address can add at most 20 rows a day. What is recorded is described in `public/privacy/index.html`; change both together.
+
+`/install-stats?key=…` shows finished installs to whoever has `STATS_KEY` (add `&format=json` for the numbers alone); without the right key it answers 404. Downloads appear there only as a side note, because bots and failed installs download the script too. Nothing is recorded unless the `HASH_SALT` secret is set.
+
+`node --test src/worker.test.mjs` tests all of this against an in-memory SQLite database (Node 22.13 or newer).
+
 ## Preview locally
 
 ```sh

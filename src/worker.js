@@ -6,7 +6,9 @@
 // so people can run:  curl -fsSL https://distral.app/install | bash
 // It is proxied (not redirected) so the URL people see stays on distral.app,
 // and it always matches install.sh on main.
+// /install/done is where install.sh reports that an install finished.
 // /install-stats serves a private, STATS_KEY-protected D1 metrics dashboard.
+import { handleInstallDone, recordDownload } from "./installs.js";
 import { handleInstallStats } from "./stats.js";
 
 const INSTALLER_URL =
@@ -17,6 +19,9 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname === "/install" || pathname === "/install.sh") {
       return installer(request, env, ctx);
+    }
+    if (pathname === "/install/done") {
+      return handleInstallDone(request, env);
     }
     if (pathname === "/install-stats") {
       return handleInstallStats(request, env);
@@ -43,34 +48,12 @@ async function installer(request, env, ctx) {
     );
   }
   if (request.method === "GET") {
-    ctx.waitUntil(recordInstall(request, env));
+    ctx.waitUntil(recordDownload(request, env));
   }
   return new Response(request.method === "HEAD" ? null : upstream.body, {
     status: 200,
     headers: textHeaders("public, max-age=300"),
   });
-}
-
-async function recordInstall(request, env) {
-  try {
-    if (!env.DB || !env.HASH_SALT) return;
-    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    const day = new Date().toISOString().slice(0, 10);
-    const encoded = new TextEncoder().encode(`${ip}:${day}:${env.HASH_SALT}`);
-    const hashBuffer = await crypto.subtle.digest("SHA-256", encoded);
-    const ipHash = Array.from(new Uint8Array(hashBuffer), (b) =>
-      b.toString(16).padStart(2, "0"),
-    ).join("");
-    const ua = (request.headers.get("User-Agent") || "").slice(0, 256);
-    const country = request.cf?.country || null;
-    await env.DB.prepare(
-      "INSERT OR IGNORE INTO installs (day, ip_hash, ua, country) VALUES (?, ?, ?, ?)",
-    )
-      .bind(day, ipHash, ua, country)
-      .run();
-  } catch (err) {
-    console.error(JSON.stringify({ event: "install_track_error", error: String(err) }));
-  }
 }
 
 function textHeaders(cacheControl) {
