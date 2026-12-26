@@ -187,10 +187,10 @@ function renderChartSvg(series30, todayUtc) {
   const gridLines = uniqueTicks
     .map((tick) => {
       const y = baseY - (tick / maxCount) * plotH;
-      const stroke = tick === 0 ? "#0E0E0E" : "#D6D5CE";
+      const lineClass = tick === 0 ? "chart-grid-base" : "chart-grid-line";
       return [
-        `<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="1"/>`,
-        `<text x="${padLeft - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5A5A5A">${escapeHtml(formatNumber(tick))}</text>`,
+        `<line class="${lineClass}" x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke-width="1"/>`,
+        `<text class="chart-axis-label" x="${padLeft - 10}" y="${(y + 3.5).toFixed(1)}" text-anchor="end">${escapeHtml(formatNumber(tick))}</text>`,
       ].join("");
     })
     .join("");
@@ -200,16 +200,16 @@ function renderChartSvg(series30, todayUtc) {
       const slotX = padLeft + idx * slotW;
       const barX = slotX + (slotW - barW) / 2;
       const isToday = entry.day === todayUtc;
-      const fill = isToday ? "#E6321E" : "#0E0E0E";
       const label = `${entry.day} — ${formatNumber(entry.count)} ${entry.count === 1 ? "install" : "installs"}`;
       let rect;
       if (entry.count > 0) {
-        const barH = Math.max(2, (entry.count / maxCount) * plotH);
+        const barH = Math.max(4, (entry.count / maxCount) * plotH);
         const barY = baseY - barH;
-        rect = `<rect class="bar-rect" x="${barX.toFixed(1)}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${fill}"/>`;
+        const rectClass = isToday ? "bar-rect bar-today" : "bar-rect";
+        rect = `<rect class="${rectClass}" x="${barX.toFixed(1)}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="2.5"/>`;
       } else {
-        const tickFill = isToday ? "#E6321E" : "#C7C6BE";
-        rect = `<rect class="bar-rect" x="${barX.toFixed(1)}" y="${(baseY - 1).toFixed(1)}" width="${barW.toFixed(1)}" height="1" fill="${tickFill}"/>`;
+        const rectClass = isToday ? "bar-rect bar-zero bar-today" : "bar-rect bar-zero";
+        rect = `<rect class="${rectClass}" x="${barX.toFixed(1)}" y="${(baseY - 2).toFixed(1)}" width="${barW.toFixed(1)}" height="2" rx="1"/>`;
       }
       const hit = `<rect x="${slotX.toFixed(1)}" y="${padTop}" width="${slotW.toFixed(1)}" height="${plotH}" fill="transparent"/>`;
       return `<g class="bar-group" tabindex="0" role="img" aria-label="${escapeHtml(label)}" data-day="${escapeHtml(entry.day)}" data-count="${escapeHtml(entry.count)}"><title>${escapeHtml(label)}</title>${rect}${hit}</g>`;
@@ -225,9 +225,9 @@ function renderChartSvg(series30, todayUtc) {
   const endX = padLeft + (series30.length - 0.5) * slotW;
 
   const xLabels = [
-    `<text x="${startX.toFixed(1)}" y="${height - 10}" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5A5A5A">${escapeHtml(startDay)}</text>`,
-    `<text x="${midX.toFixed(1)}" y="${height - 10}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5A5A5A">${escapeHtml(midDay)}</text>`,
-    `<text x="${endX.toFixed(1)}" y="${height - 10}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#E6321E">${escapeHtml(endDay)}</text>`,
+    `<text class="chart-axis-label" x="${startX.toFixed(1)}" y="${height - 10}" text-anchor="start">${escapeHtml(startDay)}</text>`,
+    `<text class="chart-axis-label" x="${midX.toFixed(1)}" y="${height - 10}" text-anchor="middle">${escapeHtml(midDay)}</text>`,
+    `<text class="chart-axis-label chart-axis-today" x="${endX.toFixed(1)}" y="${height - 10}" text-anchor="end">${escapeHtml(endDay)}</text>`,
   ].join("");
 
   return `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="30-day unique installs bar chart" preserveAspectRatio="xMidYMid meet">${gridLines}${bars}${xLabels}</svg>`;
@@ -252,7 +252,7 @@ function renderDashboard({
           const isToday = row.day === todayUtc;
           const barClass = isToday ? "meter-fill today" : "meter-fill";
           return `<tr>
-            <td class="mono">${escapeHtml(row.day)}${isToday ? ' <span class="tag-today">TODAY</span>' : ""}</td>
+            <td class="mono">${escapeHtml(row.day)}${isToday ? ' <span class="badge badge-accent">Today</span>' : ""}</td>
             <td class="mono num">${escapeHtml(formatNumber(row.count))}</td>
             <td class="meter-cell"><span class="meter-track" aria-hidden="true"><span class="${barClass}" style="width:${pct.toFixed(1)}%"></span></span></td>
           </tr>`;
@@ -265,7 +265,7 @@ function renderDashboard({
         .map((row) => {
           const share = total > 0 ? ((row.count / total) * 100).toFixed(1) : "0.0";
           return `<tr>
-            <td class="mono">${escapeHtml(row.country)}</td>
+            <td><span class="country-chip mono">${escapeHtml(row.country)}</span></td>
             <td class="mono num">${escapeHtml(formatNumber(row.count))}</td>
             <td class="mono num muted">${escapeHtml(share)}%</td>
           </tr>`;
@@ -282,91 +282,337 @@ function renderDashboard({
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Distral Docs // Install Metrics</title>
+<meta name="theme-color" content="#F7F7F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<title>Install Metrics — Distral Docs</title>
+<script>
+(() => {
+  const root = document.documentElement;
+  let saved;
+  try { saved = document.cookie.match(/(?:^|;\\s*)distral_theme=(light|dark)(?:;|$)/)?.[1]; } catch {}
+  try { saved ??= localStorage.getItem("distral-landing-theme"); } catch {}
+  if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+})();
+</script>
 <style>
+  :root {
+    color-scheme: light;
+    --bg: #F7F7F8;
+    --bg2: #FFFFFF;
+    --bg3: #F1F1F5;
+    --glass: rgba(255, 255, 255, 0.76);
+    --ink: #0F1014;
+    --body: #25262D;
+    --mute: #646776;
+    --faint: #858897;
+    --line: rgba(14, 15, 19, 0.08);
+    --line2: rgba(14, 15, 19, 0.13);
+    --hi: rgba(255, 255, 255, 0.95);
+    --accent: #5B33D1;
+    --accent-soft: rgba(91, 51, 209, 0.08);
+    --signal-red: #D6312A;
+    --green: #047857;
+    --glow: linear-gradient(90deg, #E8432F 0%, #C73A6E 48%, #6A3FE0 100%);
+    --sh: 0 1px 2px rgba(14, 15, 19, 0.04), 0 6px 20px -8px rgba(14, 15, 19, 0.08);
+    --sans: "Plus Jakarta Sans", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --hover-bg: rgba(20, 18, 32, 0.03);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0A0B0E;
+      --bg2: #111217;
+      --bg3: #18181F;
+      --glass: rgba(20, 21, 28, 0.76);
+      --ink: #F3F3F6;
+      --body: #D5D5DC;
+      --mute: #8A8C99;
+      --faint: #6C6E7C;
+      --line: rgba(255, 255, 255, 0.075);
+      --line2: rgba(255, 255, 255, 0.135);
+      --hi: rgba(255, 255, 255, 0.06);
+      --accent: #A68DFF;
+      --accent-soft: rgba(166, 141, 255, 0.14);
+      --signal-red: #F5544A;
+      --green: #34D399;
+      --glow: linear-gradient(90deg, #F5544A 0%, #D9457F 48%, #8C6BFF 100%);
+      --sh: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+      --hover-bg: rgba(255, 255, 255, 0.035);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0A0B0E;
+    --bg2: #111217;
+    --bg3: #18181F;
+    --glass: rgba(20, 21, 28, 0.76);
+    --ink: #F3F3F6;
+    --body: #D5D5DC;
+    --mute: #8A8C99;
+    --faint: #6C6E7C;
+    --line: rgba(255, 255, 255, 0.075);
+    --line2: rgba(255, 255, 255, 0.135);
+    --hi: rgba(255, 255, 255, 0.06);
+    --accent: #A68DFF;
+    --accent-soft: rgba(166, 141, 255, 0.14);
+    --signal-red: #F5544A;
+    --green: #34D399;
+    --glow: linear-gradient(90deg, #F5544A 0%, #D9457F 48%, #8C6BFF 100%);
+    --sh: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    --hover-bg: rgba(255, 255, 255, 0.035);
+  }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: #F6F5F1;
-    color: #0E0E0E;
-    font-family: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+    position: relative;
+    min-height: 100dvh;
+    background: radial-gradient(100% 50% at 50% 0%, var(--bg2) 0%, var(--bg) 70%) no-repeat, var(--bg);
+    color: var(--body);
+    font-family: var(--sans);
     font-size: 14px;
-    line-height: 1.45;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    padding: 24px 16px 48px;
+    text-rendering: optimizeLegibility;
+    padding: 16px clamp(14px, 3vw, 28px) 48px;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(75% 48% at 50% 10%, #000, transparent);
+    -webkit-mask-image: radial-gradient(75% 48% at 50% 10%, #000, transparent);
+    opacity: 0.65;
   }
   .mono {
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-family: var(--mono);
     font-variant-numeric: tabular-nums;
   }
   .shell {
+    position: relative;
+    z-index: 1;
     max-width: 1080px;
     margin: 0 auto;
-    background: #FFFFFF;
-    border: 1px solid #0E0E0E;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
-  .header {
+  .topbar {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 24px;
-    padding: 20px 24px;
-    border-bottom: 1px solid #0E0E0E;
+    gap: 10px 16px;
+    min-height: 56px;
+    padding: 8px 10px 8px 16px;
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 var(--hi), var(--sh);
   }
-  .brand {
+  .topbar-left {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 0;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    min-width: 0;
   }
-  .brand-mark {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    background: #E6321E;
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand-link img { width: 28px; height: 28px; display: block; }
+  .mk-d { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mk-l { display: none; }
+    :root:not([data-theme="light"]) .mk-d { display: block; }
+  }
+  :root[data-theme="dark"] .mk-l { display: none; }
+  :root[data-theme="dark"] .mk-d { display: block; }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    white-space: nowrap;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--mute);
+    background: var(--bg3);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
     flex-shrink: 0;
   }
-  .timestamp {
-    font-size: 12px;
-    color: #5A5A5A;
-    letter-spacing: 0.03em;
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--mute);
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .theme-btn:hover {
+    color: var(--ink);
+    background: var(--bg3);
+    border-color: var(--line);
+  }
+  .theme-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .theme-btn svg { width: 16px; height: 16px; }
+  .ic-sun { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .ic-moon { display: none; }
+    :root:not([data-theme="light"]) .ic-sun { display: block; }
+  }
+  :root[data-theme="dark"] .ic-moon { display: none; }
+  :root[data-theme="dark"] .ic-sun { display: block; }
+  .page-intro {
+    padding: 8px 4px 2px;
+  }
+  .kick {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .kick::before {
+    content: "";
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--glow);
+  }
+  .page-title {
+    margin: 0;
+    font-size: clamp(26px, 3.6vw, 34px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+  .page-sub {
+    margin: 6px 0 0;
+    font-size: 14.5px;
+    color: var(--mute);
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 var(--hi), var(--sh);
+    overflow: hidden;
   }
   .kpis {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-bottom: 1px solid #0E0E0E;
+    gap: 16px;
   }
   .kpi {
-    padding: 24px;
-    border-right: 1px solid #0E0E0E;
+    position: relative;
+    padding: 20px 22px 22px;
   }
-  .kpi:last-child { border-right: 0; }
+  .kpi-today::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--glow);
+  }
+  .kpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
   .kpi-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: #5A5A5A;
-    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--mute);
   }
   .kpi-value {
-    font-size: clamp(32px, 5vw, 48px);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: #0E0E0E;
+    font-size: clamp(32px, 4.4vw, 44px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
   }
-  .kpi-value.accent { color: #E6321E; }
+  .kpi-value.accent { color: var(--accent); }
   .kpi-sub {
     margin-top: 8px;
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
     font-size: 11px;
-    color: #5A5A5A;
-    letter-spacing: 0.03em;
+    font-weight: 500;
+    color: var(--mute);
+    background: var(--bg3);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .badge-accent {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: transparent;
   }
   .section-head {
     display: flex;
@@ -374,31 +620,30 @@ function renderDashboard({
     align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
-    padding: 12px 24px;
-    border-bottom: 1px solid #D6D5CE;
-    background: #F6F5F1;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line);
   }
   .section-title {
     margin: 0;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: #0E0E0E;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
   }
   .readout {
-    font-size: 11px;
-    color: #5A5A5A;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .chart-panel {
-    position: relative;
-    border-bottom: 1px solid #0E0E0E;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--mute);
+    background: var(--bg3);
+    border: 1px solid var(--line);
+    white-space: nowrap;
   }
   .chart-wrap {
     position: relative;
-    padding: 16px 24px 12px;
+    padding: 18px 20px 14px;
   }
   .chart-svg {
     display: block;
@@ -406,203 +651,277 @@ function renderDashboard({
     height: auto;
     overflow: visible;
   }
-  .bar-group { cursor: crosshair; outline: none; }
+  .chart-grid-line { stroke: var(--line); }
+  .chart-grid-base { stroke: var(--line2); }
+  .chart-axis-label {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    fill: var(--mute);
+  }
+  .chart-axis-today {
+    fill: var(--accent);
+    font-weight: 600;
+  }
+  .bar-group { cursor: pointer; outline: none; }
+  .bar-rect {
+    fill: var(--ink);
+    opacity: 0.78;
+    transition: fill 0.14s ease, opacity 0.14s ease;
+  }
+  .bar-rect.bar-zero {
+    fill: var(--line2);
+    opacity: 1;
+  }
+  .bar-rect.bar-today {
+    fill: var(--accent);
+    opacity: 1;
+  }
   .bar-group:hover .bar-rect,
   .bar-group:focus .bar-rect {
-    fill: #E6321E;
+    fill: var(--accent);
+    opacity: 1;
   }
   .tooltip {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 20;
+    z-index: 30;
     pointer-events: none;
-    background: #0E0E0E;
-    color: #FFFFFF;
-    padding: 5px 8px;
-    font-size: 11px;
-    line-height: 1.25;
-    letter-spacing: 0.02em;
+    background: #131418;
+    color: #E6E6EB;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    line-height: 1.3;
     white-space: nowrap;
-    border: 1px solid #0E0E0E;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35);
     transform: translate(-9999px, -9999px);
   }
-  .tooltip[data-visible="true"] {
-    transform: translate(0, 0);
-  }
+  .tooltip[data-visible="true"] { transform: translate(0, 0); }
   .grid-2 {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
   }
-  .col { min-width: 0; }
-  .col:first-child { border-right: 1px solid #0E0E0E; }
   table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
   }
   th, td {
-    padding: 10px 24px;
-    border-bottom: 1px solid #D6D5CE;
+    padding: 11px 22px;
+    border-bottom: 1px solid var(--line);
     text-align: left;
     vertical-align: middle;
   }
   th {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: #5A5A5A;
-    border-bottom: 1px solid #0E0E0E;
-    background: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--mute);
+    background: var(--bg3);
+    border-bottom: 1px solid var(--line);
   }
   tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:hover { background: #F6F5F1; }
+  tbody tr:hover { background: var(--hover-bg); }
   .num { text-align: right; white-space: nowrap; }
-  .muted { color: #5A5A5A; }
+  .muted { color: var(--mute); }
+  .country-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--bg3);
+    border: 1px solid var(--line);
+  }
   .meter-cell { width: 34%; }
   .meter-track {
     display: block;
     width: 100%;
-    height: 8px;
-    background: #F0EFEA;
-    border: 1px solid #D6D5CE;
+    height: 7px;
+    border-radius: 6px;
+    background: var(--bg3);
+    overflow: hidden;
   }
   .meter-fill {
     display: block;
     height: 100%;
-    background: #0E0E0E;
+    border-radius: 6px;
+    background: var(--ink);
+    opacity: 0.78;
   }
-  .meter-fill.today { background: #E6321E; }
-  .tag-today {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 4px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #FFFFFF;
-    background: #E6321E;
-    vertical-align: middle;
+  .meter-fill.today {
+    background: var(--accent);
+    opacity: 1;
   }
+  td .badge { margin-left: 8px; }
   .empty {
-    color: #5A5A5A;
-    font-style: normal;
-    padding: 20px 24px;
+    color: var(--mute);
+    padding: 22px;
   }
   .footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px 16px;
-    padding: 12px 24px;
-    border-top: 1px solid #0E0E0E;
-    background: #F6F5F1;
-    font-size: 11px;
-    color: #5A5A5A;
-    letter-spacing: 0.03em;
+    padding: 6px 4px 0;
+    font-size: 12px;
+    color: var(--faint);
   }
   @media (max-width: 760px) {
     .grid-2 { grid-template-columns: 1fr; }
-    .col:first-child { border-right: 0; border-bottom: 1px solid #0E0E0E; }
-    th, td { padding: 10px 16px; }
-    .section-head, .header, .footer { padding-left: 16px; padding-right: 16px; }
-    .chart-wrap { padding: 12px 12px 10px; }
+    .topbar { border-radius: 20px; padding: 10px 12px 10px 14px; }
+    .section-head, th, td { padding-left: 16px; padding-right: 16px; }
+    .chart-wrap { padding: 14px 12px 10px; }
   }
   @media (max-width: 680px) {
-    body { padding: 12px 8px 32px; }
-    .kpis { grid-template-columns: 1fr; }
-    .kpi { border-right: 0; border-bottom: 1px solid #0E0E0E; padding: 18px 16px; }
-    .kpi:last-child { border-bottom: 0; }
+    body { padding: 12px 10px 36px; }
+    .kpis { grid-template-columns: 1fr; gap: 12px; }
+    .kpi { padding: 18px; }
+    .topbar-right { width: 100%; justify-content: space-between; }
     .meter-cell { width: 28%; }
   }
 </style>
 </head>
 <body>
-  <main class="shell">
-    <header class="header">
-      <h1 class="brand"><span class="brand-mark" aria-hidden="true"></span>DISTRAL DOCS // INSTALL METRICS</h1>
-      <div class="timestamp mono">UPDATED ${escapeHtml(timestampLabel)}</div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand-link" href="https://distral.app/" aria-label="Distral Docs home">
+          <img class="mk-l" src="/assets/mark-64.webp" width="28" height="28" alt="">
+          <img class="mk-d" src="/assets/mark-dark-64.webp" width="28" height="28" alt="">
+          <span>Distral Docs</span>
+        </a>
+        <span class="nav-pill">Install Metrics</span>
+      </div>
+      <div class="topbar-right">
+        <span class="status-pill mono"><span class="status-dot" aria-hidden="true"></span>Updated ${escapeHtml(timestampLabel)}</span>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+      </div>
     </header>
 
-    <section class="kpis" aria-label="Key metrics">
-      <div class="kpi">
-        <div class="kpi-label">All-Time Unique</div>
-        <div class="kpi-value mono">${escapeHtml(formatNumber(total))}</div>
-        <div class="kpi-sub mono">TOTAL DEDUPED ROWS</div>
+    <main class="shell" style="gap:20px;margin:0;max-width:none;">
+      <div class="page-intro">
+        <div class="kick">Self-hosted installer telemetry</div>
+        <h1 class="page-title">Install Metrics</h1>
+        <p class="page-sub">Daily IP-deduplicated counts from <span class="mono">distral.app/install</span></p>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Last 7 Days</div>
-        <div class="kpi-value mono">${escapeHtml(formatNumber(last7Days))}</div>
-        <div class="kpi-sub mono">TRAILING 7 UTC DAYS</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Today (UTC)</div>
-        <div class="kpi-value mono accent">${escapeHtml(formatNumber(todayCount))}</div>
-        <div class="kpi-sub mono">${escapeHtml(todayUtc)}</div>
-      </div>
-    </section>
 
-    <section class="chart-panel" aria-label="30-day daily install trend">
-      <div class="section-head">
-        <h2 class="section-title">30-Day Daily Trend (UTC)</h2>
-        <div id="chart-readout" class="readout mono">HOVER / TAP BAR</div>
-      </div>
-      <div class="chart-wrap">
-        ${chartSvg}
-      </div>
-    </section>
-
-    <section class="grid-2" aria-label="Install breakdowns">
-      <div class="col">
-        <div class="section-head">
-          <h2 class="section-title">Recent Daily</h2>
-          <span class="readout mono">${escapeHtml(dailyRows.length)} ${dailyRows.length === 1 ? "DAY" : "DAYS"}</span>
+      <section class="kpis" aria-label="Key metrics">
+        <div class="card kpi">
+          <div class="kpi-head">
+            <span class="kpi-label">All-time unique</span>
+          </div>
+          <div class="kpi-value mono">${escapeHtml(formatNumber(total))}</div>
+          <div class="kpi-sub">Total deduplicated rows</div>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Date (UTC)</th>
-              <th class="num">Installs</th>
-              <th class="meter-cell">Share</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${dailyBody}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="col">
-        <div class="section-head">
-          <h2 class="section-title">Top 10 Countries</h2>
-          <span class="readout mono">OF ${escapeHtml(formatNumber(total))}</span>
+        <div class="card kpi">
+          <div class="kpi-head">
+            <span class="kpi-label">Last 7 days</span>
+          </div>
+          <div class="kpi-value mono">${escapeHtml(formatNumber(last7Days))}</div>
+          <div class="kpi-sub">Trailing 7 UTC days</div>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Country</th>
-              <th class="num">Installs</th>
-              <th class="num">%</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${countriesBody}
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <div class="card kpi kpi-today">
+          <div class="kpi-head">
+            <span class="kpi-label">Today (UTC)</span>
+            <span class="badge badge-accent mono">${escapeHtml(todayUtc)}</span>
+          </div>
+          <div class="kpi-value mono accent">${escapeHtml(formatNumber(todayCount))}</div>
+          <div class="kpi-sub">Current UTC day</div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="30-day daily install trend">
+        <div class="section-head">
+          <h2 class="section-title">30-day daily trend (UTC)</h2>
+          <span id="chart-readout" class="readout mono">Hover or tap a bar</span>
+        </div>
+        <div class="chart-wrap">
+          ${chartSvg}
+        </div>
+      </section>
+
+      <section class="grid-2" aria-label="Install breakdowns">
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">Recent daily</h2>
+            <span class="badge mono">${escapeHtml(dailyRows.length)} ${dailyRows.length === 1 ? "day" : "days"}</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Date (UTC)</th>
+                <th class="num">Installs</th>
+                <th class="meter-cell">Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dailyBody}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">Top 10 countries</h2>
+            <span class="badge mono">of ${escapeHtml(formatNumber(total))}</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Country</th>
+                <th class="num">Installs</th>
+                <th class="num">%</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${countriesBody}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
 
     <footer class="footer mono">
-      <span>SOURCE: CLOUDFLARE D1 // INSTALLS</span>
-      <span>DEDUP: SHA-256(IP:DAY:SALT)</span>
+      <span>distral.app/install &middot; Cloudflare D1</span>
+      <span>SHA-256(ip:day:salt) &middot; Privacy-preserving</span>
     </footer>
-  </main>
+  </div>
 
   <div id="tooltip" class="tooltip mono" role="status" aria-live="polite" data-visible="false"></div>
 
   <script>
     (() => {
+      const root = document.documentElement;
+      const btn = document.querySelector("[data-theme-toggle]");
+      const system = matchMedia("(prefers-color-scheme: dark)");
+      if (btn) {
+        const nextTheme = () => (root.dataset.theme ?? (system.matches ? "dark" : "light")) === "dark" ? "light" : "dark";
+        const syncLabel = () => btn.setAttribute("aria-label", "Switch to " + nextTheme() + " theme");
+        syncLabel();
+        system.addEventListener("change", syncLabel);
+        btn.addEventListener("click", () => {
+          const theme = nextTheme();
+          root.dataset.theme = theme;
+          syncLabel();
+          try { localStorage.setItem("distral-landing-theme", theme); } catch {}
+          if (location.origin === "https://distral.app") {
+            try {
+              document.cookie = "distral_theme=" + theme + "; Domain=distral.app; Path=/; Secure; SameSite=Lax; Max-Age=31536000";
+            } catch {}
+          }
+        });
+      }
+
       const tip = document.getElementById("tooltip");
       const readout = document.getElementById("chart-readout");
       const defaultReadout = readout ? readout.textContent : "";
