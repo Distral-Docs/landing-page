@@ -2,6 +2,8 @@
 // Authenticated via ?key=<STATS_KEY> using constant-time SHA-256 comparison.
 // Missing or mismatched keys return a discreet 404 Not Found.
 
+import { SQL_CREATE_EVENTS } from "./installs.js";
+
 const BASE_SECURITY_HEADERS = {
   "Cache-Control": "no-store",
   "X-Content-Type-Options": "nosniff",
@@ -13,11 +15,20 @@ const BASE_SECURITY_HEADERS = {
 const HTML_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
-const SQL_TOTAL = "SELECT COUNT(*) AS total FROM installs;";
-const SQL_DAILY_30 =
-  "SELECT day, COUNT(*) AS count FROM installs GROUP BY day ORDER BY day DESC LIMIT 30;";
-const SQL_TOP_COUNTRIES =
-  "SELECT COALESCE(NULLIF(country, ''), 'XX') AS country, COUNT(*) AS count FROM installs GROUP BY COALESCE(NULLIF(country, ''), 'XX') ORDER BY count DESC LIMIT 10;";
+// A server counts once, on the first day it reported a finished install.
+const SQL_INSTALLS_BY_DAY = `SELECT day, COUNT(*) AS count
+  FROM (SELECT install_id, MIN(day) AS day FROM install_events WHERE event = 'install' GROUP BY install_id)
+  GROUP BY day ORDER BY day`;
+const SQL_COUNTRIES = `SELECT COALESCE(NULLIF(country, ''), 'XX') AS country, COUNT(DISTINCT install_id) AS count
+  FROM install_events WHERE event = 'install' GROUP BY 1 ORDER BY count DESC, country LIMIT 10`;
+const SQL_UPDATED = "SELECT COUNT(DISTINCT install_id) AS count FROM install_events WHERE event = 'update' AND day >= ?";
+const SQL_FIRST_DAY = "SELECT MIN(day) AS day FROM install_events";
+const SQL_DOWNLOADS = `SELECT COUNT(*) AS total,
+  COALESCE(SUM(ua LIKE 'curl/%' OR ua LIKE 'wget/%'), 0) AS command_line
+  FROM installs WHERE day >= ?`;
+
+const DAY_MS = 86_400_000;
+const WEEKS = 12;
 
 const GITHUB_REPO = "Distral-Docs/distral-app";
 const GITHUB_REPO_API = `https://api.github.com/repos/${GITHUB_REPO}`;
@@ -67,16 +78,21 @@ export async function handleInstallStats(request, env) {
     return plainResponse("Database unavailable\n", 503, isHead);
   }
 
-  let totalRes;
-  let dailyRes;
-  let countriesRes;
+  const now = new Date();
+  const updatedAt = now.toISOString();
+  const last30From = dayBefore(now, 29);
+
+  let results;
   let github;
   try {
-    [[totalRes, dailyRes, countriesRes], github] = await Promise.all([
+    [results, github] = await Promise.all([
       env.DB.batch([
-        env.DB.prepare(SQL_TOTAL),
-        env.DB.prepare(SQL_DAILY_30),
-        env.DB.prepare(SQL_TOP_COUNTRIES),
+        env.DB.prepare(SQL_CREATE_EVENTS),
+        env.DB.prepare(SQL_INSTALLS_BY_DAY),
+        env.DB.prepare(SQL_COUNTRIES),
+        env.DB.prepare(SQL_UPDATED).bind(last30From),
+        env.DB.prepare(SQL_FIRST_DAY),
+        env.DB.prepare(SQL_DOWNLOADS).bind(last30From),
       ]),
       fetchGitHubStats(env),
     ]);
@@ -85,37 +101,27 @@ export async function handleInstallStats(request, env) {
     return plainResponse("Failed to load install metrics\n", 500, isHead);
   }
 
-  const now = new Date();
-  const updatedAt = now.toISOString();
-  const todayUtc = updatedAt.slice(0, 10);
-
-  const dailyRows = (dailyRes?.results ?? []).map((row) => ({
-    day: String(row.day),
-    count: Number(row.count),
-  }));
-  const countryRows = (countriesRes?.results ?? []).map((row) => ({
-    country: String(row.country),
-    count: Number(row.count),
-  }));
-
-  const dayMap = new Map(dailyRows.map((row) => [row.day, row.count]));
-  const series30 = buildSeries30(now, dayMap);
-  const total = Number(totalRes?.results?.[0]?.total ?? 0);
-  const todayCount = dayMap.get(todayUtc) ?? 0;
-  const last7Days = series30.slice(-7).reduce((sum, entry) => sum + entry.count, 0);
+  const [, byDay, countries, updated, firstDay, downloads] = results.map((result) => result.results ?? []);
+  const metrics = {
+    updated_at: updatedAt,
+    counting_since: firstDay[0]?.day ?? null,
+    finished_installs: {
+      total: sumDays(byDay),
+      last_30_days: sumDays(byDay, last30From),
+      previous_30_days: sumDays(byDay, dayBefore(now, 59), dayBefore(now, 30)),
+      weekly: weeklySeries(now, byDay),
+      countries,
+    },
+    servers_updated_last_30_days: updated[0]?.count ?? 0,
+    downloads_last_30_days: {
+      command_line: downloads[0]?.command_line ?? 0,
+      browsers_and_bots: (downloads[0]?.total ?? 0) - (downloads[0]?.command_line ?? 0),
+    },
+    github,
+  };
 
   if (url.searchParams.get("format") === "json") {
-    const payload = {
-      updated_at: updatedAt,
-      total,
-      last_7_days: last7Days,
-      today: todayCount,
-      today_date: todayUtc,
-      daily: dailyRows,
-      countries: countryRows,
-      github,
-    };
-    return new Response(isHead ? null : JSON.stringify(payload, null, 2) + "\n", {
+    return new Response(isHead ? null : JSON.stringify(metrics, null, 2) + "\n", {
       status: 200,
       headers: {
         ...BASE_SECURITY_HEADERS,
@@ -124,19 +130,7 @@ export async function handleInstallStats(request, env) {
     });
   }
 
-  const html = renderDashboard({
-    updatedAt,
-    todayUtc,
-    total,
-    last7Days,
-    todayCount,
-    series30,
-    dailyRows,
-    countryRows,
-    github,
-  });
-
-  return new Response(isHead ? null : html, {
+  return new Response(isHead ? null : renderDashboard(metrics), {
     status: 200,
     headers: {
       ...BASE_SECURITY_HEADERS,
@@ -188,16 +182,22 @@ async function keysMatch(provided, expected) {
   return crypto.subtle.timingSafeEqual(providedHash, expectedHash);
 }
 
-function buildSeries30(now, dayMap) {
-  const series = [];
-  const y = now.getUTCFullYear();
-  const m = now.getUTCMonth();
-  const d = now.getUTCDate();
-  for (let offset = 29; offset >= 0; offset -= 1) {
-    const day = new Date(Date.UTC(y, m, d - offset)).toISOString().slice(0, 10);
-    series.push({ day, count: dayMap.get(day) ?? 0 });
-  }
-  return series;
+function dayBefore(now, days) {
+  return new Date(now.getTime() - days * DAY_MS).toISOString().slice(0, 10);
+}
+
+function sumDays(rows, from = "", to = "9999") {
+  return rows.reduce((sum, row) => (row.day >= from && row.day <= to ? sum + row.count : sum), 0);
+}
+
+// Seven-day periods ending today, so the newest bar covers as many days as the others.
+function weeklySeries(now, rows) {
+  return Array.from({ length: WEEKS }, (_, i) => {
+    const age = (WEEKS - 1 - i) * 7;
+    const from = dayBefore(now, age + 6);
+    const to = dayBefore(now, age);
+    return { from, to, count: sumDays(rows, from, to) };
+  });
 }
 
 function plainResponse(body, status, isHead) {
@@ -227,7 +227,21 @@ function formatUtcTimestamp(iso) {
   return iso.slice(0, 19).replace("T", " ") + " UTC";
 }
 
-function renderChartSvg(series30, todayUtc) {
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function shortDate(day) {
+  return `${MONTHS[Number(day.slice(5, 7)) - 1]} ${Number(day.slice(8))}`;
+}
+
+function weekLabel(week) {
+  return `${shortDate(week.from)} to ${shortDate(week.to)}`;
+}
+
+function plural(count, one, many) {
+  return `${formatNumber(count)} ${count === 1 ? one : many}`;
+}
+
+function renderChartSvg(weeks) {
   const width = 720;
   const height = 220;
   const padLeft = 44;
@@ -238,112 +252,84 @@ function renderChartSvg(series30, todayUtc) {
   const plotH = height - padTop - padBottom;
   const baseY = padTop + plotH;
 
-  const rawMax = series30.reduce((max, item) => (item.count > max ? item.count : max), 0);
-  const maxCount = Math.max(1, rawMax);
-  const slotW = plotW / series30.length;
-  const barW = Math.max(4, slotW - 5);
+  const highest = Math.max(1, ...weeks.map((week) => week.count));
+  // An even top keeps the middle gridline on a whole number.
+  const top = highest === 1 ? 1 : highest + (highest % 2);
+  const ticks = top === 1 ? [0, 1] : [0, top / 2, top];
+  const slotW = plotW / weeks.length;
+  const barW = 24;
 
-  const ticks = maxCount >= 2 ? [0, Math.round(maxCount / 2), maxCount] : [0, maxCount];
-  const uniqueTicks = [...new Set(ticks)];
-
-  const gridLines = uniqueTicks
+  const gridLines = ticks
     .map((tick) => {
-      const y = baseY - (tick / maxCount) * plotH;
-      const lineClass = tick === 0 ? "chart-grid-base" : "chart-grid-line";
+      const y = baseY - (tick / top) * plotH;
       return [
-        `<line class="${lineClass}" x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke-width="1"/>`,
-        `<text class="chart-axis-label" x="${padLeft - 10}" y="${(y + 3.5).toFixed(1)}" text-anchor="end">${escapeHtml(formatNumber(tick))}</text>`,
+        `<line class="${tick === 0 ? "chart-grid-base" : "chart-grid-line"}" x1="${padLeft}" y1="${y.toFixed(1)}" x2="${width - padRight}" y2="${y.toFixed(1)}" stroke-width="1"/>`,
+        `<text class="chart-axis-label" x="${padLeft - 10}" y="${(y + 3.5).toFixed(1)}" text-anchor="end">${formatNumber(tick)}</text>`,
       ].join("");
     })
     .join("");
 
-  const bars = series30
-    .map((entry, idx) => {
-      const slotX = padLeft + idx * slotW;
-      const barX = slotX + (slotW - barW) / 2;
-      const isToday = entry.day === todayUtc;
-      const label = `${entry.day} — ${formatNumber(entry.count)} ${entry.count === 1 ? "install" : "installs"}`;
-      let rect;
-      if (entry.count > 0) {
-        const barH = Math.max(4, (entry.count / maxCount) * plotH);
-        const barY = baseY - barH;
-        const rectClass = isToday ? "bar-rect bar-today" : "bar-rect";
-        rect = `<rect class="${rectClass}" x="${barX.toFixed(1)}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="2.5"/>`;
-      } else {
-        const rectClass = isToday ? "bar-rect bar-zero bar-today" : "bar-rect bar-zero";
-        rect = `<rect class="${rectClass}" x="${barX.toFixed(1)}" y="${(baseY - 2).toFixed(1)}" width="${barW.toFixed(1)}" height="2" rx="1"/>`;
-      }
-      const hit = `<rect x="${slotX.toFixed(1)}" y="${padTop}" width="${slotW.toFixed(1)}" height="${plotH}" fill="transparent"/>`;
-      return `<g class="bar-group" tabindex="0" role="img" aria-label="${escapeHtml(label)}" data-day="${escapeHtml(entry.day)}" data-count="${escapeHtml(entry.count)}"><title>${escapeHtml(label)}</title>${rect}${hit}</g>`;
+  const bars = weeks
+    .map((week, i) => {
+      const slotX = padLeft + i * slotW;
+      const x = slotX + (slotW - barW) / 2;
+      const label = `${weekLabel(week)}: ${plural(week.count, "install", "installs")}`;
+      const h = week.count > 0 ? Math.max(4, (week.count / top) * plotH) : 0;
+      const bar = h
+        ? `<path class="bar-rect" d="M${x} ${baseY}v${-(h - 4)}q0 -4 4 -4h${barW - 8}q4 0 4 4v${h - 4}z"/>`
+        : "";
+      // Every other label, counted back from the newest, so they fit on a phone.
+      const text = (weeks.length - 1 - i) % 2 === 0
+        ? `<text class="chart-axis-label" x="${(slotX + slotW / 2).toFixed(1)}" y="${height - 10}" text-anchor="middle">${shortDate(week.to)}</text>`
+        : "";
+      return `<g class="bar-group" tabindex="0" role="img" aria-label="${escapeHtml(label)}" data-label="${escapeHtml(label)}">${bar}<rect x="${slotX.toFixed(1)}" y="${padTop}" width="${slotW.toFixed(1)}" height="${plotH}" fill="transparent"/>${text}</g>`;
     })
     .join("");
 
-  const startDay = series30[0]?.day ?? "";
-  const midDay = series30[Math.floor((series30.length - 1) / 2)]?.day ?? "";
-  const endDay = series30[series30.length - 1]?.day ?? "";
-
-  const startX = padLeft + slotW / 2;
-  const midX = padLeft + (Math.floor((series30.length - 1) / 2) + 0.5) * slotW;
-  const endX = padLeft + (series30.length - 0.5) * slotW;
-
-  const xLabels = [
-    `<text class="chart-axis-label" x="${startX.toFixed(1)}" y="${height - 10}" text-anchor="start">${escapeHtml(startDay)}</text>`,
-    `<text class="chart-axis-label" x="${midX.toFixed(1)}" y="${height - 10}" text-anchor="middle">${escapeHtml(midDay)}</text>`,
-    `<text class="chart-axis-label chart-axis-today" x="${endX.toFixed(1)}" y="${height - 10}" text-anchor="end">${escapeHtml(endDay)}</text>`,
-  ].join("");
-
-  return `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="30-day unique installs bar chart" preserveAspectRatio="xMidYMid meet">${gridLines}${bars}${xLabels}</svg>`;
+  return `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="group" aria-label="Finished installs per week" preserveAspectRatio="xMidYMid meet">${gridLines}${bars}</svg>`;
 }
 
-function renderDashboard({
-  updatedAt,
-  todayUtc,
-  total,
-  last7Days,
-  todayCount,
-  series30,
-  dailyRows,
-  countryRows,
-  github,
-}) {
-  const maxDailyRow = dailyRows.reduce((max, row) => (row.count > max ? row.count : max), 1);
+function changeText({ last_30_days: current, previous_30_days: previous }, since, now) {
+  // Half a comparison period would make any start look like growth.
+  if (!since || since > dayBefore(now, 59)) return since ? `Counting since ${since}` : "No installs reported yet";
+  if (previous === 0) return "None in the 30 days before";
+  const change = Math.round(((current - previous) / previous) * 100);
+  return `${change > 0 ? "+" : ""}${change}% on the 30 days before (${formatNumber(previous)})`;
+}
 
-  const dailyBody = dailyRows.length
-    ? dailyRows
-        .map((row) => {
-          const pct = Math.max(0, Math.min(100, (row.count / maxDailyRow) * 100));
-          const isToday = row.day === todayUtc;
-          const barClass = isToday ? "meter-fill today" : "meter-fill";
-          return `<tr>
-            <td class="mono">${escapeHtml(row.day)}${isToday ? ' <span class="badge badge-accent">Today</span>' : ""}</td>
-            <td class="mono num">${escapeHtml(formatNumber(row.count))}</td>
-            <td class="meter-cell"><span class="meter-track" aria-hidden="true"><span class="${barClass}" style="width:${pct.toFixed(1)}%"></span></span></td>
-          </tr>`;
-        })
+function renderDashboard(metrics) {
+  const { finished_installs: installs, downloads_last_30_days: downloads, github } = metrics;
+  const since = metrics.counting_since;
+  const highestWeek = Math.max(1, ...installs.weekly.map((week) => week.count));
+
+  const weeksBody = installs.weekly
+    .toReversed()
+    .map(
+      (week) => `<tr>
+            <td class="mono">${weekLabel(week)}</td>
+            <td class="mono num">${formatNumber(week.count)}</td>
+            <td class="meter-cell"><span class="meter-track" aria-hidden="true"><span class="meter-fill" style="width:${((week.count / highestWeek) * 100).toFixed(1)}%"></span></span></td>
+          </tr>`,
+    )
+    .join("");
+
+  const countriesBody = installs.countries.length
+    ? installs.countries
+        .map(
+          (row) => `<tr>
+            <td><span class="country-chip mono">${row.country === "XX" ? "Unknown" : escapeHtml(row.country)}</span></td>
+            <td class="mono num">${formatNumber(row.count)}</td>
+            <td class="mono num muted">${((row.count / installs.total) * 100).toFixed(1)}%</td>
+          </tr>`,
+        )
         .join("")
-    : `<tr><td colspan="3" class="empty">No installs recorded yet.</td></tr>`;
+    : `<tr><td colspan="3" class="empty">No finished installs reported yet.</td></tr>`;
 
-  const countriesBody = countryRows.length
-    ? countryRows
-        .map((row) => {
-          const share = total > 0 ? ((row.count / total) * 100).toFixed(1) : "0.0";
-          return `<tr>
-            <td><span class="country-chip mono">${escapeHtml(row.country)}</span></td>
-            <td class="mono num">${escapeHtml(formatNumber(row.count))}</td>
-            <td class="mono num muted">${escapeHtml(share)}%</td>
-          </tr>`;
-        })
-        .join("")
-    : `<tr><td colspan="3" class="empty">No country data recorded yet.</td></tr>`;
-
-  const timestampLabel = formatUtcTimestamp(updatedAt);
-  const chartSvg = renderChartSvg(series30, todayUtc);
-  const starsValue = github?.stars !== null && github?.stars !== undefined ? formatNumber(github.stars) : "—";
-  const forksCount = typeof github?.forks === "number" ? github.forks : 0;
+  const timestampLabel = formatUtcTimestamp(metrics.updated_at);
+  const chartSvg = renderChartSvg(installs.weekly);
+  const starsValue = github.stars === null ? "—" : formatNumber(github.stars);
   const starsSub =
-    github?.stars !== null && github?.stars !== undefined
-      ? `${formatNumber(forksCount)} ${forksCount === 1 ? "fork" : "forks"} · cached 5m`
-      : "GitHub API unavailable";
+    github.stars === null ? "GitHub didn't answer" : plural(github.forks ?? 0, "fork", "forks");
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -633,7 +619,7 @@ function renderDashboard({
     position: relative;
     padding: 20px 22px 22px;
   }
-  .kpi-today::before {
+  .kpi-lead::before {
     content: "";
     position: absolute;
     top: 0;
@@ -662,17 +648,6 @@ function renderDashboard({
     color: var(--ink);
   }
   .kpi-value.accent { color: var(--accent); }
-  .kpi-value-star {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .star-icon {
-    width: 22px;
-    height: 22px;
-    color: var(--accent);
-    flex-shrink: 0;
-  }
   .badge-link {
     text-decoration: none;
     transition: color 0.15s, border-color 0.15s;
@@ -697,11 +672,6 @@ function renderDashboard({
     background: var(--bg3);
     border: 1px solid var(--line);
     white-space: nowrap;
-  }
-  .badge-accent {
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-color: transparent;
   }
   .section-head {
     display: flex;
@@ -748,29 +718,14 @@ function renderDashboard({
     font-size: 10px;
     fill: var(--mute);
   }
-  .chart-axis-today {
-    fill: var(--accent);
-    font-weight: 600;
-  }
   .bar-group { cursor: pointer; outline: none; }
   .bar-rect {
-    fill: var(--ink);
-    opacity: 0.78;
-    transition: fill 0.14s ease, opacity 0.14s ease;
-  }
-  .bar-rect.bar-zero {
-    fill: var(--line2);
-    opacity: 1;
-  }
-  .bar-rect.bar-today {
     fill: var(--accent);
-    opacity: 1;
+    transition: opacity 0.14s ease;
   }
   .bar-group:hover .bar-rect,
-  .bar-group:focus .bar-rect {
-    fill: var(--accent);
-    opacity: 1;
-  }
+  .bar-group:focus .bar-rect { opacity: 0.7; }
+  .bar-group:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tooltip {
     position: fixed;
     top: 0;
@@ -841,27 +796,18 @@ function renderDashboard({
     display: block;
     height: 100%;
     border-radius: 6px;
-    background: var(--ink);
-    opacity: 0.78;
-  }
-  .meter-fill.today {
     background: var(--accent);
-    opacity: 1;
   }
-  td .badge { margin-left: 8px; }
   .empty {
     color: var(--mute);
     padding: 22px;
   }
-  .footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 16px;
-    padding: 6px 4px 0;
-    font-size: 12px;
-    color: var(--faint);
-  }
+  .stack { display: grid; gap: 16px; }
+  .method { margin: 0; padding: 16px 22px 20px; font-size: 13px; }
+  .method dt { font-weight: 600; color: var(--ink); }
+  .method dd { margin: 2px 0 12px; color: var(--mute); }
+  .method dd:last-child { margin-bottom: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (max-width: 900px) {
     .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -879,6 +825,7 @@ function renderDashboard({
   }
   @media (max-width: 560px) {
     .kpis { grid-template-columns: 1fr; gap: 12px; }
+    .chart-axis-label { font-size: 20px; }
   }
 </style>
 </head>
@@ -904,48 +851,41 @@ function renderDashboard({
 
     <main class="shell" style="gap:20px;margin:0;max-width:none;">
       <div class="page-intro">
-        <div class="kick">Self-hosted installer telemetry</div>
+        <div class="kick">Self-hosted Distral Docs</div>
         <h1 class="page-title">Install Metrics</h1>
-        <p class="page-sub">Daily IP-deduplicated counts from <span class="mono">distral.app/install</span></p>
+        <p class="page-sub">Servers that were installed and started successfully</p>
       </div>
 
       <section class="kpis" aria-label="Key metrics">
-        <div class="card kpi">
-          <div class="kpi-head">
-            <span class="kpi-label">All-time unique</span>
-          </div>
-          <div class="kpi-value mono">${escapeHtml(formatNumber(total))}</div>
-          <div class="kpi-sub">Total deduplicated rows</div>
+        <div class="card kpi kpi-lead">
+          <div class="kpi-head"><span class="kpi-label">Finished installs</span></div>
+          <div class="kpi-value mono accent">${formatNumber(installs.total)}</div>
+          <div class="kpi-sub">${since ? `All time, counting since ${escapeHtml(since)}` : "No installs reported yet"}</div>
         </div>
         <div class="card kpi">
-          <div class="kpi-head">
-            <span class="kpi-label">Last 7 days</span>
-          </div>
-          <div class="kpi-value mono">${escapeHtml(formatNumber(last7Days))}</div>
-          <div class="kpi-sub">Trailing 7 UTC days</div>
+          <div class="kpi-head"><span class="kpi-label">Last 30 days</span></div>
+          <div class="kpi-value mono">${formatNumber(installs.last_30_days)}</div>
+          <div class="kpi-sub">${escapeHtml(changeText(installs, since, new Date(metrics.updated_at)))}</div>
         </div>
-        <div class="card kpi kpi-today">
-          <div class="kpi-head">
-            <span class="kpi-label">Today (UTC)</span>
-            <span class="badge badge-accent mono">${escapeHtml(todayUtc)}</span>
-          </div>
-          <div class="kpi-value mono accent">${escapeHtml(formatNumber(todayCount))}</div>
-          <div class="kpi-sub">Current UTC day</div>
+        <div class="card kpi">
+          <div class="kpi-head"><span class="kpi-label">Servers updated</span></div>
+          <div class="kpi-value mono">${formatNumber(metrics.servers_updated_last_30_days)}</div>
+          <div class="kpi-sub">Ran the installer again, last 30 days</div>
         </div>
         <div class="card kpi">
           <div class="kpi-head">
             <span class="kpi-label">GitHub stars</span>
             <a class="badge badge-link mono" href="${escapeHtml(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">distral-app &#8599;</a>
           </div>
-          <div class="kpi-value mono kpi-value-star"><svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.25l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.15l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.25z"/></svg>${escapeHtml(starsValue)}</div>
+          <div class="kpi-value mono">${escapeHtml(starsValue)}</div>
           <div class="kpi-sub">${escapeHtml(starsSub)}</div>
         </div>
       </section>
 
-      <section class="card" aria-label="30-day daily install trend">
+      <section class="card" aria-label="Finished installs per week">
         <div class="section-head">
-          <h2 class="section-title">30-day daily trend (UTC)</h2>
-          <span id="chart-readout" class="readout mono">Hover or tap a bar</span>
+          <h2 class="section-title">Finished installs per week</h2>
+          <span id="chart-readout" class="readout mono">Last ${WEEKS} weeks</span>
         </div>
         <div class="chart-wrap">
           ${chartSvg}
@@ -954,49 +894,54 @@ function renderDashboard({
 
       <section class="grid-2" aria-label="Install breakdowns">
         <div class="card">
-          <div class="section-head">
-            <h2 class="section-title">Recent daily</h2>
-            <span class="badge mono">${escapeHtml(dailyRows.length)} ${dailyRows.length === 1 ? "day" : "days"}</span>
-          </div>
+          <div class="section-head"><h2 class="section-title">By week</h2></div>
           <table>
             <thead>
               <tr>
-                <th>Date (UTC)</th>
+                <th>Seven days (UTC)</th>
                 <th class="num">Installs</th>
-                <th class="meter-cell">Share</th>
+                <th class="meter-cell"><span class="sr-only">Compared with the highest week</span></th>
               </tr>
             </thead>
             <tbody>
-              ${dailyBody}
+              ${weeksBody}
             </tbody>
           </table>
         </div>
 
-        <div class="card">
-          <div class="section-head">
-            <h2 class="section-title">Top 10 countries</h2>
-            <span class="badge mono">of ${escapeHtml(formatNumber(total))}</span>
+        <div class="stack">
+          <div class="card">
+            <div class="section-head"><h2 class="section-title">Top countries</h2></div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Country</th>
+                  <th class="num">Installs</th>
+                  <th class="num">Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${countriesBody}
+              </tbody>
+            </table>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Country</th>
-                <th class="num">Installs</th>
-                <th class="num">%</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${countriesBody}
-            </tbody>
-          </table>
+
+          <div class="card">
+            <div class="section-head"><h2 class="section-title">How this is counted</h2></div>
+            <dl class="method">
+              <dt>Finished install</dt>
+              <dd>The installer reports once the new server answers. Each server has a random ID and counts once, however often the installer runs.</dd>
+              <dt>Not included</dt>
+              <dd>Installs before counting began, people who opted out, automated test runs, builds from source and installs straight from GitHub.</dd>
+              <dt>Limits</dt>
+              <dd>Reports aren't signed, so they can be faked. One internet address can add at most 20 a day.</dd>
+              <dt>Script downloads, last 30 days</dt>
+              <dd>${formatNumber(downloads.command_line)} from the command line and ${formatNumber(downloads.browsers_and_bots)} from browsers and bots, one per address per day. A download doesn't mean an install, so none are in the numbers above.</dd>
+            </dl>
+          </div>
         </div>
       </section>
     </main>
-
-    <footer class="footer mono">
-      <span>distral.app/install &middot; Cloudflare D1</span>
-      <span>SHA-256(ip:day:salt) &middot; Privacy-preserving</span>
-    </footer>
   </div>
 
   <div id="tooltip" class="tooltip mono" role="status" aria-live="polite" data-visible="false"></div>
@@ -1029,12 +974,6 @@ function renderDashboard({
       const defaultReadout = readout ? readout.textContent : "";
       const groups = document.querySelectorAll(".bar-group");
 
-      function formatText(el) {
-        const day = el.getAttribute("data-day") || "";
-        const count = Number(el.getAttribute("data-count") || "0");
-        return day + " — " + count.toLocaleString("en-US") + (count === 1 ? " install" : " installs");
-      }
-
       function placeTip(x, y, text) {
         tip.textContent = text;
         tip.setAttribute("data-visible", "true");
@@ -1047,7 +986,7 @@ function renderDashboard({
       }
 
       function showForGroup(el, ev) {
-        const text = formatText(el);
+        const text = el.dataset.label;
         if (readout) readout.textContent = text;
         if (ev && typeof ev.clientX === "number" && (ev.clientX || ev.clientY)) {
           placeTip(ev.clientX, ev.clientY, text);
