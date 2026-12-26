@@ -10,16 +10,16 @@ const INSTALLER_URL =
   "https://raw.githubusercontent.com/Distral-Docs/distral-app/main/install.sh";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     if (pathname === "/install" || pathname === "/install.sh") {
-      return installer(request);
+      return installer(request, env, ctx);
     }
     return env.ASSETS.fetch(request);
   },
 };
 
-async function installer(request) {
+async function installer(request, env, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed\n", { status: 405, headers: { Allow: "GET, HEAD" } });
   }
@@ -36,10 +36,35 @@ async function installer(request) {
       { status: 502, headers: textHeaders("no-store") },
     );
   }
+  if (request.method === "GET") {
+    ctx.waitUntil(recordInstall(request, env));
+  }
   return new Response(request.method === "HEAD" ? null : upstream.body, {
     status: 200,
     headers: textHeaders("public, max-age=300"),
   });
+}
+
+async function recordInstall(request, env) {
+  try {
+    if (!env.DB || !env.HASH_SALT) return;
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const day = new Date().toISOString().slice(0, 10);
+    const encoded = new TextEncoder().encode(`${ip}:${day}:${env.HASH_SALT}`);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", encoded);
+    const ipHash = Array.from(new Uint8Array(hashBuffer), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
+    const ua = (request.headers.get("User-Agent") || "").slice(0, 256);
+    const country = request.cf?.country || null;
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO installs (day, ip_hash, ua, country) VALUES (?, ?, ?, ?)",
+    )
+      .bind(day, ipHash, ua, country)
+      .run();
+  } catch (err) {
+    console.error(JSON.stringify({ event: "install_track_error", error: String(err) }));
+  }
 }
 
 function textHeaders(cacheControl) {

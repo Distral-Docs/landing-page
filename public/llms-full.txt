@@ -140,7 +140,7 @@ Voice note: Works via Distral's built-in mobile Web/PWA Voice Capture button on 
 curl -fsSL https://distral.app/install | bash
 ```
 
-Requires only Docker. Installs into `~/distral-docs`, pulls the signed multi-arch image (`ghcr.io/distral-docs/distral-app`), starts the server on port 3333, and prints first-run setup details.
+Requires only Docker. Installs into `~/distral-docs`, pulls the signed multi-arch image (`registry.distral.app/distral-docs/distral-app`), starts the server on port 3333, and prints first-run setup details.
 
 ---
 
