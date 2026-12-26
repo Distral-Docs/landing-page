@@ -28,21 +28,11 @@ export async function handleInstallStats(request, env) {
   const providedKey = url.searchParams.get("key");
   const isHead = request.method === "HEAD";
 
-  if (!env.STATS_KEY || !providedKey || !(await keysMatch(providedKey, env.STATS_KEY))) {
+  if (!env.STATS_KEY || !providedKey) {
     return plainResponse("Not Found\n", 404, isHead);
   }
 
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    return new Response("Method not allowed\n", {
-      status: 405,
-      headers: {
-        ...BASE_SECURITY_HEADERS,
-        "Content-Type": "text/plain; charset=utf-8",
-        Allow: "GET, HEAD",
-      },
-    });
-  }
-
+  // Before the key is checked, so that wrong keys count towards the limit too.
   if (env.STATS_RATE_LIMITER) {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     const { success } = await env.STATS_RATE_LIMITER.limit({ key: `install-stats:${ip}` });
@@ -56,6 +46,21 @@ export async function handleInstallStats(request, env) {
         },
       });
     }
+  }
+
+  if (!(await keysMatch(providedKey, env.STATS_KEY))) {
+    return plainResponse("Not Found\n", 404, isHead);
+  }
+
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method not allowed\n", {
+      status: 405,
+      headers: {
+        ...BASE_SECURITY_HEADERS,
+        "Content-Type": "text/plain; charset=utf-8",
+        Allow: "GET, HEAD",
+      },
+    });
   }
 
   if (!env.DB) {
