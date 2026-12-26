@@ -932,7 +932,7 @@ function renderDashboard(metrics) {
               <dt>Finished install</dt>
               <dd>The installer reports once the new server answers. Each server has a random ID and counts once, however often the installer runs.</dd>
               <dt>Not included</dt>
-              <dd>Installs before counting began, people who opted out, automated test runs, builds from source and installs straight from GitHub.</dd>
+              <dd>Installs before counting began, people who opted out, automated test runs, builds from source and images from other registries.</dd>
               <dt>Limits</dt>
               <dd>Reports aren't signed, so they can be faked. One internet address can add at most 20 a day.</dd>
               <dt>Script downloads, last 30 days</dt>
