@@ -19,6 +19,10 @@ const SQL_DAILY_30 =
 const SQL_TOP_COUNTRIES =
   "SELECT COALESCE(NULLIF(country, ''), 'XX') AS country, COUNT(*) AS count FROM installs GROUP BY COALESCE(NULLIF(country, ''), 'XX') ORDER BY count DESC LIMIT 10;";
 
+const GITHUB_REPO = "Distral-Docs/distral-app";
+const GITHUB_REPO_API = `https://api.github.com/repos/${GITHUB_REPO}`;
+const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO}`;
+
 export async function handleInstallStats(request, env) {
   const url = new URL(request.url);
   const providedKey = url.searchParams.get("key");
@@ -46,11 +50,15 @@ export async function handleInstallStats(request, env) {
   let totalRes;
   let dailyRes;
   let countriesRes;
+  let github;
   try {
-    [totalRes, dailyRes, countriesRes] = await env.DB.batch([
-      env.DB.prepare(SQL_TOTAL),
-      env.DB.prepare(SQL_DAILY_30),
-      env.DB.prepare(SQL_TOP_COUNTRIES),
+    [[totalRes, dailyRes, countriesRes], github] = await Promise.all([
+      env.DB.batch([
+        env.DB.prepare(SQL_TOTAL),
+        env.DB.prepare(SQL_DAILY_30),
+        env.DB.prepare(SQL_TOP_COUNTRIES),
+      ]),
+      fetchGitHubStats(env),
     ]);
   } catch (err) {
     console.error(JSON.stringify({ event: "install_stats_error", error: String(err) }));
@@ -85,6 +93,7 @@ export async function handleInstallStats(request, env) {
       today_date: todayUtc,
       daily: dailyRows,
       countries: countryRows,
+      github,
     };
     return new Response(isHead ? null : JSON.stringify(payload, null, 2) + "\n", {
       status: 200,
@@ -104,6 +113,7 @@ export async function handleInstallStats(request, env) {
     series30,
     dailyRows,
     countryRows,
+    github,
   });
 
   return new Response(isHead ? null : html, {
@@ -115,6 +125,37 @@ export async function handleInstallStats(request, env) {
       "Content-Security-Policy": HTML_CSP,
     },
   });
+}
+
+async function fetchGitHubStats(env) {
+  const fallback = { repo: GITHUB_REPO, stars: null, forks: null };
+  try {
+    const headers = {
+      "User-Agent": "distral-landing-worker",
+      Accept: "application/vnd.github+json",
+    };
+    if (env.GITHUB_TOKEN) {
+      headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
+    }
+    const res = await fetch(GITHUB_REPO_API, {
+      headers,
+      cf: { cacheTtl: 300, cacheEverything: true },
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) {
+      console.error(JSON.stringify({ event: "github_stars_error", status: res.status }));
+      return fallback;
+    }
+    const data = await res.json();
+    return {
+      repo: GITHUB_REPO,
+      stars: typeof data?.stargazers_count === "number" ? data.stargazers_count : null,
+      forks: typeof data?.forks_count === "number" ? data.forks_count : null,
+    };
+  } catch (err) {
+    console.error(JSON.stringify({ event: "github_stars_error", error: String(err) }));
+    return fallback;
+  }
 }
 
 async function keysMatch(provided, expected) {
@@ -242,6 +283,7 @@ function renderDashboard({
   series30,
   dailyRows,
   countryRows,
+  github,
 }) {
   const maxDailyRow = dailyRows.reduce((max, row) => (row.count > max ? row.count : max), 1);
 
@@ -275,6 +317,12 @@ function renderDashboard({
 
   const timestampLabel = formatUtcTimestamp(updatedAt);
   const chartSvg = renderChartSvg(series30, todayUtc);
+  const starsValue = github?.stars !== null && github?.stars !== undefined ? formatNumber(github.stars) : "—";
+  const forksCount = typeof github?.forks === "number" ? github.forks : 0;
+  const starsSub =
+    github?.stars !== null && github?.stars !== undefined
+      ? `${formatNumber(forksCount)} ${forksCount === 1 ? "fork" : "forks"} · cached 5m`
+      : "GitHub API unavailable";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -441,14 +489,15 @@ function renderDashboard({
     text-decoration: none;
     white-space: nowrap;
   }
-  .brand-link img { width: 28px; height: 28px; display: block; }
-  .mk-d { display: none; }
+  .brand-link img { width: 28px; height: 28px; }
+  .brand-link img.mk-l { display: block; }
+  .brand-link img.mk-d { display: none; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .mk-l { display: none; }
-    :root:not([data-theme="light"]) .mk-d { display: block; }
+    :root:not([data-theme="light"]) .brand-link img.mk-l { display: none; }
+    :root:not([data-theme="light"]) .brand-link img.mk-d { display: block; }
   }
-  :root[data-theme="dark"] .mk-l { display: none; }
-  :root[data-theme="dark"] .mk-d { display: block; }
+  :root[data-theme="dark"] .brand-link img.mk-l { display: none; }
+  :root[data-theme="dark"] .brand-link img.mk-d { display: block; }
   .nav-pill {
     display: inline-flex;
     align-items: center;
@@ -556,7 +605,7 @@ function renderDashboard({
   }
   .kpis {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
   .kpi {
@@ -592,6 +641,25 @@ function renderDashboard({
     color: var(--ink);
   }
   .kpi-value.accent { color: var(--accent); }
+  .kpi-value-star {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .star-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .badge-link {
+    text-decoration: none;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .badge-link:hover {
+    color: var(--ink);
+    border-color: var(--line2);
+  }
   .kpi-sub {
     margin-top: 8px;
     font-size: 12px;
@@ -773,6 +841,9 @@ function renderDashboard({
     font-size: 12px;
     color: var(--faint);
   }
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 760px) {
     .grid-2 { grid-template-columns: 1fr; }
     .topbar { border-radius: 20px; padding: 10px 12px 10px 14px; }
@@ -781,10 +852,12 @@ function renderDashboard({
   }
   @media (max-width: 680px) {
     body { padding: 12px 10px 36px; }
-    .kpis { grid-template-columns: 1fr; gap: 12px; }
     .kpi { padding: 18px; }
     .topbar-right { width: 100%; justify-content: space-between; }
     .meter-cell { width: 28%; }
+  }
+  @media (max-width: 560px) {
+    .kpis { grid-template-columns: 1fr; gap: 12px; }
   }
 </style>
 </head>
@@ -837,6 +910,14 @@ function renderDashboard({
           </div>
           <div class="kpi-value mono accent">${escapeHtml(formatNumber(todayCount))}</div>
           <div class="kpi-sub">Current UTC day</div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-head">
+            <span class="kpi-label">GitHub stars</span>
+            <a class="badge badge-link mono" href="${escapeHtml(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">distral-app &#8599;</a>
+          </div>
+          <div class="kpi-value mono kpi-value-star"><svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.25l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.15l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.25z"/></svg>${escapeHtml(starsValue)}</div>
+          <div class="kpi-sub">${escapeHtml(starsSub)}</div>
         </div>
       </section>
 
