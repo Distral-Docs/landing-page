@@ -3,12 +3,12 @@
   "name": "distral-landing",
   "compatibility_date": "2026-12-25",
   // Static assets, plus a small script for the paths in run_worker_first
-  // (the /install self-host installer, see src/worker.js).
+  // (/install self-host installer and /install-stats dashboard, see src/worker.js).
   "main": "src/worker.js",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/install", "/install.sh"],
+    "run_worker_first": ["/install", "/install.sh", "/install-stats"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },

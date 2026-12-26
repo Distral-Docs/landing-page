@@ -6,6 +6,9 @@
 // so people can run:  curl -fsSL https://distral.app/install | bash
 // It is proxied (not redirected) so the URL people see stays on distral.app,
 // and it always matches install.sh on main.
+// /install-stats serves a private, STATS_KEY-protected D1 metrics dashboard.
+import { handleInstallStats } from "./stats.js";
+
 const INSTALLER_URL =
   "https://raw.githubusercontent.com/Distral-Docs/distral-app/main/install.sh";
 
@@ -14,6 +17,9 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname === "/install" || pathname === "/install.sh") {
       return installer(request, env, ctx);
+    }
+    if (pathname === "/install-stats") {
+      return handleInstallStats(request, env);
     }
     return env.ASSETS.fetch(request);
   },
