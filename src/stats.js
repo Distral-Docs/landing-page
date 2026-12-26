@@ -43,6 +43,21 @@ export async function handleInstallStats(request, env) {
     });
   }
 
+  if (env.STATS_RATE_LIMITER) {
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const { success } = await env.STATS_RATE_LIMITER.limit({ key: `install-stats:${ip}` });
+    if (!success) {
+      return new Response(isHead ? null : "Too Many Requests\n", {
+        status: 429,
+        headers: {
+          ...BASE_SECURITY_HEADERS,
+          "Content-Type": "text/plain; charset=utf-8",
+          "Retry-After": "60",
+        },
+      });
+    }
+  }
+
   if (!env.DB) {
     return plainResponse("Database unavailable\n", 503, isHead);
   }
@@ -120,6 +135,7 @@ export async function handleInstallStats(request, env) {
     status: 200,
     headers: {
       ...BASE_SECURITY_HEADERS,
+      "Cache-Control": "private, max-age=15",
       "Content-Type": "text/html; charset=utf-8",
       "X-Frame-Options": "DENY",
       "Content-Security-Policy": HTML_CSP,
