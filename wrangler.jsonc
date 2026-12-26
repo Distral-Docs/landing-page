@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "distral-landing",
-  "compatibility_date": "2026-12-16",
+  "compatibility_date": "2026-12-25",
   // Static assets, plus a small script for the paths in run_worker_first
   // (the /install self-host installer, see src/worker.js).
   "main": "src/worker.js",
@@ -11,6 +11,19 @@
     "run_worker_first": ["/install", "/install.sh"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "install_metrics",
+      "database_id": "d8c88e9e-06bc-4c92-9ec6-166088f2a1b1"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   },
   // www.distral.app is served by redirect/ (301 to the apex).
   "routes": [
