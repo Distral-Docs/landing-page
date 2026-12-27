@@ -1,6 +1,6 @@
 # Distral Docs — Complete Reference (llms-full.txt)
 
-> Distral Docs is an open-source (Apache-2.0), self-hosted knowledge base and MCP server that gives AI assistants and coding agents one shared, versioned memory stored as plain Markdown files in a Git repository you own.
+> Distral Docs is an open-source (Apache-2.0), self-hosted, vendor-neutral memory layer and MCP server. It gives AI assistants and coding agents one portable, versioned memory, stored as plain Markdown files in a Git repository you own, so switching models or tools does not mean starting over.
 
 Website: https://distral.app/
 Short summary: https://distral.app/llms.txt
@@ -13,9 +13,9 @@ Current released version documented here: v0.24.0 (December 2026)
 
 ## 1. What Distral Docs Is (and What It Replaces)
 
-Teams work across multiple AI assistants and coding agents (Claude, ChatGPT, Gemini, Cursor, Claude Code, Codex, Antigravity, OpenCode, Windsurf, Warp, JetBrains, Copilot, Perplexity, Grok, DeepSeek, Meta AI). Each assistant learns decisions, constraints, and environment facts that end up trapped in isolated chat histories.
+Teams work across multiple AI assistants and coding agents (Claude, ChatGPT, Gemini, Cursor, Claude Code, Codex, Antigravity, OpenCode, Windsurf, Warp, JetBrains, Copilot, Perplexity, Grok, DeepSeek, Meta AI). Each assistant learns decisions, constraints, and environment facts that end up trapped in that vendor's own chat history and memory. Teams that use two or more tools get split context, and moving to a better model means teaching it everything again. Coding agents widen the gap, because they change code faster than people document it.
 
-Distral Docs is a model-agnostic, MCP-first knowledge layer where:
+Distral Docs is a vendor-neutral, MCP-first memory layer where you own the context and can change the model:
 - Your existing AI assistant does the thinking (Distral runs no mandatory proprietary LLM).
 - Every approved decision, spec, runbook, or brainstorm becomes a plain Markdown file with typed YAML frontmatter committed to a Git repository you own.
 - Multiple agents can read and write concurrently without overwriting people's work or silently superseding verified facts.
