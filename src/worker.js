@@ -2,17 +2,17 @@
 // listed in run_worker_first (wrangler.jsonc); everything else is served from
 // public/ without invoking it.
 //
-// /install and /install.sh serve the self-host installer from the product repo,
+// /install and /install.sh serve the self-host installer from a pinned release tag
+// of Distral-Docs/distral-app (synced automatically by scripts/sync-release-version.mjs),
 // so people can run:  curl -fsSL https://distral.app/install | bash
-// It is proxied (not redirected) so the URL people see stays on distral.app,
-// and it always matches install.sh on main.
+// It is proxied (not redirected) so the URL people see stays on distral.app.
 // /install/done is where install.sh reports that an install finished.
 // /install-stats serves a private, STATS_KEY-protected D1 metrics dashboard.
 import { handleInstallDone, recordDownload } from "./installs.js";
 import { handleInstallStats } from "./stats.js";
 
-const INSTALLER_URL =
-  "https://raw.githubusercontent.com/Distral-Docs/distral-app/main/install.sh";
+export const INSTALLER_TAG = "v0.28.0";
+const INSTALLER_URL = `https://raw.githubusercontent.com/Distral-Docs/distral-app/${INSTALLER_TAG}/install.sh`;
 
 export default {
   async fetch(request, env, ctx) {

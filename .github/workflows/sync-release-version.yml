@@ -67,7 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
-          git add site/schema.mjs public/llms.txt public/llms-full.txt public/
+          git add site/schema.mjs src/worker.js public/llms.txt public/llms-full.txt public/
           git commit -m "$title"
           git push --force origin "$branch"
           pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')"
