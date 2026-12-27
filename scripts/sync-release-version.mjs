@@ -44,14 +44,21 @@ let changed = 0;
 if (replaceFile('site/schema.mjs', (s) => s.replace(/softwareVersion:\s*'\d+\.\d+\.\d+'/, `softwareVersion: '${version}'`))) {
   changed += 1;
 }
-if (replaceFile('public/llms.txt', (s) => s.replace(/`v\d+\.\d+\.\d+` exposes \*\*33 built-in MCP tools\*\*/, `\`v${version}\` exposes **33 built-in MCP tools**`))) {
+if (replaceFile('src/worker.js', (s) => s.replace(/export const INSTALLER_TAG = "v\d+\.\d+\.\d+";/, `export const INSTALLER_TAG = "v${version}";`))) {
+  changed += 1;
+}
+if (
+  replaceFile('public/llms.txt', (s) =>
+    s.replace(/`v\d+\.\d+\.\d+` exposes \*\*(\d+) built-in MCP tools\*\*/, `\`v${version}\` exposes **$1 built-in MCP tools**`),
+  )
+) {
   changed += 1;
 }
 if (
   replaceFile('public/llms-full.txt', (s) =>
     s
       .replace(/Current released version documented here: v\d+\.\d+\.\d+/, `Current released version documented here: v${version}`)
-      .replace(/## 5\. MCP Endpoint & 33-Tool Catalog \(v\d+\.\d+\.\d+\)/, `## 5. MCP Endpoint & 33-Tool Catalog (v${version})`),
+      .replace(/## 5\. MCP Endpoint & (\d+)-Tool Catalog \(v\d+\.\d+\.\d+\)/, `## 5. MCP Endpoint & $1-Tool Catalog (v${version})`),
   )
 ) {
   changed += 1;
