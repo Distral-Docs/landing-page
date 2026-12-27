@@ -12,10 +12,10 @@ export const pages = [
     path: '/',
     file: 'index.html',
     kind: 'home',
-    title: 'Distral Docs: self-hosted MCP knowledge base for AI assistants',
-    description: 'Distral Docs is an open-source, self-hosted MCP server and wiki. Claude, ChatGPT, Cursor and Claude Code read and write one Git repo of Markdown pages.',
+    title: 'Distral Docs: portable memory for AI assistants and coding agents',
+    description: 'Vendor-neutral memory for Claude, ChatGPT, Gemini and Cursor. Open source and self-hosted: Markdown in a Git repo you own, shared with every agent over MCP.',
     socialTitle: 'Distral Docs: one memory for every AI assistant and coding agent',
-    socialDescription: "An open-source, self-hosted MCP server and wiki. Your assistants and coding agents read and write one Git repo of Markdown pages, and agents can't overwrite your team's work.",
+    socialDescription: 'Switch AI models without losing your context. Open-source, self-hosted, vendor-neutral memory that every assistant and coding agent shares over MCP, kept as Markdown in a Git repo you own.',
   },
   {
     path: '/compare/distral-vs-notion',
