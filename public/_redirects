@@ -1,3 +1,8 @@
 # Temporary (302), so /docs can become real pages here later.
 /docs https://github.com/Distral-Docs/distral-app/tree/main/docs 302
 /docs/ https://github.com/Distral-Docs/distral-app/tree/main/docs 302
+# The old addresses of these pages, still in Google. Cloudflare would add the slash with a 307,
+# which search engines read as temporary; a 301 tells them the page moved.
+/privacy /privacy/ 301
+/support /support/ 301
+/terms /terms/ 301

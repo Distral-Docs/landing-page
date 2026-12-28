@@ -87,6 +87,14 @@ for (const [path, page] of html) {
   }
 }
 
+// Pages with a final slash need a 301 from the address without it, or Cloudflare answers with a temporary 307.
+const redirects = readFileSync(join(dir, '_redirects'), 'utf8').split('\n').map((line) => line.trim().split(/\s+/).join(' '));
+for (const path of indexable) {
+  if (path === '/' || !path.endsWith('/')) continue;
+  const rule = `${path.slice(0, -1)} ${path} 301`;
+  if (!redirects.includes(rule)) problems.push(`_redirects is missing "${rule}"`);
+}
+
 const robots = readFileSync(join(dir, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap');
 for (const file of ['llms.txt', 'llms-full.txt']) {
