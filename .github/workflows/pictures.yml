@@ -42,13 +42,16 @@ jobs:
           git log -1 --format='%h %s'
           npm ci
           npx playwright install --with-deps chromium
-          npm run build
+          if [ -z "$SITE_AFTER" ]; then npm run build; fi
       - name: Take the pictures
         run: |
-          rm -rf pics/out
-          (cd app && npx tsx ../pics/scene.mts ../pics/out)
-          node pics/site.mjs app pics/out before site-before/public https://github.com/Distral-Docs/distral-app
-          if [ -n "$SITE_AFTER" ]; then node pics/site.mjs app pics/out after site-after/public "${README_AFTER:--}"; fi
+          if [ -n "$SITE_AFTER" ]; then
+            node pics/site.mjs app pics/out after site-after/public "${README_AFTER:--}"
+          else
+            rm -rf pics/out
+            (cd app && npx tsx ../pics/scene.mts ../pics/out)
+            node pics/site.mjs app pics/out before site-before/public https://github.com/Distral-Docs/distral-app
+          fi
       - name: Keep them on this branch
         working-directory: pics
         run: |
