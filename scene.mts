@@ -11,10 +11,10 @@ const { Assistant } = await load('e2e/simulation/lib/assistant.ts');
 const out = path.resolve(process.argv[2] ?? 'out');
 fs.mkdirSync(out, { recursive: true });
 
-const office = await openOffice('Northwind', 'northwind.example', { handle: 'maya', name: 'Maya Okafor' });
-const { server, owner: maya, addPerson, mintToken } = office;
+const office = await openOffice('Northwind', 'northwind.example', { handle: 'lena', name: 'Lena Fischer' });
+const { server, owner: lena, addPerson, mintToken } = office;
 const sam = await addPerson('sam', 'Sam Lindqvist');
-const claude = await Assistant.withSignIn(server.url, 'Claude', maya.email, 'https://claude.ai/api/mcp/auth_callback');
+const claude = await Assistant.withSignIn(server.url, 'Claude', lena.email, 'https://claude.ai/api/mcp/auth_callback');
 const claudeCode = await Assistant.withToken(server.url, 'Claude Code', (await mintToken('Claude Code', { subject: sam.email })).token);
 
 const write = (who: any, page_path: string, title: string, page_type: string, content_markdown: string, extra = {}) =>
@@ -35,7 +35,6 @@ Sessions live on our server. The browser only holds a random ID, so we can sign 
 flowchart LR
   A[Browser] -->|session ID| B[API]
   B --> C[(Session store)]
-  B --> D[Your data]
 \`\`\`
 
 ## What we decided
@@ -50,24 +49,25 @@ flowchart LR
 - **Sessions in Redis:** one more thing to run and back up.
 `);
 
-const { comment } = await maya.must('POST', '/api/comments', {
+const { comment } = await lena.must('POST', '/api/comments', {
   page_path: PAGE, section_heading: 'What we decided', quote_text: 'Sign-ins last 30 days',
   body: 'Does the mobile app follow this too, @claude-code?',
 });
-await claudeCode.must('add_comment', { reply_to: comment.id, body: 'It does since this morning. I moved it to the same 30 days and updated [[engineering/mobile-app|Mobile app]].' });
+await claudeCode.must('add_comment', { reply_to: comment.id, body: 'It does since this morning. I set it to the same 30 days and updated its page.' });
 await sam.must('POST', '/api/comments', { parent_id: comment.id, body: 'Tested on my phone, works.' });
-const page = await maya.page(PAGE);
-await maya.must('POST', '/api/page/verify', { page_path: PAGE, expected_revision: page.revision }).catch((e: Error) => console.log('verify:', e.message));
-console.log(JSON.stringify((await maya.page(PAGE)).frontmatter, null, 1));
+const page = await lena.page(PAGE);
+await lena.must('POST', '/api/page/verify', { page_path: PAGE, expected_revision: page.revision }).catch((e: Error) => console.log('verify:', e.message));
+console.log(JSON.stringify((await lena.page(PAGE)).frontmatter, null, 1));
 
 if (process.argv[3] !== '--no-browser') {
   const { chromium } = await import(pathToFileURL(path.join(root, 'node_modules/playwright-core/index.mjs')).href);
   const browser = await chromium.launch();
-  for (const [w, h] of [[1280, 800], [1360, 812]]) {
+  for (const [w, h] of [[1280, 800]]) {
     for (const theme of ['light', 'dark']) {
-      for (const mode of ['simple', 'developer']) {
-        const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: theme as any, reducedMotion: 'reduce' });
-        const raw = (maya as any).cookie as string;
+      for (const mode of ['simple']) {
+        const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: theme as any, reducedMotion: 'reduce', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36' });
+        await ctx.addInitScript(() => Object.defineProperty(navigator, 'platform', { get: () => 'MacIntel' })); // shows ⌘K, as on a Mac
+        const raw = (lena as any).cookie as string;
         const eq = raw.indexOf('=');
         await ctx.addCookies([{ name: raw.slice(0, eq), value: raw.slice(eq + 1), url: server.url }]);
         const p = await ctx.newPage();
@@ -79,11 +79,11 @@ if (process.argv[3] !== '--no-browser') {
           await p.keyboard.press('Escape');
         }
         await p.getByRole('tab', { name: /Comments/ }).first().click().catch(async () => p.getByRole('button', { name: /^Comments/ }).first().click());
-        await p.locator('article svg[id^="mermaid"], article .mermaid svg').first().waitFor({ timeout: 15000 }).catch(() => console.log('no diagram found'));
+        await p.getByText('Session store').first().waitFor({ timeout: 15000 });
         await p.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
         await p.mouse.move(w / 2, h - 5);
         await p.waitForTimeout(1200);
-        await p.screenshot({ path: path.join(out, `app-${w}-${theme}-${mode}.png`) });
+        await p.screenshot({ path: path.join(out, `app-${theme}.png`) });
         await ctx.close();
       }
     }
