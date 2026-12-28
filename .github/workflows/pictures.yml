@@ -1,0 +1,59 @@
+name: Hero pictures
+
+# Lives only on this branch. Builds distral-app, takes the pictures and commits them here.
+on:
+  push:
+    branches: [pr-screenshots/hero]
+
+permissions:
+  contents: write
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pics
+      - run: cat pics/settings.env >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Distral-Docs/distral-app
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: site-before
+          persist-credentials: false
+      - if: env.SITE_AFTER != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SITE_AFTER }}
+          path: site-after
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install and build Distral
+        working-directory: app
+        run: |
+          git log -1 --format='%h %s'
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run build
+      - name: Take the pictures
+        run: |
+          rm -rf pics/out
+          (cd app && npx tsx ../pics/scene.mts ../pics/out)
+          node pics/site.mjs app pics/out before site-before/public https://github.com/Distral-Docs/distral-app
+          if [ -n "$SITE_AFTER" ]; then node pics/site.mjs app pics/out after site-after/public "${README_AFTER:--}"; fi
+      - name: Keep them on this branch
+        working-directory: pics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out
+          git commit -m "Pictures" || exit 0
+          git push

@@ -1,0 +1,1 @@
+Pictures for the pull requests that refresh the hero picture (distral.app and the distral-app README), and the scripts that take them. Not part of the site. Delete this branch once those pull requests are merged and their pictures no longer matter.
