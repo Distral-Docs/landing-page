@@ -95,7 +95,7 @@ export const pages = [
     source: 'guides/hosting.html',
     kind: 'guide',
     crumb: 'Hosting options',
-    title: 'Distral Docs hosting: Community, Standard and Dedicated / Warm',
+    title: 'Distral Docs hosting: run it yourself or on Distral Cloud',
     description: 'Compare the free read-only demo, self-hosted Community and invite-only Managed Cloud. See when workspaces sleep, what stays on disk and how they wake.',
   },
   {
