@@ -177,7 +177,7 @@
      "name": "Is there a hosted version?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Managed Cloud is in invite-only beta at cloud.distral.app. When you create a workspace, Distral provisions it automatically with its own private container and MCP address. Ask for an invite."
+      "text": "Yes. Managed Cloud is in invite-only beta at cloud.distral.app. When you create a workspace, Distral provisions it automatically with its own private container and MCP address. Individual is for one person, and Teams is for up to 20 editors and any number of viewers. Ask for an invite."
      }
     },
     {
@@ -185,7 +185,7 @@
      "name": "What happens when my Cloud workspace is idle?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Standard scales your container to zero after 30 minutes without HTTP, MCP or server-sent event (SSE) activity. That timeout is configurable. Git, SQLite and Yjs collaboration data stay on disk. A successful login pre-warms the container, but a request that wakes it may take a moment. Dedicated / Warm keeps your container running continuously to avoid idle cold starts. Once warm, we target responses under one second, not a guaranteed response time."
+      "text": "Your container scales to zero after 30 minutes without HTTP, MCP or server-sent event (SSE) activity. That timeout is configurable. Git, SQLite and Yjs collaboration data stay on disk. A successful login pre-warms the container, but a request that wakes it may take a moment. If you need it running all the time, ask us about Dedicated / Warm. Once warm, we target responses under one second, not a guaranteed response time."
      }
     },
     {
@@ -569,11 +569,28 @@ nav .menu,nav .gh span{display:none}
 .plan ul{list-style:none;padding:22px 0 0;margin:22px 0 28px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:14.5px}
 .plan li{display:flex;gap:10px}
 .plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 8.3l2.1 2.1 4.7-4.8' fill='none' stroke='%237B5BE6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan .price.soon{font-size:30px;line-height:44px}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.seg{display:flex;flex:none;margin:0;padding:3px;border:1px solid var(--line);border-radius:99px;min-width:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;min-height:32px;padding:0 12px;border-radius:99px;font-size:13px;color:var(--mute);cursor:pointer}
+.seg label:hover{color:var(--ink)}
+.seg input:checked+label{background:var(--ink);color:var(--bg2)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+/* Both sides share one grid cell, so the card keeps its height. Without :has() they show one after the other. */
+@supports selector(:has(*)){
+.seg{position:relative}
+.panes{display:grid}
+.panes>*{grid-area:1/1}
+.plan:has(#cloud-individual:checked) .pane-teams,.plan:has(#cloud-teams:checked) .pane-individual{visibility:hidden}
+}
+@supports not selector(:has(*)){.seg{display:none}.panes .vh{position:static;width:auto;height:auto;clip:auto;clip-path:none;margin:0}}
+.plan ul.soon li::before{box-sizing:border-box;background:none;border:1.5px dashed var(--mute)}
 .plan-guide{text-align:center;margin-top:24px;font-size:15px}
 #plans p a{color:var(--accent);text-underline-offset:3px}
 @media(min-width:901px){.plan .who{min-height:3.2em}}
 .plan .btn{margin-top:auto}
-@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.seg label{min-height:40px;padding:0 16px;font-size:14px}}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
@@ -921,55 +938,66 @@ https://mcp.distral.app/mcp</pre>
   <div class="orbs" aria-hidden="true"><div class="orb" style="width:560px;height:460px;left:22%;top:35%;background:#6A3FE0;opacity:.12"></div></div>
   <div class="wrap">
     <div class="head c">
-      <div class="kick">Pricing</div>
-      <h2>Self-host for free or choose Managed Cloud.</h2>
-      <p class="lede">Want to look around first? The <a href="https://demo.distral.app">read-only demo</a> is always free. Explore sample pages without signing in.</p>
+      <div class="kick">Plans</div>
+      <h2>Run it yourself, or let us run it.</h2>
     </div>
     <div class="plans">
       <div class="plan hl">
-        <div class="tag">Self-managed</div>
+        <div class="tag">Self-hosted</div>
         <h3>Community</h3>
-        <div class="price">$0 <small>forever</small></div>
-        <p class="who">Run Distral on your own infrastructure.</p>
+        <div class="price">Free <small>forever</small></div>
+        <p class="who">For up to about 5 people who like running their own server.</p>
         <ul>
-          <li>Open source under Apache-2.0, with no seat limit</li>
-          <li>One Docker container with Git and SQLite on your disk</li>
-          <li>All 33 MCP tools, OAuth 2.1 and scoped tokens</li>
-          <li>OIDC sign-in, team roles and review tools</li>
-          <li>You manage upgrades and backups</li>
+          <li>The full open-source app (Apache-2.0)</li>
+          <li>No limit on members</li>
+          <li>You handle setup, upgrades and backups</li>
         </ul>
         <a class="btn pri" href="#self-host">Self-host free <span class="arr">→</span></a>
       </div>
       <div class="card plan">
-        <div class="tag">Managed Cloud · Beta</div>
-        <h3>Standard</h3>
-        <div class="price">By invite</div>
-        <p class="who">For teams that use Distral throughout the workday.</p>
-        <ul>
-          <li>Automatic setup when you create a workspace</li>
-          <li>Private container, your own MCP address and nightly backups</li>
-          <li>Starts warming up as soon as you sign in</li>
-          <li>Stops after 30 minutes of inactivity by default, keeping your data on disk</li>
-          <li>The first request after a pause may take a moment</li>
-        </ul>
+        <div class="plan-top">
+          <div><div class="tag">We run it for you</div><h3>Cloud</h3></div>
+          <fieldset class="seg">
+            <legend class="vh">Cloud plan</legend>
+            <input type="radio" name="cloud-plan" id="cloud-individual" checked><label for="cloud-individual">Individual</label>
+            <input type="radio" name="cloud-plan" id="cloud-teams"><label for="cloud-teams">Teams</label>
+          </fieldset>
+        </div>
+        <div class="price">By invite <small>in beta</small></div>
+        <div class="panes">
+          <div class="pane-individual">
+            <p class="who"><span class="vh">Individual: </span>For one person.</p>
+            <ul>
+              <li>A private container, backed up every night</li>
+              <li>Its own MCP address</li>
+              <li>Switch to Teams in one click</li>
+            </ul>
+          </div>
+          <div class="pane-teams">
+            <p class="who"><span class="vh">Teams: </span>For a small team that shares its docs.</p>
+            <ul>
+              <li>Everything in Individual</li>
+              <li>Up to 20 editors</li>
+              <li>Any number of viewers</li>
+            </ul>
+          </div>
+        </div>
         <a class="btn sec" href="mailto:support@distral.app?subject=Distral%20Cloud%20invite">Ask for an invite</a>
       </div>
       <div class="card plan">
-        <div class="tag">Managed Cloud · Beta</div>
-        <h3>Dedicated / Warm</h3>
-        <div class="price">By invite</div>
-        <p class="who">For teams whose agents need to start work without waiting for a wake-up.</p>
-        <ul>
-          <li>Optional alternative to Standard</li>
-          <li>The same managed setup, MCP access and nightly backups</li>
-          <li>One container stays running for your workspace, even overnight</li>
-          <li>No cold starts after idle periods</li>
-          <li>Dedicated container, not a guarantee of a separate VM</li>
+        <div class="tag">For big organizations</div>
+        <h3>Enterprise</h3>
+        <div class="price soon">In development</div>
+        <p class="who">For security and compliance. None of this is available yet:</p>
+        <ul class="soon">
+          <li>Enforced single sign-on</li>
+          <li>Custom roles and page permissions</li>
+          <li>Audit log export</li>
         </ul>
-        <a class="btn sec" href="mailto:support@distral.app?subject=Distral%20Cloud%20Warm%20invite">Ask about Warm</a>
+        <a class="btn sec" href="mailto:support@distral.app?subject=Distral%20Enterprise">Tell us what you need</a>
       </div>
     </div>
-    <p class="plan-guide"><a href="/guides/hosting">Compare hosting, storage and wake-up times →</a></p>
+    <p class="plan-guide"><a href="/guides/hosting">How hosting, storage and wake-up times work →</a></p>
   </div>
 </section>
 
@@ -988,8 +1016,8 @@ https://mcp.distral.app/mcp</pre>
       <details><summary><h3>Does Distral work with voice assistants?</h3></summary><p>Yes, via Distral's built-in mobile Web/PWA Voice Capture button on any phone, or through custom remote MCP connectors in Claude and ChatGPT (live mobile voice tests are tracked per client). Consumer Gemini Live does not currently allow user-added remote MCP servers, so use Gemini Enterprise, Gemini CLI, or Distral's own mic button there.</p></details>
       <details><summary><h3>What happens when two agents disagree?</h3></summary><p>Distral keeps both answers and marks the fact as disputed. Direct evidence, such as a deploy report, or a person's confirmation can settle it. Repeating a claim or writing it later can't. Distral relies on the type of evidence each agent reports, so lock the facts that matter: only a person can replace a locked fact.</p></details>
       <details><summary><h3>Where does my data live?</h3></summary><p>In a Git repository of Markdown files on your own volume, plus a small SQLite database for search and review state. You can clone, back up or move it like any repo. On Distral Cloud, each workspace runs in its own private container with nightly backups.</p></details>
-      <details><summary><h3>Is there a hosted version?</h3></summary><p>Yes. Managed Cloud is in invite-only beta at <a href="https://cloud.distral.app">cloud.distral.app</a>. When you create a workspace, Distral provisions it automatically with its own private container and MCP address. <a href="mailto:support@distral.app?subject=Distral%20Cloud%20invite">Ask for an invite</a>.</p></details>
-      <details><summary><h3>What happens when my Cloud workspace is idle?</h3></summary><p>Standard scales your container to zero after 30 minutes without HTTP, MCP or server-sent event (SSE) activity. That timeout is configurable. Git, SQLite and Yjs collaboration data stay on disk. A successful login pre-warms the container, but a request that wakes it may take a moment. Dedicated / Warm keeps your container running continuously to avoid idle cold starts. Once warm, we target responses under one second, not a guaranteed response time.</p></details>
+      <details><summary><h3>Is there a hosted version?</h3></summary><p>Yes. Managed Cloud is in invite-only beta at <a href="https://cloud.distral.app">cloud.distral.app</a>. When you create a workspace, Distral provisions it automatically with its own private container and MCP address. Individual is for one person, and Teams is for up to 20 editors and any number of viewers. <a href="mailto:support@distral.app?subject=Distral%20Cloud%20invite">Ask for an invite</a>.</p></details>
+      <details><summary><h3>What happens when my Cloud workspace is idle?</h3></summary><p>Your container scales to zero after 30 minutes without HTTP, MCP or server-sent event (SSE) activity. That timeout is configurable. Git, SQLite and Yjs collaboration data stay on disk. A successful login pre-warms the container, but a request that wakes it may take a moment. If you need it running all the time, ask us about Dedicated / Warm. Once warm, we target responses under one second, not a guaranteed response time.</p></details>
       <details><summary><h3>Will agents overwrite what my team wrote?</h3></summary><p>No. Writes must name the revision they expect, locked sections stay word for word, and conflicting edits surface for review instead of replacing anyone's work.</p></details>
     </div>
   </div>

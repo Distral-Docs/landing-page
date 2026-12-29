@@ -6,14 +6,14 @@ Distral does not run its own AI model: the assistant you already use does the th
 
 The Community edition is free and complete for self-hosting with Docker or Node.js 22. Claude and ChatGPT can reach a self-hosted server whose admin allows it through one address: https://mcp.distral.app/mcp (Distral Connect). Enterprise features (SCIM, enforced SSO, audit log export, priority support) are in development.
 
-Managed Cloud at https://cloud.distral.app is an invite-only beta. Workspace creation queues automatic provisioning by a worker. Each workspace has its own MCP address, https://cloud.distral.app/w/<workspace>/mcp. Standard pre-warms on successful login and scales the workspace container to zero after 30 minutes without HTTP, MCP or SSE activity (configurable). Git, SQLite and Yjs data stay on disk. The next request may wait briefly. Optional Dedicated / Warm keeps one container running (equivalent to `min-instances=1`), avoiding idle cold starts without guaranteeing a separate VM. Subsecond warm responses are a target, not a guarantee.
+Managed Cloud at https://cloud.distral.app is an invite-only beta with two plans: Individual (one person) and Teams (up to 20 editors, any number of viewers). New workspaces start on Individual and the owner can switch. Workspace creation queues automatic provisioning by a worker. Each workspace has its own MCP address, https://cloud.distral.app/w/<workspace>/mcp. Standard pre-warms on successful login and scales the workspace container to zero after 30 minutes without HTTP, MCP or SSE activity (configurable). Git, SQLite and Yjs data stay on disk. The next request may wait briefly. Optional Dedicated / Warm keeps one container running (equivalent to `min-instances=1`), avoiding idle cold starts without guaranteeing a separate VM. Subsecond warm responses are a target, not a guarantee.
 
 ## Product
 
 - [Full LLM reference](https://distral.app/llms-full.txt): complete plain-text architecture, 33-tool MCP catalog, toolset profiles, reconciliation engine, and comparison summary
-- [Home](https://distral.app/): what Distral does, how it works with coding agents, how it compares with Mintlify, Notion and Confluence, pricing and FAQ
+- [Home](https://distral.app/): what Distral does, how it works with coding agents, how it compares with Mintlify, Notion and Confluence, plans and FAQ
 - [Live demo](https://demo.distral.app/): always free, read-only, no sign-in (read-only MCP at `https://demo.distral.app/mcp`). Bundled Git repo and prebuilt read-only SQLite, no external database, scales to zero (`min-instances=0`).
-- [Hosting options](https://distral.app/guides/hosting): demo, self-hosting and Managed Cloud. The example marginal disk cost of about $0.04/GiB-month is not a customer price; shared VM, NAT and database costs remain.
+- [Hosting options](https://distral.app/guides/hosting): demo, self-hosting and Managed Cloud.
 - [Source code](https://github.com/Distral-Docs/distral-app): server, web app, install script and Docker image
 - [Official plugins & connectors](https://github.com/Distral-Docs/distral-plugin): packages for Claude Code, Gemini CLI, Codex, Antigravity, Cursor, OpenCode, JetBrains, Windsurf, Warp, ChatGPT, Microsoft Copilot, Perplexity, Grok, DeepSeek and Meta AI
 - [Documentation](https://github.com/Distral-Docs/distral-app/tree/main/docs): deployment, OIDC sign-in, ontology, freshness, export, security
