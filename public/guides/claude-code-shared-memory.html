@@ -59,7 +59,7 @@
    },
    "image": "https://distral.app/og.png",
    "description": "Connect Claude Code to a self-hosted Distral Docs server with the plugin or one MCP command, so it reads team decisions first and records new ones.",
-   "dateModified": "2026-12-25",
+   "dateModified": "2026-12-30",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://distral.app/#website"
@@ -158,7 +158,7 @@ claude plugin install distral-docs@distral</code></pre></div>
 <p>For a server somewhere else, swap in its address, such as <code>https://docs.example.com/mcp</code>. Append <code>?tools=coding</code> (or <code>?tools=reader</code> / <code>?tools=voice</code>) on direct URLs to trim tool-schema context. Run <code>/mcp</code> in Claude Code to sign in.</p>
 
 <h3>For scripts and CI</h3>
-<p>Create a token in the Distral web app under <strong>MCP &amp; API Keys</strong>, then pass it as a header:</p>
+<p>Create a token in the Distral web app under <strong>MCP &amp; API Keys</strong> → <strong>Tokens &amp; OAuth</strong>, then pass it as a header:</p>
 <div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy-btn" data-copy="claude mcp add --transport http distral https://docs.example.com/mcp --header &quot;Authorization: Bearer dst_pat_REPLACE_WITH_TOKEN&quot;">Copy</button></div><pre><code>claude mcp add --transport http distral https://docs.example.com/mcp --header "Authorization: Bearer dst_pat_REPLACE_WITH_TOKEN"</code></pre></div>
 
 <h2>Try it</h2>
@@ -175,7 +175,7 @@ claude plugin install distral-docs@distral</code></pre></div>
 <h2>Distral or a CLAUDE.md file?</h2>
 <p>Keep both. A <code>CLAUDE.md</code> file is good for short rules about one repo. Distral is for knowledge that spans repos, people and tools: Cursor, ChatGPT and your teammates can read the same pages.</p>
 
-<div class="fine-print"><p>Setup steps match the Distral docs as of December 23, 2026. How each client has been tested is listed in the <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">client status table</a>. Claude and Claude Code are trademarks of Anthropic. Distral Docs is not affiliated with or endorsed by Anthropic.</p></div>
+<div class="fine-print"><p>Setup steps match the Distral docs as of December 30, 2026. How each client has been tested is listed in the <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">client status table</a>. Claude and Claude Code are trademarks of Anthropic. Distral Docs is not affiliated with or endorsed by Anthropic.</p></div>
 </article>
 </main>
 
