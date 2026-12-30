@@ -54,7 +54,7 @@ Both Cloud options target subsecond responses when warm, not a latency guarantee
 
 ## /install
 
-`curl -fsSL https://distral.app/install | bash` installs a self-hosted server. `src/worker.js` answers `/install` and `/install.sh` by fetching `install.sh` from `main` of the product repo (cached for 5 minutes) and serving it as plain text. Only those two paths, `/install/done` and `/install-stats` run the script (`run_worker_first` in `wrangler.jsonc`); every other path is served straight from `public/`.
+`curl -fsSL https://distral.app/install | bash` installs a self-hosted server. `src/worker.js` answers `/install` and `/install.sh` by fetching `install.sh` from the release named in `INSTALLER_TAG` in the product repo (cached for 5 minutes) and serving it as plain text. Only those two paths, `/install/done` and `/install-stats` run the script (`run_worker_first` in `wrangler.jsonc`); every other path is served straight from `public/`.
 
 Each `GET` of the installer adds a row to the `installs` table in the `install_metrics` D1 database: the day, a salted hash of the IP address that changes daily, the user agent and the country. That table was made by hand: the code needs the columns `day`, `ip_hash`, `ua` and `country`, and relies on a unique key over `day` and `ip_hash` to count each address once a day.
 

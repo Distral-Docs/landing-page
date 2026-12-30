@@ -7,7 +7,7 @@ Short summary: https://distral.app/llms.txt
 Source code: https://github.com/Distral-Docs/distral-app
 Official plugins & connectors: https://github.com/Distral-Docs/distral-plugin
 Live read-only demo: https://demo.distral.app/ (read-only MCP: https://demo.distral.app/mcp)
-Current released version documented here: v0.28.1 (December 2026)
+Current released version documented here: v0.32.0 (December 2026)
 
 ---
 
@@ -29,7 +29,7 @@ What it replaces or complements:
 
 ## 2. Editions & Licensing
 
-- **Community (Apache-2.0, free, no seat cap):** Full single-container server with Streamable HTTP `/mcp` (33 built-in tools + scoped toolset profiles + dynamic extension tools), OAuth 2.1 (DCR, CIMD, PKCE S256), upstream OIDC sign-in, local admin auth, RBAC (`owner`, `admin`, `editor`, `viewer`), Git + Markdown canonical store, SQLite WAL + FTS5 + optional vector search, typed ontology, Knowledge Reconciliation Engine, Fact Checks / Facts & Conflicts UI, live Yjs collaboration with shared drafts, page comments/@mentions/watch lists/email digests, Slack and signed outgoing webhooks, universal importers (Notion, Confluence, Google Docs/`.docx`, Obsidian, Mintlify/GitBook/Docusaurus/MkDocs), `distral.extension/v1` extensions (`@distral/extension-sdk`), Voice Capture PWA modal, hash-chained audit receipts, Mermaid/C4 validation, and optional BYO LLM assist (disabled by default).
+- **Community (Apache-2.0, free, no seat cap):** Full single-container server with Streamable HTTP `/mcp` (34 built-in tools + scoped toolset profiles + dynamic extension tools), OAuth 2.1 (DCR, CIMD, PKCE S256), upstream OIDC sign-in, local admin auth, RBAC (`owner`, `admin`, `editor`, `viewer`), Git + Markdown canonical store, SQLite WAL + FTS5 + optional vector search, typed ontology, Knowledge Reconciliation Engine, Fact Checks / Facts & Conflicts UI, live Yjs collaboration with shared drafts, page comments/@mentions/watch lists/email digests, Slack and signed outgoing webhooks, universal importers (Notion, Confluence, Google Docs/`.docx`, Obsidian, Mintlify/GitBook/Docusaurus/MkDocs), `distral.extension/v1` extensions (`@distral/extension-sdk`), Voice Capture PWA modal, hash-chained audit receipts, Mermaid/C4 validation, and optional BYO LLM assist (disabled by default).
 - **Live demo (`https://demo.distral.app`):** Always free, no sign-in and read-only, including `/mcp`. Bundled sample Git repo and prebuilt read-only SQLite database, no external database. Scales to zero when idle (`min-instances=0`).
 - **Managed Cloud (`https://cloud.distral.app`, invite-only beta):** Two plans. **Individual** is for one person. **Teams** is for up to 20 editors and any number of viewers. New workspaces start on Individual, and the owner can switch to Teams. Creating a workspace queues a job for a worker to provision it automatically. Hosted workspaces have private containers, nightly backups and dedicated MCP endpoints (`https://cloud.distral.app/w/<workspace>/mcp`).
   - **Standard:** Successful login pre-warms the workspace. After 30 minutes of HTTP, MCP and SSE inactivity (configurable), the tenant container scales to zero. Git, SQLite and Yjs state remain on disk. The first request may wait briefly while it wakes.
@@ -54,7 +54,7 @@ What it replaces or complements:
   - Non-human agents cannot mutate `/docs/specs/` directly and cannot self-verify pages or claims.
   - Deterministic linear-time Mermaid/C4 validation runs on save.
   - Every MCP read emits a hash-chained `audit_receipt` backed by `audit_log` v2 (verifiable by humans/admins via `GET /api/audit/verify`). In `GET /api/activity` and the Review & Activity UI, read receipts are hidden by default behind a **Show AI reads** toggle (`?include_reads=1`) so edits stay easy to scan.
-- **Web / PWA Reader:** Simple mode (calm, jargon-free) vs. Developer mode (commit SHAs, Git paths, raw Markdown, MCP details), starter templates, inline Space picker, 1-click sample workspace onboarding, forgiving soft-delete with Undo toast, live multi-editor Yjs collaboration with shared drafts, page comments/@mentions/watch lists/email digests, Slack & signed outgoing webhooks, universal importers (Notion/Confluence API tokens & exports, Google Docs/`.docx`, Obsidian, Mintlify/GitBook/Docusaurus/MkDocs), `distral.extension/v1` extensions (`@distral/extension-sdk`), `⌘K` search, Mermaid rendering, Transit-Line diffs, Proposal Review inbox, Fact Checks / Facts & Conflicts UI (`/reconciliation`), and built-in mobile Voice Capture (Web Speech API).
+- **Web / PWA Reader:** Simple mode (calm, jargon-free) vs. Developer mode (commit SHAs, Git paths, raw Markdown, MCP details), starter templates, inline Space picker, sample pages added in one click, forgiving soft-delete with Undo toast, live multi-editor Yjs collaboration with shared drafts, page comments/@mentions/watch lists/email digests, Slack & signed outgoing webhooks, universal importers (Notion/Confluence API tokens & exports, Google Docs/`.docx`, Obsidian, Mintlify/GitBook/Docusaurus/MkDocs), `distral.extension/v1` extensions (`@distral/extension-sdk`), `⌘K` search, Mermaid rendering, Transit-Line diffs, Proposal Review inbox, Fact Checks / Facts & Conflicts UI (`/reconciliation`), and built-in mobile Voice Capture (Web Speech API).
 - **Supply chain security:** Signed container images (cosign), SBOM, SLSA provenance.
 
 ---
@@ -73,11 +73,11 @@ Distral reconciles partial and conflicting observations across AI agents determi
 
 ---
 
-## 5. MCP Endpoint & 33-Tool Catalog (v0.28.1)
+## 5. MCP Endpoint & 34-Tool Catalog (v0.32.0)
 
 Endpoint: Streamable HTTP `/mcp` with OAuth 2.1 (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`, Dynamic Client Registration `/oauth/register`, Client ID Metadata Documents, PKCE `S256`, RFC 8707 audience-bound JWTs, rotating refresh tokens) and scoped PATs (`dst_pat_...`).
 
-Toolset profiles: append `?tools=<spec>` (or send `X-Distral-Tools: <spec>`) to scope exposed tools and reduce schema context. Atomic groups: `core` (10), `reconcile` (4), `brainstorm` (2), `review` (4), `collab` (5), `admin` (5), `import` (3), plus dynamic `extensions`. Presets: `full` (default, all 33 built-in + enabled extensions), `reader` (7), `voice` (8), `coding` (18 = `core` + `reconcile` + `review`). Enabled extensions add dynamic `<ext>__<tool>` tools.
+Toolset profiles: append `?tools=<spec>` (or send `X-Distral-Tools: <spec>`) to scope exposed tools and reduce schema context. Atomic groups: `core` (11), `reconcile` (4), `brainstorm` (2), `review` (4), `collab` (5), `admin` (5), `import` (3), plus dynamic `extensions`. Presets: `full` (default, all 34 built-in + enabled extensions), `reader` (8), `voice` (8), `coding` (21 = `core` + `reconcile` + `brainstorm` + `review`). Enabled extensions add dynamic `<ext>__<tool>` tools.
 
 ### Search & Read (6 tools)
 - `search_knowledge` — Keyword/hybrid search with `verification_status`, `superseded_by`, `compact: true` for voice/mobile, and `audit_receipt`.
@@ -96,8 +96,9 @@ Toolset profiles: append `?tools=<spec>` (or send `X-Distral-Tools: <spec>`) to 
 - `list_trash` — Inspect soft-deleted pages.
 - `link_pages` — Connect related pages with typed relations.
 
-### Routing, Merging & Review (5 tools)
+### Routing, Merging & Review (6 tools)
 - `suggest_route` — Zero-LLM `TopicRouter` suggestion for where content belongs.
+- `find_affected_pages` — Which pages cover a list of changed code files, so docs can be updated with the code.
 - `reconcile_conflict` — 3-way Markdown merge for overlapping edits.
 - `propose_change` — Queue a reviewable change proposal instead of direct commit.
 - `list_proposals` — Inspect pending, approved, or rejected proposals.

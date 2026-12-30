@@ -11,7 +11,7 @@
 import { handleInstallDone, recordDownload } from "./installs.js";
 import { handleInstallStats } from "./stats.js";
 
-export const INSTALLER_TAG = "v0.28.1";
+export const INSTALLER_TAG = "v0.32.0";
 const INSTALLER_URL = `https://raw.githubusercontent.com/Distral-Docs/distral-app/${INSTALLER_TAG}/install.sh`;
 
 export default {
