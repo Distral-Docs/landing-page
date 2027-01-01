@@ -59,7 +59,7 @@
    },
    "image": "https://distral.app/og.png",
    "description": "Set up Distral Docs in Cursor with .cursor/mcp.json, sign in with OAuth or a token, and add a rule so the agent checks team decisions before it codes.",
-   "dateModified": "2026-12-25",
+   "dateModified": "2027-01-01",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://distral.app/#website"
@@ -140,7 +140,7 @@
 </ul>
 
 <h2>The quick way</h2>
-<p>In the Distral web app, open <strong>MCP &amp; API Keys</strong> and find <strong>Connect a client</strong>. Press <strong>Add to Cursor</strong> for your server directly, or use the <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=distral&amp;config=eyJ1cmwiOiJodHRwczovL21jcC5kaXN0cmFsLmFwcC9tY3AifQ==">one-click Distral Connect install link</a> (<code>https://mcp.distral.app/mcp</code>).</p>
+<p>In the Distral web app, open <strong>MCP &amp; API Keys</strong> and pick <strong>Cursor</strong>. Press <strong>Add to Cursor</strong> for your server directly, or use the <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=distral&amp;config=eyJ1cmwiOiJodHRwczovL21jcC5kaXN0cmFsLmFwcC9tY3AifQ==">one-click Distral Connect install link</a> (<code>https://mcp.distral.app/mcp</code>).</p>
 
 <h2>By hand</h2>
 <p>Add this to <code>.cursor/mcp.json</code> in your project, or to <code>~/.cursor/mcp.json</code> for every project:</p>
@@ -156,7 +156,7 @@
 <p>Use your own server's address. For a server on the same computer, that is <code>http://127.0.0.1:3333/mcp</code>. Append <code>?tools=coding</code> (or <code>?tools=reader</code> / <code>?tools=voice</code>) to trim tool-schema context. Cursor opens your browser to sign in the first time it connects.</p>
 
 <h3>With a token</h3>
-<p>If you can't sign in through a browser, create a token under <strong>MCP &amp; API Keys</strong> and send it as a header. Keep this version out of Git, because the token is a secret.</p>
+<p>If you can't sign in through a browser, create a token under <strong>MCP &amp; API Keys</strong> → <strong>Tokens &amp; OAuth</strong> and send it as a header. Keep this version out of Git, because the token is a secret.</p>
 <div class="code"><div class="ch"><span>~/.cursor/mcp.json</span><button type="button" class="copy-btn" data-copy="{
   &quot;mcpServers&quot;: {
     &quot;distral&quot;: {
@@ -199,7 +199,7 @@ alwaysApply: false
 <p>Claude Code, Cursor and a chat assistant can all use the same server. Each update names the version it started from, so a slower agent can't wipe out a newer edit. Sections you lock can't be changed by any agent.</p>
 <p>Using Claude Code as well? <a href="/guides/claude-code-shared-memory">Here is that setup</a>.</p>
 
-<div class="fine-print"><p>Setup steps match the Distral docs as of December 23, 2026. The Cursor package is ready to use, and its live test is still pending: see the <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">client status table</a>. Cursor is a trademark of its owner. Distral Docs is not affiliated with or endorsed by Cursor.</p></div>
+<div class="fine-print"><p>Setup steps match the Distral docs as of December 30, 2026. The Cursor package is ready to use, and its live test is still pending: see the <a href="https://github.com/Distral-Docs/distral-app/blob/main/docs/client-compatibility.md">client status table</a>. Cursor is a trademark of its owner. Distral Docs is not affiliated with or endorsed by Cursor.</p></div>
 </article>
 </main>
 

@@ -29,7 +29,7 @@ export const softwareApplication = ({ description }) => ({
   name: 'Distral Docs',
   description,
   featureList: [
-    'Remote MCP server (Streamable HTTP) with 33 tools and scoped toolset profiles',
+    'Remote MCP server (Streamable HTTP) with 34 tools and scoped toolset profiles',
     'Flags conflicting facts from different agents, weighs the evidence and shows why',
     'OAuth 2.1 sign-in for chat assistants and scoped tokens for coding agents',
     'Revision-checked writes and human-locked sections',
@@ -42,7 +42,7 @@ export const softwareApplication = ({ description }) => ({
     'Signed outgoing webhooks, Slack notifications and distral.extension/v1 extensions',
   ],
   url: `${ORIGIN}/`,
-  softwareVersion: '0.28.1',
+  softwareVersion: '0.32.0',
   applicationCategory: 'DeveloperApplication',
   applicationSubCategory: 'Knowledge base',
   operatingSystem: 'Linux, macOS, Windows (Docker or Node.js 22)',
