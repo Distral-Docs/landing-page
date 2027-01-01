@@ -55,7 +55,7 @@
    "url": "https://distral.app/compare/distral-vs-mintlify",
    "name": "Distral Docs vs. Mintlify: agent memory or public docs?",
    "description": "Mintlify publishes product docs. Distral Docs is internal memory for AI agents. Compare MCP access, review flow, Git storage, self-hosting and price.",
-   "dateModified": "2026-12-30",
+   "dateModified": "2027-01-01",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://distral.app/#website"
@@ -127,41 +127,43 @@
 <article class="page">
 <div class="crumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Distral vs. Mintlify</span></div>
 <h1>Distral Docs vs. Mintlify: agent memory or public docs?</h1>
-<p class="lede">These two solve different problems. Mintlify publishes polished docs for your customers. Distral Docs keeps the decisions and know-how your team and its AI agents need while they work.</p>
+<p class="lede">Mintlify publishes polished docs for your customers. Distral Docs now covers both: internal team and agent memory under <code>/wiki</code> plus public developer docs, <code>/llms.txt</code>, zero-auth <code>/public/mcp</code>, and an OpenAPI browser playground under <code>/docs</code>.</p>
 
 <h2>The short answer</h2>
 <ul>
-<li><strong>Pick Distral</strong> for internal memory: decisions, architecture notes and runbooks that agents read before a task and update after it.</li>
-<li><strong>Pick Mintlify</strong> for a public docs site: guides and API reference with your brand on them.</li>
+<li><strong>Pick Distral</strong> if you want one Git-backed source of truth for both internal engineering memory (decisions, architecture, runbooks) and public developer documentation with OpenAPI reference, <code>/llms.txt</code>, and a reader MCP server.</li>
+<li><strong>Pick Mintlify</strong> if you want a managed marketing-grade docs platform with hosted themes, analytics, and turnkey custom domains without running your own server.</li>
 </ul>
 
 <h2>Side by side</h2>
 <div class="card vs"><table>
 <thead><tr><th scope="col"><span class="vh">Question</span></th><th scope="col">Distral Docs</th><th scope="col">Mintlify</th></tr></thead>
 <tbody>
-<tr><th scope="row">Made for</th><td>Shared memory for assistants and coding agents</td><td>Product and API docs</td></tr>
-<tr><th scope="row">MCP access</th><td><span class="yes">One address: 34 tools, scoped <code>?tools=</code> profiles and batch <code>read_page</code></span></td><td><span class="yes">One server for your team to edit, and one for readers to search published pages</span></td></tr>
-<tr><th scope="row">How agent edits land</th><td><span class="yes">Saved at once if the page hasn't changed, or proposed for review</span></td><td><span class="yes">Held as unpublished changes or a pull request until you publish</span></td></tr>
-<tr><th scope="row">Protected text</th><td><span class="yes">Lock a section and agents can't change it</span></td><td><span class="part">Review happens before publishing</span></td></tr>
-<tr><th scope="row">Storage</th><td><span class="yes">Markdown files in a Git repo you own</span></td><td><span class="yes">MDX in your Git repo</span></td></tr>
-<tr><th scope="row">Run it yourself</th><td><span class="yes">Free, one container</span></td><td><span class="part">Enterprise plan only, set up with their team</span></td></tr>
+<tr><th scope="row">Made for</th><td>Dual-zone <code>/wiki</code> (internal memory) + <code>/docs</code> (public developer docs &amp; API reference)</td><td>Product and API docs</td></tr>
+<tr><th scope="row">MCP access</th><td><span class="yes">35 built-in tools with <code>?tools=</code> profiles, batch <code>read_page</code>, ontology queries, plus zero-auth <code>/public/mcp</code></span></td><td><span class="yes">One server for your team to edit, and one for readers to search published pages</span></td></tr>
+<tr><th scope="row">API reference &amp; playground</th><td><span class="yes">Deterministic OpenAPI/AsyncAPI rendering with cURL/TS/Python snippets and client-side browser Try It</span></td><td><span class="yes">Hosted OpenAPI playground and MDX components</span></td></tr>
+<tr><th scope="row">LLM publishing</th><td><span class="yes"><code>/llms.txt</code>, <code>/llms-full.txt</code>, raw Markdown with ETag/verification headers</span></td><td><span class="yes">Hosted <code>/llms.txt</code> and AI assistant search</span></td></tr>
+<tr><th scope="row">How agent edits land</th><td><span class="yes">Version-checked direct save, proposals, locked sections, untracked-code PR stubs, hygiene sweeps</span></td><td><span class="yes">Held as unpublished changes or a pull request until you publish</span></td></tr>
+<tr><th scope="row">Protected text</th><td><span class="yes">Lock a section (<code>&lt;!-- distral:lock --&gt;</code>) and agents can't change it</span></td><td><span class="part">Review happens before publishing</span></td></tr>
+<tr><th scope="row">Storage</th><td><span class="yes">Markdown files, specs, and pinned snapshots in a Git repo you own</span></td><td><span class="yes">MDX in your Git repo</span></td></tr>
+<tr><th scope="row">Run it yourself</th><td><span class="yes">Free, one container or Helm chart</span></td><td><span class="part">Enterprise plan only, set up with their team</span></td></tr>
 <tr><th scope="row">Price</th><td>Free to self-host (Apache-2.0). <a href="/guides/hosting">Managed Cloud</a> is in invite-only beta.</td><td>Free tier with 5 editors. Pro is $450 a month billed yearly, or $540 billed monthly.</td></tr>
 </tbody></table></div>
 
 <h2>Where the two differ most</h2>
-<p>Both keep your writing in Git, and both let an AI tool edit it. The difference is what happens next.</p>
-<p>Mintlify treats an edit as something to publish. It waits on a branch until someone ships it, which is right for pages your customers read.</p>
-<p>Distral treats an edit as something to remember. When a coding agent finishes a task, its notes are saved right away, so the next agent can use them. Safety comes from version checks, locked sections and a review inbox instead of a publish step.</p>
+<p>Both keep your writing in Git, generate <code>/llms.txt</code>, and give readers an MCP server. The difference is governance and scope.</p>
+<p>Mintlify focuses on hosted presentation for public customer docs. Every edit waits on a branch until published.</p>
+<p>Distral connects internal decisions and public developer docs inside one Git repo: coding agents check versioned facts, respect locked sections, run ontology and hygiene sweeps, and flag untracked source changes automatically—while active <code>visibility: public</code> pages publish straight to <code>/public</code>, <code>/llms.txt</code>, and <code>/public/mcp</code>.</p>
 
 <h2>When Mintlify is the better choice</h2>
 <ul>
-<li>You need a public site with a custom domain, themes and an API playground.</li>
-<li>Every change should be reviewed before anyone sees it.</li>
-<li>You need a hosted workspace without waiting for an invite.</li>
+<li>You want turnkey hosted themes, custom branding, and analytics out of the box.</li>
+<li>Every edit should sit behind a manual branch publish gate.</li>
+<li>You do not need internal wiki memory, typed ontologies, or self-hosting.</li>
 </ul>
 
 <h2>Using both</h2>
-<p>Many teams need both kinds of docs. Agents can keep working notes and decisions in Distral (and import existing docs sites in one step), and you can publish the parts customers need with Mintlify.</p>
+<p>You can still pair them when you prefer Mintlify's hosted frontend: keep working notes, specs, and decisions in Distral (or import existing docs sites in one step), and publish customer-facing MDX via Mintlify.</p>
 <div class="cta"><a class="btn pri" href="/guides/self-hosted-ai-memory-git">Self-host Distral</a><a class="btn sec" href="https://demo.distral.app">Try the live demo</a></div>
 
 <div class="fine-print">
